@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bqcg87sjsvh83"]
+
+[ext_resource type="Script" uid="uid://ho6y0k0jbbem" path="res://pickups/experience_gem.gd" id="1_a0x65"]
+[ext_resource type="Texture2D" uid="uid://dw5jip7navnvb" path="res://pickups/tile_0067.png" id="2_7xy0m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ckwn"]
+radius = 7.0
+
+[node name="ExperienceGem" type="Area2D" unique_id=304877764]
+collision_layer = 8
+script = ExtResource("1_a0x65")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1908743306]
+unique_name_in_owner = true
+texture = ExtResource("2_7xy0m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1016242022]
+shape = SubResource("CircleShape2D_1ckwn")

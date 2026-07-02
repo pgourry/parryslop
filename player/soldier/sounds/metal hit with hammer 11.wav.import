@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://chphb6hyo2twl"
+path="res://.godot/imported/metal hit with hammer 11.wav-8590c2cd98f0ef2f7bae0d7dd9f20f53.sample"
+
+[deps]
+
+source_file="res://player/soldier/sounds/metal hit with hammer 11.wav"
+dest_files=["res://.godot/imported/metal hit with hammer 11.wav-8590c2cd98f0ef2f7bae0d7dd9f20f53.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,86 @@
+extends CanvasLayer
+
+@export var experience_update_duration := 0.2
+@export var health_update_duration := 0.2
+@export var stamina_update_duration := 0.1
+
+@onready var _experience_bar: ProgressBar = %ExperienceBar
+@onready var _level_label: Label = %LevelLabel
+@onready var _health_bar: ProgressBar = %HealthBar
+@onready var _health_label: Label = %HealthLabel
+@onready var _max_health_label: Label = %MaxHealthLabel
+@onready var _stamina_bar: ProgressBar = %StaminaBar
+@onready var _stamina_label: Label = %StaminaLabel
+@onready var _max_stamina_label: Label = %MaxStaminaLabel
+
+var _experience_tween: Tween = null
+var _health_tween: Tween = null
+var _stamina_tween: Tween = null
+var _leveled_up := false
+
+var experience_required := 100: set = _set_experience_required
+var experience := 0: set = _set_experience
+var level := 1: set = _set_level
+var max_health := 100: set = _set_max_health
+var health := max_health: set = _set_health
+var max_stamina := 100.0: set = _set_max_stamina
+var stamina := max_stamina: set = _set_stamina
+
+
+func _set_experience(value: int) -> void:
+	experience = clampi(value, 0, experience_required)
+	
+	if _experience_tween != null:
+		_experience_tween.kill()
+	_experience_tween = create_tween()
+	
+	if _leveled_up:
+		_experience_tween.tween_property(_experience_bar, "value", experience_required, experience_update_duration)
+		_experience_tween.tween_property(_experience_bar, "value", 0.0, 0.0)
+		_leveled_up = false
+
+	_experience_tween.tween_property(_experience_bar, "value", experience, experience_update_duration)
+
+
+func _set_experience_required(value: int) -> void:
+	experience_required = value
+	_experience_bar.max_value = experience_required
+
+
+func _set_level(value: int) -> void:
+	level = value
+	_level_label.text = "Lv %d" % level
+	_leveled_up = true
+
+
+func _set_health(value: int) -> void:
+	health = clampi(value, 0, max_health)
+	
+	_health_label.text = str(health)
+	
+	if _health_tween != null:
+		_health_tween.kill()
+	_health_tween = create_tween()
+	_health_tween.tween_property(_health_bar, "value", health, health_update_duration)
+
+
+func _set_max_health(value: int) -> void:
+	max_health = value
+	_health_bar.max_value = max_health
+	_max_health_label.text = str(max_health)
+
+
+func _set_stamina(value: float) -> void:
+	stamina = clampf(value, 0.0, max_stamina)
+	_stamina_label.text = str(int(stamina))
+	
+	if _stamina_tween != null:
+		_stamina_tween.kill()
+	_stamina_tween = create_tween()
+	_stamina_tween.tween_property(_stamina_bar, "value", stamina, stamina_update_duration)
+
+
+func _set_max_stamina(value: float) -> void:
+	max_stamina = value
+	_stamina_bar.max_value = max_stamina
+	_max_stamina_label.text = str(int(max_health))

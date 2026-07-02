@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bef2paxwjvrv3"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_8btp0"]
+size = Vector2(50, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rvb3"]
+size = Vector2(50, 50)
+
+[node name="Obstacle" type="StaticBody2D" unique_id=624400576]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=893418955]
+modulate = Color(0.15268725, 0.32278866, 0.8241172, 1)
+texture = SubResource("PlaceholderTexture2D_8btp0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1067469067]
+shape = SubResource("RectangleShape2D_5rvb3")
