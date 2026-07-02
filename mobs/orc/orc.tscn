@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0domdxcgac4h"]
 
-[ext_resource type="Script" uid="uid://c26r5cu584v0x" path="res://mobs/mob.gd" id="1_bteyy"]
+[ext_resource type="Script" uid="uid://t5eagjv0k56f" path="res://mobs/orc/orc.gd" id="1_fbdti"]
 [ext_resource type="Texture2D" uid="uid://c0ir3imhq36nx" path="res://mobs/orc/Orc.png" id="2_p7hwu"]
 [ext_resource type="Script" uid="uid://mwe2uy77huey" path="res://addons/goutte.animated_shape_2d/animated_shape_2d.gd" id="3_4p423"]
 [ext_resource type="Script" uid="uid://d3x5rtdgix36i" path="res://addons/goutte.animated_shape_2d/shape_frames_2d.gd" id="4_cxx3d"]
@@ -250,12 +250,16 @@ data = {
 }
 metadata/_custom_type_script = "uid://d3x5rtdgix36i"
 
-[node name="Mob" type="CharacterBody2D" unique_id=2066299030]
+[node name="Orc" type="CharacterBody2D" unique_id=2066299030 node_paths=PackedStringArray("_animated_sprite_2d", "_take_damage_audio_player")]
 collision_layer = 2
 collision_mask = 6
 motion_mode = 1
-script = ExtResource("1_bteyy")
+script = ExtResource("1_fbdti")
+_animated_sprite_2d = NodePath("AnimatedSprite2D")
+_take_damage_audio_player = NodePath("HurtAudioPlayer")
 avoidance_cone_angle = 1.0471975511965976
+acceleration = 700.0
+deceleration = 900.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1810622994]
 shape = SubResource("CircleShape2D_bteyy")

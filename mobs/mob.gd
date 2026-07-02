@@ -1,4 +1,4 @@
-class_name Mob extends CharacterBody2D
+class_name Mob extends GameEntity
 
 enum MobState {
 	IDLE,
@@ -8,36 +8,22 @@ enum MobState {
 	DEAD
 }
 
-@export var max_health := 100
-@export var speed := 70.0
+@export var _animated_sprite_2d: AnimatedSprite2D = null
+@export var _take_damage_audio_player: AudioStreamPlayer2D = null
+@export_subgroup("Stats")
 @export var dropped_experience := 8
-@export var acceleration := 700.0
-@export var deceleration := 900.0
+@export_subgroup("Parameters")
 @export var attacking_max_radius := 90.0
 @export var attacking_min_radius := 70.0
 @export var min_attack_cooldown := 1.0
 @export var max_attack_cooldown := 2.0
-@export var attack_damage := 10
-@export var block_damage := 10
-@export var dash_strength := 300.0
 @export var avoidance_range := 50.0
 @export_range(0, 180, 0.1, "radians") var avoidance_cone_angle := PI / 2.0
 @export var avoidance_strength := 10000.0
 
-@onready var _animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
-@onready var _hitbox: Area2D = %Hitbox
-@onready var _attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
-@onready var _hurt_audio_player: AudioStreamPlayer2D = %HurtAudioPlayer
-
-const PLAYER_PHYSICS_LAYER := 1
-const MOBS_PHYSICS_LAYER := 2
-const WALLS_PHYSICS_LAYER := 3
-
-var _health := max_health: set = _set_health
 var _player: Player = null
 var _current_state: MobState = MobState.IDLE
 var _attack_timer := Timer.new()
-var _attack_handled := false
 var _avoidance_raycast_left := RayCast2D.new()
 var _avoidance_raycast_right := RayCast2D.new()
 
@@ -47,17 +33,12 @@ func _ready() -> void:
 	
 	_setup_raycasts()
 	
+	assert(_animated_sprite_2d != null, "No AnimatedSprite2D is defined for Mob")
 	_animated_sprite_2d.animation_finished.connect(_on_animation_finished)
 	_animated_sprite_2d.frame_changed.connect(_on_frame_changed)
 	
 	if get_parent().get_node("Player") is Player:
 		_player = get_parent().get_node("Player")
-	
-	_hitbox.body_entered.connect(func(body: Node2D) -> void:
-		if body is Player and not _attack_handled:
-			body.handle_hit(self)
-			_attack_handled = true
-	)
 	
 	_transition_to_state(_current_state)
 
@@ -70,6 +51,8 @@ func _physics_process(delta: float) -> void:
 			_process_following_state(delta)
 		MobState.ATTACKING:
 			_process_attacking_state(delta)
+		MobState.HURT:
+			_process_hurt_state(delta)
 		MobState.DEAD:
 			_process_dead_state(delta)
 	
@@ -81,26 +64,36 @@ func _transition_to_state(new_state: MobState) -> void:
 	_current_state = new_state
 	
 	match previous_state:
-		pass
+		MobState.IDLE:
+			_on_idle_state_exited()
+		MobState.FOLLOWING:
+			_on_following_state_exited()
+		MobState.ATTACKING:
+			_on_attacking_state_exited()
+		MobState.HURT:
+			_on_hurt_state_exited()
+		MobState.DEAD:
+			_on_dead_state_exited()
 	
 	match _current_state:
 		MobState.IDLE:
-			_animated_sprite_2d.play("idle")
+			_on_idle_state_entered()
 		MobState.FOLLOWING:
-			_animated_sprite_2d.play("walk")
+			_on_following_state_entered()
 		MobState.ATTACKING:
-			_attack()
+			_on_attacking_state_entered()
 		MobState.HURT:
-			_animated_sprite_2d.play("hurt")
+			_on_hurt_state_entered()
 		MobState.DEAD:
-			_die()
+			_on_dead_state_entered()
 
 
 func _process_idle_state(delta: float) -> void:
+	velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
+	
 	if _player == null:
 		return
-	
-	velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
+		
 	var distance := global_position.distance_to(_player.global_position)
 	if distance < attacking_min_radius or distance > attacking_max_radius:
 		_transition_to_state(MobState.FOLLOWING)
@@ -112,14 +105,10 @@ func _process_following_state(delta: float) -> void:
 	if _player == null:
 		return
 	
-	var distance := global_position.distance_to(_player.global_position)
-	var direction := global_position.direction_to(_player.global_position)
-	_animated_sprite_2d.flip_h = direction.x < 0.0
-	_avoidance_raycast_left.rotation = direction.angle() - avoidance_cone_angle / 2.0
-	_avoidance_raycast_right.rotation = direction.angle() + avoidance_cone_angle / 2.0
+	var desired_velocity := _calculate_desired_velocity()
+	var avoidance_force := _get_total_avoidance_force()
 	
-	var avoidance_force := _calculate_avoidance_force(_avoidance_raycast_left) + _calculate_avoidance_force(_avoidance_raycast_right)
-	var desired_velocity := speed * direction
+	var distance := global_position.distance_to(_player.global_position)
 	if distance < attacking_min_radius:
 		velocity = velocity.move_toward(-desired_velocity + avoidance_force * delta, acceleration * delta)
 	elif distance > attacking_max_radius:
@@ -134,22 +123,67 @@ func _process_attacking_state(delta: float) -> void:
 	velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
 
 
+func _process_hurt_state(delta: float) -> void:
+	velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
+
+
 func _process_dead_state(delta: float) -> void:
 	velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
 
 
-func _attack() -> void:
-	_animated_sprite_2d.play("attack")
-	_attack_handled = false
+func _on_idle_state_entered() -> void:
+	pass
+
+
+func _on_idle_state_exited() -> void:
+	pass
+
+
+func _on_following_state_entered() -> void:
+	pass
+
+
+func _on_following_state_exited() -> void:
+	pass
+
+
+func _on_attacking_state_entered() -> void:
 	_attack_timer.start(randf_range(min_attack_cooldown, max_attack_cooldown))
 
 
-func _die() -> void:
-	_animated_sprite_2d.play("die")
-	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
-	tween.tween_property(_animated_sprite_2d, "modulate", Color(_animated_sprite_2d.modulate, 0.0), 0.5)
+func _on_attacking_state_exited() -> void:
+	pass
+
+
+func _on_hurt_state_entered() -> void:
+	pass
+
+
+func _on_hurt_state_exited() -> void:
+	pass
+
+
+func _on_dead_state_entered() -> void:
+	_drop_experience()
+	queue_free()
+
+
+func _on_dead_state_exited() -> void:
+	pass
+
+
+
+func _calculate_desired_velocity() -> Vector2:
+	var direction := global_position.direction_to(_player.global_position)
+	_animated_sprite_2d.flip_h = direction.x < 0.0
+	_avoidance_raycast_left.rotation = direction.angle() - avoidance_cone_angle / 2.0
+	_avoidance_raycast_right.rotation = direction.angle() + avoidance_cone_angle / 2.0
 	
+	return speed * direction
+	
+
+
+func _drop_experience() -> void:
 	var gem: ExperienceGem = preload("uid://bqcg87sjsvh83").instantiate()
 	gem.experience = dropped_experience
 	gem.global_position = global_position
@@ -158,7 +192,6 @@ func _die() -> void:
 
 func _setup_attack_timer() -> void:
 	_attack_timer.one_shot = true
-	
 	add_child(_attack_timer)
 
 
@@ -180,32 +213,21 @@ func _setup_raycasts() -> void:
 
 
 func _on_frame_changed() -> void:
-	match _animated_sprite_2d.animation:
-		"attack":
-			if _animated_sprite_2d.frame == 3:
-				_attack_audio_player.play()
-				_dash()
+	pass
 
 
 func _on_animation_finished() -> void:
-	match _animated_sprite_2d.animation:
-		"attack":
-			_transition_to_state(MobState.IDLE)
-		"hurt":
-			_transition_to_state(MobState.IDLE)
-		"die":
-			queue_free()
+	pass
 
 
 func _set_health(new_health: int) -> void:
-	_health = clampi(new_health, 0, max_health)
-	if _health <= 0:
+	health = clampi(new_health, 0, max_health)
+	if health <= 0:
 		_transition_to_state(MobState.DEAD)
 
 
-func _dash() -> void:
-	var direction := global_position.direction_to(_player.global_position)
-	velocity += dash_strength * direction
+func _get_total_avoidance_force() -> Vector2:
+	return _calculate_avoidance_force(_avoidance_raycast_left) + _calculate_avoidance_force(_avoidance_raycast_right)
 
 
 func _calculate_avoidance_force(raycast: RayCast2D) -> Vector2:
@@ -223,7 +245,8 @@ func _calculate_avoidance_force(raycast: RayCast2D) -> Vector2:
 
 
 func take_damage(amount: int) -> void:
-	_health -= amount
-	_hurt_audio_player.play()
-	if _health > 0:
+	health -= amount
+	if _take_damage_audio_player != null:
+		_take_damage_audio_player.play()
+	if health > 0:
 		_transition_to_state(MobState.HURT)

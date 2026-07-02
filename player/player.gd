@@ -1,4 +1,4 @@
-class_name Player extends CharacterBody2D
+class_name Player extends GameEntity
 
 enum PlayerState {
 	READY,
@@ -8,13 +8,8 @@ enum PlayerState {
 }
 
 @export_subgroup("Stats")
-@export var max_health := 100: set = _set_max_health
 @export var max_block_stamina := 100.0: set = _set_max_block_stamina
-@export var speed := 200.0
 @export var damage := 40
-@export_subgroup("Physics")
-@export var acceleration := 1800.0
-@export var deceleration := 1800.0
 @export_subgroup("Parameters")
 @export var block_stamina_regen := 0.5
 @export var block_cooldown :=  0.2
@@ -46,7 +41,6 @@ var _damage_invincibility_timer := Timer.new()
 var _camera_tween: Tween = null
 
 var experience := 0: set = _set_experience
-var health := max_health: set = _set_health
 var block_stamina := max_block_stamina: set = _set_block_stamina
 
 
