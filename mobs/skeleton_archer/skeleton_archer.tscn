@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://coj6xl1jw2vxb"]
 
 [ext_resource type="Script" uid="uid://boxbrst610v3b" path="res://mobs/skeleton_archer/skeleton_archer.gd" id="1_0koda"]
+[ext_resource type="PackedScene" uid="uid://bgue1h16qe5iy" path="res://projectiles/arrow/arrow.tscn" id="2_e8y2e"]
 [ext_resource type="Texture2D" uid="uid://dohxjuw3uhbb6" path="res://mobs/skeleton_archer/Skeleton Archer.png" id="2_hhhwu"]
 [ext_resource type="AudioStream" uid="uid://dadk5j1i2bdoq" path="res://mobs/orc/sounds/woosh 10.wav" id="6_3kymv"]
 [ext_resource type="AudioStream" uid="uid://bfsrkybaj21uh" path="res://mobs/orc/sounds/Damage.wav" id="7_258sv"]
@@ -258,6 +259,7 @@ collision_layer = 2
 collision_mask = 6
 motion_mode = 1
 script = ExtResource("1_0koda")
+projectile = ExtResource("2_e8y2e")
 _animated_sprite_2d = NodePath("AnimatedSprite2D")
 _take_damage_audio_player = NodePath("HurtAudioPlayer")
 attacking_max_radius = 200.0
@@ -265,8 +267,6 @@ attacking_min_radius = 100.0
 min_attack_cooldown = 3.0
 max_attack_cooldown = 5.0
 speed = 50.0
-acceleration = 700.0
-deceleration = 900.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1810622994]
 shape = SubResource("CircleShape2D_bteyy")

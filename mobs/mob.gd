@@ -11,6 +11,9 @@ enum MobState {
 @export var _animated_sprite_2d: AnimatedSprite2D = null
 @export var _take_damage_audio_player: AudioStreamPlayer2D = null
 @export_subgroup("Stats")
+@export var attack_damage := 10
+@export var block_damage := 10
+@export var push_strength := 300.0
 @export var dropped_experience := 8
 @export_subgroup("Parameters")
 @export var attacking_max_radius := 90.0
@@ -187,7 +190,7 @@ func _drop_experience() -> void:
 	var gem: ExperienceGem = preload("uid://bqcg87sjsvh83").instantiate()
 	gem.experience = dropped_experience
 	gem.global_position = global_position
-	get_tree().current_scene.add_child(gem)
+	get_tree().current_scene.add_child.call_deferred(gem)
 
 
 func _setup_attack_timer() -> void:
@@ -198,15 +201,15 @@ func _setup_attack_timer() -> void:
 func _setup_raycasts() -> void:
 	_avoidance_raycast_left.target_position = Vector2(avoidance_range, 0.0)
 	_avoidance_raycast_left.rotation = avoidance_cone_angle / 2.0
-	_avoidance_raycast_left.set_collision_mask_value(PLAYER_PHYSICS_LAYER, false)
-	_avoidance_raycast_left.set_collision_mask_value(MOBS_PHYSICS_LAYER, true)
-	_avoidance_raycast_left.set_collision_mask_value(WALLS_PHYSICS_LAYER, true)
+	_avoidance_raycast_left.set_collision_mask_value(GameManager.PLAYER_PHYSICS_LAYER, false)
+	_avoidance_raycast_left.set_collision_mask_value(GameManager.MOBS_PHYSICS_LAYER, true)
+	_avoidance_raycast_left.set_collision_mask_value(GameManager.WALLS_PHYSICS_LAYER, true)
 	
 	_avoidance_raycast_right.target_position = Vector2(avoidance_range, 0.0)
 	_avoidance_raycast_right.rotation = -avoidance_cone_angle / 2.0
-	_avoidance_raycast_right.set_collision_mask_value(PLAYER_PHYSICS_LAYER, false)
-	_avoidance_raycast_right.set_collision_mask_value(MOBS_PHYSICS_LAYER, true)
-	_avoidance_raycast_right.set_collision_mask_value(WALLS_PHYSICS_LAYER, true)
+	_avoidance_raycast_right.set_collision_mask_value(GameManager.PLAYER_PHYSICS_LAYER, false)
+	_avoidance_raycast_right.set_collision_mask_value(GameManager.MOBS_PHYSICS_LAYER, true)
+	_avoidance_raycast_right.set_collision_mask_value(GameManager.WALLS_PHYSICS_LAYER, true)
 	
 	add_child(_avoidance_raycast_left)
 	add_child(_avoidance_raycast_right)

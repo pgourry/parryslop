@@ -1,5 +1,10 @@
 extends Node
 
+const PLAYER_PHYSICS_LAYER := 1
+const MOBS_PHYSICS_LAYER := 2
+const WALLS_PHYSICS_LAYER := 3
+const PICKUPS_PHYSICS_LAYER := 4
+
 var hitstop_active := false
 
 

@@ -1,8 +1,6 @@
 class_name Orc extends Mob
 
 @export_subgroup("Stats")
-@export var attack_damage := 10
-@export var block_damage := 10
 @export var dash_strength := 300.0
 
 @onready var _hitbox: Area2D = %Hitbox

@@ -258,8 +258,6 @@ script = ExtResource("1_fbdti")
 _animated_sprite_2d = NodePath("AnimatedSprite2D")
 _take_damage_audio_player = NodePath("HurtAudioPlayer")
 avoidance_cone_angle = 1.0471975511965976
-acceleration = 700.0
-deceleration = 900.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1810622994]
 shape = SubResource("CircleShape2D_bteyy")

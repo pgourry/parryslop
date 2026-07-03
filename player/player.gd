@@ -254,7 +254,7 @@ func _calculate_required_experience(level: int) -> int:
 	return 10 * level
 
 
-func handle_hit(attacker: Mob) -> void:
+func handle_hit(attacker: Node2D) -> void:
 	if _current_state == PlayerState.BLOCKING:
 		var hit_direction := global_position.direction_to(attacker.global_position)
 		var hit_left := hit_direction.x < 0
@@ -265,15 +265,38 @@ func handle_hit(attacker: Mob) -> void:
 		if _current_parry_time <= parry_time and _parry_chain < max_parry_chain:
 			_block_audio_player.stream = preload("uid://1g1w0rukjj1q")
 			_block_audio_player.play()
-			_transition_to_state(PlayerState.RIPOSTE)
+			if attacker is Mob:
+				zoom_camera(1.05, 0.6)
+				GameManager.create_hitstop(hitstop_time, 3)
+				_transition_to_state(PlayerState.RIPOSTE)
+			elif attacker is Projectile:
+				attacker.deflect(self, false, true)
+				zoom_camera(1.05, 0.3)
+				GameManager.create_hitstop(hitstop_time, 3)
 		else:
 			_block_audio_player.stream = preload("uid://chphb6hyo2twl")
 			_block_audio_player.play()
-			block_stamina -= attacker.block_damage
-			get_pushed(hit_direction, 300)
+			var stamina_damage := 0.0
+			var push_strength := 0.0
+			if attacker is Mob:
+				stamina_damage = attacker.block_damage
+				push_strength = attacker.push_strength
+			elif attacker is Projectile:
+				stamina_damage = attacker.block_damage
+				push_strength = attacker.push_strength
+				attacker.destroy()
+			block_stamina -= stamina_damage
+			get_pushed(hit_direction, push_strength)
 		
 	elif _is_vulnerable():
-		take_damage(attacker.attack_damage)
+		var damage_taken := 0
+		if attacker is Mob:
+			damage_taken = attacker.attack_damage
+		elif attacker is Projectile:
+			damage_taken = attacker.player_damage
+			attacker.destroy()
+		take_damage(damage_taken)
+	
 	else:
 		print("Invincibility frames")
 
@@ -286,12 +309,11 @@ func block() -> void:
 func riposte() -> void:
 	_character_sprite.play("riposte")
 	_parry_chain += 1
-	
-	zoom_camera(1.05, 0.6)
-	GameManager.create_hitstop(hitstop_time, 3)
 
 
 func take_damage(amount: int) -> void:
+	if amount == 0:
+		return
 	health -= amount
 	_damage_invincibility_timer.start()
 	print("Took damage")

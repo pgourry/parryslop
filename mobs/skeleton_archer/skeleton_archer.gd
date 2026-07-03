@@ -1,8 +1,6 @@
 class_name SkeletonArcher extends Mob
 
-@export_subgroup("Stats")
-@export var attack_damage := 10
-@export var block_damage := 10
+@export var projectile: PackedScene = null
 
 @onready var _attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
 
@@ -46,8 +44,13 @@ func _on_dead_state_entered() -> void:
 func _on_frame_changed() -> void:
 	match _animated_sprite_2d.animation:
 		"attack":
-			if _animated_sprite_2d.frame == 3:
+			if _animated_sprite_2d.frame == 6 and projectile != null:
 				_attack_audio_player.play()
+				var arrow: Projectile = projectile.instantiate()
+				arrow.projectile_owner = self
+				arrow.global_position = global_position
+				arrow.look_at(_player.global_position)
+				get_tree().current_scene.add_child.call_deferred(arrow)
 
 
 func _on_animation_finished() -> void:

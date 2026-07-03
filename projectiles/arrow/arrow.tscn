@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bgue1h16qe5iy"]
+
+[ext_resource type="Texture2D" uid="uid://csc32psa764cj" path="res://projectiles/arrow/Arrow03(100x100).png" id="1_3l46j"]
+[ext_resource type="Script" uid="uid://dldwdta3j854i" path="res://projectiles/projectile.gd" id="1_ivdpe"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ivdpe"]
+radius = 6.0
+height = 38.0
+
+[node name="Arrow" type="Area2D" unique_id=918636786]
+z_index = 20
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_ivdpe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2088324576]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_3l46j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=267288910]
+position = Vector2(2, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ivdpe")

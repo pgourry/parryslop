@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bqcg87sjsvh83"]
 
-[ext_resource type="Script" uid="uid://ho6y0k0jbbem" path="res://pickups/experience_gem.gd" id="1_a0x65"]
-[ext_resource type="Texture2D" uid="uid://dw5jip7navnvb" path="res://pickups/tile_0067.png" id="2_7xy0m"]
+[ext_resource type="Script" uid="uid://ho6y0k0jbbem" path="res://pickups/experience_gem/experience_gem.gd" id="1_a0x65"]
+[ext_resource type="Texture2D" uid="uid://dw5jip7navnvb" path="res://pickups/experience_gem/tile_0067.png" id="2_7xy0m"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1ckwn"]
 radius = 7.0
