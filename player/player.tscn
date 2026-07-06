@@ -288,6 +288,16 @@ z_index = 10
 collision_mask = 4
 motion_mode = 1
 script = ExtResource("1_oul6g")
+max_block_stamina = null
+damage = null
+block_stamina_regen = null
+block_cooldown = null
+block_regen_cooldown = null
+parry_time = null
+max_parry_chain = null
+damage_invincibility_time = null
+hitstop_time = null
+max_health = null
 speed = 200.0
 acceleration = 1800.0
 deceleration = 1800.0
@@ -311,9 +321,6 @@ texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_hg6s5")
 animation = &"idle"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=532594713]
-unique_name_in_owner = true
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=2080624741]
 unique_name_in_owner = true

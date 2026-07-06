@@ -12,6 +12,7 @@ extends CanvasLayer
 @onready var _stamina_bar: ProgressBar = %StaminaBar
 @onready var _stamina_label: Label = %StaminaLabel
 @onready var _max_stamina_label: Label = %MaxStaminaLabel
+@onready var _time_label: Label = %TimeLabel
 
 var _experience_tween: Tween = null
 var _health_tween: Tween = null
@@ -25,6 +26,7 @@ var max_health := 100: set = _set_max_health
 var health := max_health: set = _set_health
 var max_stamina := 100.0: set = _set_max_stamina
 var stamina := max_stamina: set = _set_stamina
+var current_time := "00:00": set = _set_time
 
 
 func _set_experience(value: int) -> void:
@@ -84,3 +86,8 @@ func _set_max_stamina(value: float) -> void:
 	max_stamina = value
 	_stamina_bar.max_value = max_stamina
 	_max_stamina_label.text = str(int(max_health))
+
+
+func _set_time(value: String) -> void:
+	current_time = value
+	_time_label.text = value

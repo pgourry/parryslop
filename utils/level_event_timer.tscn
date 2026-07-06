@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cgo30ap6xqr34"]
+
+[ext_resource type="Script" uid="uid://cvqwlcddxf6ej" path="res://utils/level_event_timer.gd" id="1_nl05u"]
+
+[node name="LevelEventTimer" type="Node" unique_id=1120179571]
+script = ExtResource("1_nl05u")
+
+[node name="Timer" type="Timer" parent="." unique_id=347953113]
+unique_name_in_owner = true
+ignore_time_scale = true

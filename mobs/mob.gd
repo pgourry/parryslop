@@ -249,6 +249,11 @@ func _calculate_avoidance_force(raycast: RayCast2D) -> Vector2:
 
 func take_damage(amount: int) -> void:
 	health -= amount
+	
+	var damage_indicator: DamageIndicator = preload("uid://2i0x1nj6lcx8").instantiate()
+	add_child(damage_indicator)
+	damage_indicator.display(amount)
+	
 	if _take_damage_audio_player != null:
 		_take_damage_audio_player.play()
 	if health > 0:

@@ -69,7 +69,6 @@ func _setup_attack_timer() -> void:
 	_attack_timer.timeout.connect(func() -> void:
 		call_deferred("_transition_to_state", MobState.ATTACKING)
 		_attack_timer.wait_time = randf_range(min_attack_cooldown, max_attack_cooldown)
-		print(_attack_timer.wait_time)
 	)
 	add_child(_attack_timer)
 	_attack_timer.start()

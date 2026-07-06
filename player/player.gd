@@ -17,18 +17,19 @@ enum PlayerState {
 @export var parry_time := 0.2
 @export var max_parry_chain := 1
 @export var damage_invincibility_time := 1.0
-@export var hitstop_time := 0.2
 
 @onready var _collision_shape_2d: CollisionShape2D = %CollisionShape2D
 @onready var _pickup_range: Area2D = %PickupRange
 @onready var _character_sprite: AnimatedSprite2D = %CharacterSprite
-@onready var _camera_2d: Camera2D = %Camera2D
 @onready var _hitbox: Area2D = %Hitbox
 @onready var _block_particles: GPUParticles2D = %BlockParticles
 @onready var _block_audio_player: AudioStreamPlayer2D = %BlockAudioPlayer
 @onready var _attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
 @onready var _health_bar: ProgressBar = %HealthBar
 @onready var _stamina_bar: ProgressBar = %StaminaBar
+
+signal parried(attacker: Node2D)
+signal attacked(target: Mob)
 
 var _current_state: PlayerState = PlayerState.READY
 var _level := 1: set = _set_level
@@ -38,7 +39,6 @@ var _parry_chain := 0
 var _block_cooldown_timer := Timer.new()
 var _block_regen_timer := Timer.new()
 var _damage_invincibility_timer := Timer.new()
-var _camera_tween: Tween = null
 
 var experience := 0: set = _set_experience
 var block_stamina := max_block_stamina: set = _set_block_stamina
@@ -58,16 +58,10 @@ func _ready() -> void:
 	_hitbox.body_entered.connect(func (body: Node2D) -> void:
 		if body is Mob:
 			body.take_damage(damage)
-			GameManager.create_hitstop(hitstop_time, 3)
+			attacked.emit(body)
 	)
 	
-	_set_level(_level)
-	_set_required_experience(_required_experience)
-	_set_experience(experience)
-	_set_max_health(max_health)
-	_set_health(max_health)
-	_set_max_block_stamina(max_block_stamina)
-	_set_block_stamina(max_block_stamina)
+	_setup_ui()
 	
 	_transition_to_state(_current_state)
 
@@ -190,6 +184,9 @@ func _set_level(value: int) -> void:
 
 
 func _set_max_health(value: int) -> void:
+	if not is_node_ready():
+		return
+	
 	max_health = value
 	_health_bar.max_value = max_health
 	InGameUI.max_health = max_health
@@ -219,7 +216,11 @@ func _set_block_stamina(value: float) -> void:
 
 
 func _set_max_block_stamina(value: float) -> void:
+	if not is_node_ready():
+		return
+	
 	max_block_stamina = value
+	print(_stamina_bar)
 	_stamina_bar.max_value = max_block_stamina
 	InGameUI.max_stamina = max_block_stamina
 
@@ -239,15 +240,13 @@ func _setup_timers() -> void:
 
 
 func _setup_ui() -> void:
-	_health_bar.max_value = max_health
-	_health_bar.value = health
-	InGameUI.max_health = max_health
-	InGameUI.health = health
-	
-	_stamina_bar.max_value = max_block_stamina
-	_stamina_bar.value = block_stamina
-	InGameUI.max_stamina = max_block_stamina
-	InGameUI.stamina = block_stamina
+	_set_level(_level)
+	_set_required_experience(_required_experience)
+	_set_experience(experience)
+	_set_max_health(max_health)
+	_set_health(max_health)
+	_set_max_block_stamina(max_block_stamina)
+	_set_block_stamina(max_block_stamina)
 
 
 func _calculate_required_experience(level: int) -> int:
@@ -265,14 +264,11 @@ func handle_hit(attacker: Node2D) -> void:
 		if _current_parry_time <= parry_time and _parry_chain < max_parry_chain:
 			_block_audio_player.stream = preload("uid://1g1w0rukjj1q")
 			_block_audio_player.play()
+			parried.emit(attacker)
 			if attacker is Mob:
-				zoom_camera(1.05, 0.6)
-				GameManager.create_hitstop(hitstop_time, 3)
 				_transition_to_state(PlayerState.RIPOSTE)
 			elif attacker is Projectile:
 				attacker.deflect(self, false, true)
-				zoom_camera(1.05, 0.3)
-				GameManager.create_hitstop(hitstop_time, 3)
 		else:
 			_block_audio_player.stream = preload("uid://chphb6hyo2twl")
 			_block_audio_player.play()
@@ -326,16 +322,3 @@ func get_pushed(hit_direction: Vector2, strength: float) -> void:
 func die() -> void:
 	_character_sprite.play("die")
 	_collision_shape_2d.set_deferred("disabled", true)
-
-
-func zoom_camera(zoom_value: float, zoom_duration: float) -> void:
-	if _camera_tween != null:
-		_camera_tween.kill()
-	
-	var step_duration := zoom_duration / 3.0
-	_camera_tween = create_tween()
-	_camera_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
-	_camera_tween.tween_property(_camera_2d, "zoom", Vector2(zoom_value, zoom_value), step_duration)
-	_camera_tween.tween_interval(step_duration)
-	_camera_tween.set_ease(Tween.EASE_IN)
-	_camera_tween.tween_property(_camera_2d, "zoom", Vector2.ONE, step_duration)
