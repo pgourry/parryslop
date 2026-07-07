@@ -220,7 +220,6 @@ func _set_max_block_stamina(value: float) -> void:
 		return
 	
 	max_block_stamina = value
-	print(_stamina_bar)
 	_stamina_bar.max_value = max_block_stamina
 	InGameUI.max_stamina = max_block_stamina
 

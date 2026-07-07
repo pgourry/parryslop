@@ -1,18 +1,49 @@
 extends Node2D
 
+@export var level_events: Array[LevelEvent]
+
+@export_subgroup("Enemy Spawning")
+@export var spawn_point_camera_offset := 32
+
+@export_subgroup("Hit Effects")
 @export var hitstop_time := 0.2
 @export var camera_zoom_value := 1.05
 @export var camera_zoom_duration := 0.6
 
-@onready var _level_event_timer: LevelEventTimer = %LevelEventTimer
-@onready var _player: Player = %Player
-@onready var _camera_2d: Camera2D = %Camera2D
+@onready var _level_event_timer: LevelEventTimer
+@onready var _player: Player
+@onready var _camera_2d: Camera2D
+@onready var _spawning_points: PathFollow2D
 
 var _camera_tween: Tween = null
 
 
 func _ready() -> void:
 	InGameUI.current_time = "00:00"
+	
+	_setup_player()
+	_setup_camera()
+	_setup_spawning_points()
+	_setup_level_event_timer()
+
+
+func _run_command(command: LevelCommand) -> void:
+	if command is SpawnEnemyCommand:
+		var enemy: PackedScene = EnemyDatabase.get_enemy_scene(command.enemy)
+		assert(enemy != null, "Enemy is missing packed scene")
+		for index in range(command.amount):
+			_spawn_enemy(enemy)
+
+
+func _spawn_enemy(enemy: PackedScene) -> void:
+	_spawning_points.progress_ratio = randf()
+	var new_enemy: Mob = enemy.instantiate()
+	new_enemy.global_position = _spawning_points.global_position
+	get_tree().current_scene.add_child(new_enemy)
+
+
+func _setup_player() -> void:
+	_player = preload("uid://bwfhkx7jgu752").instantiate()
 	
 	_player.parried.connect(func(attacker: Node2D) -> void:
 		GameManager.create_hitstop(hitstop_time, 3)
@@ -26,6 +57,36 @@ func _ready() -> void:
 		GameManager.create_hitstop(hitstop_time, 3)
 	)
 	
+	add_child(_player)
+
+
+func _setup_camera() -> void:
+	_camera_2d = Camera2D.new()
+	_player.add_child(_camera_2d)
+
+
+func _setup_spawning_points() -> void:
+	var path_2d = Path2D.new()
+	var camera_dimensions := get_viewport_rect().size
+	
+	var path_curve = Curve2D.new()
+	var offset = camera_dimensions / 2.0
+	path_curve.add_point(Vector2(-offset.x - spawn_point_camera_offset, -offset.y - spawn_point_camera_offset))
+	path_curve.add_point(Vector2(offset.x + spawn_point_camera_offset, -offset.y - spawn_point_camera_offset))
+	path_curve.add_point(Vector2(offset.x + spawn_point_camera_offset, offset.y + spawn_point_camera_offset))
+	path_curve.add_point(Vector2(-offset.x - spawn_point_camera_offset, offset.y + spawn_point_camera_offset))
+	path_curve.add_point(Vector2(-offset.x - spawn_point_camera_offset, -offset.y - spawn_point_camera_offset))
+	path_2d.curve = path_curve
+	
+	_spawning_points = PathFollow2D.new()
+	_player.add_child(path_2d)
+	path_2d.add_child(_spawning_points)
+
+
+func _setup_level_event_timer() -> void:
+	_level_event_timer = LevelEventTimer.new()
+	_level_event_timer.level_events = level_events
+	
 	_level_event_timer.time_updated.connect(func(time: String) -> void:
 		InGameUI.current_time = time
 	)
@@ -35,11 +96,9 @@ func _ready() -> void:
 			_run_command(command)
 	)
 	
+	add_child(_level_event_timer)
+	
 	_level_event_timer.start()
-
-
-func _run_command(command: LevelCommand) -> void:
-	pass
 
 
 func zoom_camera(zoom_value: float, zoom_duration: float) -> void:

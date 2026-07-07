@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://bwkmh1l8ruu0s"
 InGameUI="*uid://gxuayruongcq"
+EnemyDatabase="*uid://c5jb42l2im1sb"
 
 [editor_plugins]
 

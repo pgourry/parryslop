@@ -1,41 +1,26 @@
 [gd_scene format=3 uid="uid://d4jg66dtp2t6u"]
 
 [ext_resource type="Script" uid="uid://bfhgd62qoxiu2" path="res://levels/level.gd" id="1_hjsbj"]
-[ext_resource type="PackedScene" uid="uid://cgo30ap6xqr34" path="res://utils/level_event_timer.tscn" id="2_5mrsh"]
-[ext_resource type="PackedScene" uid="uid://bwfhkx7jgu752" path="res://player/player.tscn" id="2_cwqvt"]
-[ext_resource type="PackedScene" uid="uid://0domdxcgac4h" path="res://mobs/orc/orc.tscn" id="3_cwqvt"]
+[ext_resource type="Script" uid="uid://ujburk2vsm2c" path="res://levels/utils/level_event.gd" id="3_gjl0y"]
+[ext_resource type="Script" uid="uid://4s6uue1v51eg" path="res://levels/utils/level_commands/spawn_enemy_command.gd" id="4_vnv7o"]
 
-[sub_resource type="Curve2D" id="Curve2D_cwqvt"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -608, -352, 0, 0, 0, 0, 608, -352, 0, 0, 0, 0, 608, 352, 0, 0, 0, 0, -608, 352, 0, 0, 0, 0, -608, -352)
-}
-point_count = 5
+[sub_resource type="Resource" id="Resource_cwqvt"]
+script = ExtResource("4_vnv7o")
+amount = 1
+metadata/_custom_type_script = "uid://4s6uue1v51eg"
+
+[sub_resource type="Resource" id="Resource_safpt"]
+script = ExtResource("4_vnv7o")
+enemy = 1
+amount = 1
+metadata/_custom_type_script = "uid://4s6uue1v51eg"
+
+[sub_resource type="Resource" id="Resource_5mrsh"]
+script = ExtResource("3_gjl0y")
+trigger_time = 3
+commands = Array[Resource]([SubResource("Resource_cwqvt"), SubResource("Resource_safpt")])
+metadata/_custom_type_script = "uid://ujburk2vsm2c"
 
 [node name="Level" type="Node2D" unique_id=852921075]
 script = ExtResource("1_hjsbj")
-
-[node name="LevelEventTimer" parent="." unique_id=1120179571 instance=ExtResource("2_5mrsh")]
-unique_name_in_owner = true
-
-[node name="Player" parent="." unique_id=1924622727 instance=ExtResource("2_cwqvt")]
-unique_name_in_owner = true
-position = Vector2(576, 320)
-max_block_stamina = 100.0
-damage = 40
-block_stamina_regen = 0.5
-block_cooldown = 0.2
-block_regen_cooldown = 0.5
-parry_time = 0.2
-max_parry_chain = 1
-damage_invincibility_time = 1.0
-max_health = 100
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1111304679]
-unique_name_in_owner = true
-
-[node name="SpawningPoints" type="Path2D" parent="Player" unique_id=216896657]
-unique_name_in_owner = true
-curve = SubResource("Curve2D_cwqvt")
-
-[node name="Orc" parent="." unique_id=2066299030 instance=ExtResource("3_cwqvt")]
-position = Vector2(224, 176)
+level_events = Array[ExtResource("3_gjl0y")]([SubResource("Resource_5mrsh")])
