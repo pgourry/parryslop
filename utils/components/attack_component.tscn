@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://civo03m1trdf5"]
+
+[ext_resource type="Script" uid="uid://40gb5u3k6eb3" path="res://utils/components/attack_component.gd" id="1_5fly3"]
+
+[node name="AttackComponent" type="Node2D" unique_id=369722189]
+script = ExtResource("1_5fly3")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=765305268]
+unique_name_in_owner = true
+one_shot = true

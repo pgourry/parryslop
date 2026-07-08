@@ -1,6 +1,7 @@
 class_name ObstacleAvoidanceComponent extends Node2D
 
 @export var velocity_component: VelocityComponent
+@export var target: Node2D
 @export var avoidance_range := 50.0
 @export_range(0, 180, 0.1, "radians") var avoidance_cone_angle := PI / 2.0
 @export var avoidance_strength := 10000.0
@@ -13,6 +14,7 @@ var _avoidance_raycast_right := RayCast2D.new()
 
 
 func _ready() -> void:
+	assert(velocity_component != null, "Avoidance Component needs a Velocity Component")
 	_setup_raycasts()
 
 
@@ -48,8 +50,17 @@ func _calculate_avoidance_force(raycast: RayCast2D) -> Vector2:
 
 
 func _get_total_avoidance_force() -> Vector2:
+	var direction := velocity_component.velocity
+	if target != null:
+		direction = global_position.direction_to(target.global_position)
+	
+	_avoidance_raycast_left.rotation = direction.angle() - avoidance_cone_angle / 2.0
+	_avoidance_raycast_right.rotation = direction.angle() + avoidance_cone_angle / 2.0
+	_avoidance_raycast_left.force_raycast_update()
+	_avoidance_raycast_right.force_raycast_update()
+	
 	return _calculate_avoidance_force(_avoidance_raycast_left) + _calculate_avoidance_force(_avoidance_raycast_right)
 
 
-func add_avoidance() -> void:
-	velocity_component.add_force(_get_total_avoidance_force())
+func add_avoidance(delta: float) -> void:
+	velocity_component.add_velocity_restricted(_get_total_avoidance_force() * delta)

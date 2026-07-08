@@ -16,11 +16,16 @@ func _set_health(value: int) -> void:
 	health = clampi(value, 0, max_health)
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, display_damage: bool = false) -> void:
 	if amount <= 0:
 		return
 	
 	health -= amount
+	
+	if display_damage:
+		var damage_indicator: DamageIndicator = preload("uid://2i0x1nj6lcx8").instantiate()
+		add_child(damage_indicator)
+		damage_indicator.display(amount)
 	
 	if health > 0:
 		was_hurt.emit()

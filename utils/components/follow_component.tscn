@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bqmx8sikiyrb0"]
+
+[ext_resource type="Script" uid="uid://dmqjrdtysf84v" path="res://utils/components/follow_component.gd" id="1_8l64e"]
+
+[node name="FollowComponent" type="Node2D" unique_id=1549975463]
+script = ExtResource("1_8l64e")

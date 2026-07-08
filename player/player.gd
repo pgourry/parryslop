@@ -59,6 +59,9 @@ func _ready() -> void:
 		if body is Mob:
 			body.take_damage(damage)
 			attacked.emit(body)
+		elif body is Orc:
+			body.health_component.take_damage(damage, true)
+			attacked.emit(body)
 	)
 	
 	_setup_ui()

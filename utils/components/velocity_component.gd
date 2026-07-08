@@ -1,5 +1,6 @@
 class_name VelocityComponent extends Node
 
+@export var moving_entity: Node2D = null
 @export var max_speed := 70.0
 @export var acceleration := 700.0
 @export var deceleration := 900.0
@@ -7,6 +8,10 @@ class_name VelocityComponent extends Node
 signal stopped
 
 var velocity := Vector2.ZERO
+
+
+func _ready() -> void:
+	assert(moving_entity != null, "Velocity component needs a Node2D entity to manage")
 
 
 func accelerate(direction: Vector2, delta: float) -> void:
@@ -24,5 +29,16 @@ func decelerate(delta: float) -> void:
 		stopped.emit()
 
 
-func add_force(force: Vector2) -> void:
-	velocity += force
+func add_velocity(added_velocity: Vector2) -> void:
+	velocity += added_velocity
+
+
+func add_velocity_restricted(added_velocity: Vector2) -> void:
+	velocity += added_velocity
+	velocity = velocity.limit_length(max_speed)
+
+
+func move() -> void:
+	if moving_entity is CharacterBody2D:
+		moving_entity.velocity = velocity
+		moving_entity.move_and_slide()

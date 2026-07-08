@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://gaas3mqid22a"]
+
+[ext_resource type="Script" uid="uid://b3x751wiy7ou4" path="res://utils/components/obstacle_avoidance_component.gd" id="1_p7itr"]
+
+[node name="ObstacleAvoidanceComponent" type="Node2D" unique_id=1884850481]
+script = ExtResource("1_p7itr")

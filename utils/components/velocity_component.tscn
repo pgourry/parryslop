@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cuqmkaticlti"]
+
+[ext_resource type="Script" uid="uid://b1a754rd85xbj" path="res://utils/components/velocity_component.gd" id="1_y1u61"]
+
+[node name="VelocityComponent" type="Node" unique_id=1075996670]
+script = ExtResource("1_y1u61")

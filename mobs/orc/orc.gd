@@ -1,70 +1,43 @@
-class_name Orc extends Mob
+class_name Orc extends CharacterBody2D
 
 @export_subgroup("Stats")
 @export var dash_strength := 300.0
+@export_subgroup("Parameters")
+@export var attacking_max_radius := 90.0
+@export var attacking_min_radius := 70.0
+@export var min_attack_cooldown := 1.0
+@export var max_attack_cooldown := 2.0
 
-@onready var _hitbox: Area2D = %Hitbox
-@onready var _attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
-
-var _attack_handled := false
+@onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
+@onready var hitbox: Area2D = %Hitbox
+@onready var hurt_audio_player: AudioStreamPlayer2D = %HurtAudioPlayer
+@onready var attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
+@onready var health_component: HealthComponent = %HealthComponent
+@onready var velocity_component: VelocityComponent = %VelocityComponent
+@onready var follow_component: FollowComponent = %FollowComponent
+@onready var obstacle_avoidance_component: ObstacleAvoidanceComponent = %ObstacleAvoidanceComponent
+@onready var attack_component: AttackComponent = %AttackComponent
+@onready var state_machine: StateMachine = %StateMachine
 
 
 func _ready() -> void:
-	_hitbox.body_entered.connect(func(body: Node2D) -> void:
-		if body is Player and not _attack_handled:
-			body.handle_hit(self)
-			_attack_handled = true
-	)
+	if get_parent().get_node("Player") is Player:
+		var player: Player = get_parent().get_node("Player")
+		follow_component.target = player
+		obstacle_avoidance_component.target = player
+		attack_component.target = player
 	
-	super()
+	health_component.was_hurt.connect(_on_hurt)
+	health_component.died.connect(_on_dead)
 
 
-func _on_idle_state_entered() -> void:
-	_animated_sprite_2d.play("idle")
+func _on_hurt() -> void:
+	state_machine.transition_to_state(OrcState.HURT)
 
 
-func _on_following_state_entered() -> void:
-	_animated_sprite_2d.play("walk")
+func _on_dead() -> void:
+	state_machine.transition_to_state(OrcState.DEAD)
 
 
-func _on_attacking_state_entered() -> void:
-	_animated_sprite_2d.play("attack")
-	_attack_handled = false
-	
-	super()
-
-
-func _on_hurt_state_entered() -> void:
-	_animated_sprite_2d.play("hurt")
-
-
-func _on_dead_state_entered() -> void:
-	_animated_sprite_2d.play("die")
-	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
-	tween.tween_property(_animated_sprite_2d, "modulate", Color(_animated_sprite_2d.modulate, 0.0), 0.5)
-	
-	_drop_experience()
-
-
-func _on_frame_changed() -> void:
-	match _animated_sprite_2d.animation:
-		"attack":
-			if _animated_sprite_2d.frame == 3:
-				_attack_audio_player.play()
-				_dash()
-
-
-func _on_animation_finished() -> void:
-	match _animated_sprite_2d.animation:
-		"attack":
-			_transition_to_state(MobState.IDLE)
-		"hurt":
-			_transition_to_state(MobState.IDLE)
-		"die":
-			queue_free()
-
-
-func _dash() -> void:
-	var direction := global_position.direction_to(_player.global_position)
-	velocity += dash_strength * direction
+func can_attack() -> bool:
+	return attack_component.attack_timer.is_stopped()

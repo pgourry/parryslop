@@ -7,6 +7,17 @@
 [ext_resource type="Script" uid="uid://j2knd42alfsc" path="res://addons/goutte.animated_shape_2d/shape_frame_2d.gd" id="4_il41e"]
 [ext_resource type="AudioStream" uid="uid://dadk5j1i2bdoq" path="res://mobs/orc/sounds/woosh 10.wav" id="6_il41e"]
 [ext_resource type="AudioStream" uid="uid://bfsrkybaj21uh" path="res://mobs/orc/sounds/Damage.wav" id="7_fbdti"]
+[ext_resource type="PackedScene" uid="uid://cuqmkaticlti" path="res://utils/components/velocity_component.tscn" id="8_t5sf0"]
+[ext_resource type="PackedScene" uid="uid://bxyt3216vykqa" path="res://utils/components/health_component.tscn" id="9_0wjiw"]
+[ext_resource type="PackedScene" uid="uid://bqmx8sikiyrb0" path="res://utils/components/follow_component.tscn" id="10_1mjsb"]
+[ext_resource type="PackedScene" uid="uid://gaas3mqid22a" path="res://utils/components/obstacle_avoidance_component.tscn" id="11_8waww"]
+[ext_resource type="Script" uid="uid://c5qphldrwp7oi" path="res://utils/state_machine/state_machine.gd" id="11_473dn"]
+[ext_resource type="Script" uid="uid://4ker5w0eke2v" path="res://mobs/orc/states/idle.gd" id="12_dqol1"]
+[ext_resource type="PackedScene" uid="uid://civo03m1trdf5" path="res://utils/components/attack_component.tscn" id="12_eaggw"]
+[ext_resource type="Script" uid="uid://oke7ywni1tsg" path="res://mobs/orc/states/following.gd" id="13_dqol1"]
+[ext_resource type="Script" uid="uid://urp05hdmh33r" path="res://mobs/orc/states/attacking.gd" id="16_oc7f2"]
+[ext_resource type="Script" uid="uid://cnc5smqqjobnd" path="res://mobs/orc/states/hurt.gd" id="17_d2ckd"]
+[ext_resource type="Script" uid="uid://dtlk2pmpm0f71" path="res://mobs/orc/states/dead.gd" id="18_pydr8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bteyy"]
 radius = 16.0
@@ -250,14 +261,11 @@ data = {
 }
 metadata/_custom_type_script = "uid://d3x5rtdgix36i"
 
-[node name="Orc" type="CharacterBody2D" unique_id=2066299030 node_paths=PackedStringArray("_animated_sprite_2d", "_take_damage_audio_player")]
+[node name="Orc" type="CharacterBody2D" unique_id=2066299030]
 collision_layer = 2
 collision_mask = 6
 motion_mode = 1
 script = ExtResource("1_fbdti")
-_animated_sprite_2d = NodePath("AnimatedSprite2D")
-_take_damage_audio_player = NodePath("HurtAudioPlayer")
-avoidance_cone_angle = 1.0471975511965976
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1810622994]
 shape = SubResource("CircleShape2D_bteyy")
@@ -293,3 +301,45 @@ bus = &"SFX"
 unique_name_in_owner = true
 stream = ExtResource("7_fbdti")
 bus = &"SFX"
+
+[node name="Components" type="Node2D" parent="." unique_id=1300921146]
+
+[node name="VelocityComponent" parent="Components" unique_id=1075996670 node_paths=PackedStringArray("moving_entity") instance=ExtResource("8_t5sf0")]
+unique_name_in_owner = true
+moving_entity = NodePath("../..")
+
+[node name="HealthComponent" parent="Components" unique_id=2116158207 instance=ExtResource("9_0wjiw")]
+unique_name_in_owner = true
+
+[node name="FollowComponent" parent="Components" unique_id=1549975463 node_paths=PackedStringArray("velocity_component", "sprite") instance=ExtResource("10_1mjsb")]
+unique_name_in_owner = true
+velocity_component = NodePath("../VelocityComponent")
+sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="ObstacleAvoidanceComponent" parent="Components" unique_id=1884850481 node_paths=PackedStringArray("velocity_component") instance=ExtResource("11_8waww")]
+unique_name_in_owner = true
+velocity_component = NodePath("../VelocityComponent")
+
+[node name="AttackComponent" parent="Components" unique_id=369722189 node_paths=PackedStringArray("attacker_sprite") instance=ExtResource("12_eaggw")]
+unique_name_in_owner = true
+attacker_sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="StateMachine" type="Node" parent="." unique_id=994373504 node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
+script = ExtResource("11_473dn")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=2035519376]
+script = ExtResource("12_dqol1")
+
+[node name="Following" type="Node" parent="StateMachine" unique_id=1492828934]
+script = ExtResource("13_dqol1")
+
+[node name="Attacking" type="Node" parent="StateMachine" unique_id=1605303218]
+script = ExtResource("16_oc7f2")
+
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=585479876]
+script = ExtResource("17_d2ckd")
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=702262047]
+script = ExtResource("18_pydr8")
