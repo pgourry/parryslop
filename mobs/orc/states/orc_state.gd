@@ -2,7 +2,7 @@ class_name OrcState extends State
 
 const IDLE = "Idle"
 const FOLLOWING = "Following"
-const ATTACKING = "Attacking"
+const DASHATTACK = "DashAttack"
 const HURT = "Hurt"
 const DEAD = "Dead"
 

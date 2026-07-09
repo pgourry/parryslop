@@ -14,7 +14,7 @@ class_name Projectile extends Area2D
 
 var _traveled_distance := 0.0
 
-var projectile_owner: GameEntity = null
+var projectile_owner: Node2D = null
 
 func _ready() -> void:
 	_set_hurts_player(hurts_player)
@@ -49,7 +49,7 @@ func collide(body: Node2D) -> void:
 		destroy()
 
 
-func deflect(deflecter: GameEntity, hurt_player: bool, hurt_enemy: bool) -> void:
+func deflect(deflecter: Node2D, hurt_player: bool, hurt_enemy: bool) -> void:
 	hurts_player = hurt_player
 	hurts_enemy = hurt_enemy
 	speed += deflected_speed_boost

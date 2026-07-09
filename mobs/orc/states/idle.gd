@@ -11,7 +11,7 @@ func physics_update(delta: float) -> void:
 	
 	if orc.follow_component.target != null:
 		var distance := orc.global_position.distance_to(orc.follow_component.target.global_position)
-		if distance < orc.attacking_min_radius or distance > orc.attacking_max_radius:
+		if distance < orc.follow_component.min_radius or distance > orc.attack_range:
 			finished.emit(FOLLOWING)
-		elif orc.can_attack():
-			finished.emit(ATTACKING)
+		elif orc.attack_cooldown_timer.is_stopped():
+			finished.emit(DASHATTACK)

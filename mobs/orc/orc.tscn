@@ -13,9 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://gaas3mqid22a" path="res://utils/components/obstacle_avoidance_component.tscn" id="11_8waww"]
 [ext_resource type="Script" uid="uid://c5qphldrwp7oi" path="res://utils/state_machine/state_machine.gd" id="11_473dn"]
 [ext_resource type="Script" uid="uid://4ker5w0eke2v" path="res://mobs/orc/states/idle.gd" id="12_dqol1"]
-[ext_resource type="PackedScene" uid="uid://civo03m1trdf5" path="res://utils/components/attack_component.tscn" id="12_eaggw"]
 [ext_resource type="Script" uid="uid://oke7ywni1tsg" path="res://mobs/orc/states/following.gd" id="13_dqol1"]
-[ext_resource type="Script" uid="uid://urp05hdmh33r" path="res://mobs/orc/states/attacking.gd" id="16_oc7f2"]
+[ext_resource type="Script" uid="uid://urp05hdmh33r" path="res://mobs/orc/states/dash_attack.gd" id="16_oc7f2"]
 [ext_resource type="Script" uid="uid://cnc5smqqjobnd" path="res://mobs/orc/states/hurt.gd" id="17_d2ckd"]
 [ext_resource type="Script" uid="uid://dtlk2pmpm0f71" path="res://mobs/orc/states/dead.gd" id="18_pydr8"]
 
@@ -304,12 +303,12 @@ bus = &"SFX"
 
 [node name="Components" type="Node2D" parent="." unique_id=1300921146]
 
+[node name="HealthComponent" parent="Components" unique_id=2116158207 instance=ExtResource("9_0wjiw")]
+unique_name_in_owner = true
+
 [node name="VelocityComponent" parent="Components" unique_id=1075996670 node_paths=PackedStringArray("moving_entity") instance=ExtResource("8_t5sf0")]
 unique_name_in_owner = true
 moving_entity = NodePath("../..")
-
-[node name="HealthComponent" parent="Components" unique_id=2116158207 instance=ExtResource("9_0wjiw")]
-unique_name_in_owner = true
 
 [node name="FollowComponent" parent="Components" unique_id=1549975463 node_paths=PackedStringArray("velocity_component", "sprite") instance=ExtResource("10_1mjsb")]
 unique_name_in_owner = true
@@ -319,10 +318,6 @@ sprite = NodePath("../../AnimatedSprite2D")
 [node name="ObstacleAvoidanceComponent" parent="Components" unique_id=1884850481 node_paths=PackedStringArray("velocity_component") instance=ExtResource("11_8waww")]
 unique_name_in_owner = true
 velocity_component = NodePath("../VelocityComponent")
-
-[node name="AttackComponent" parent="Components" unique_id=369722189 node_paths=PackedStringArray("attacker_sprite") instance=ExtResource("12_eaggw")]
-unique_name_in_owner = true
-attacker_sprite = NodePath("../../AnimatedSprite2D")
 
 [node name="StateMachine" type="Node" parent="." unique_id=994373504 node_paths=PackedStringArray("initial_state")]
 unique_name_in_owner = true
@@ -335,7 +330,7 @@ script = ExtResource("12_dqol1")
 [node name="Following" type="Node" parent="StateMachine" unique_id=1492828934]
 script = ExtResource("13_dqol1")
 
-[node name="Attacking" type="Node" parent="StateMachine" unique_id=1605303218]
+[node name="DashAttack" type="Node" parent="StateMachine" unique_id=1605303218]
 script = ExtResource("16_oc7f2")
 
 [node name="Hurt" type="Node" parent="StateMachine" unique_id=585479876]

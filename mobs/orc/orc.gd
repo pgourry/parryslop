@@ -3,10 +3,7 @@ class_name Orc extends CharacterBody2D
 @export_subgroup("Stats")
 @export var dash_strength := 300.0
 @export_subgroup("Parameters")
-@export var attacking_max_radius := 90.0
-@export var attacking_min_radius := 70.0
-@export var min_attack_cooldown := 1.0
-@export var max_attack_cooldown := 2.0
+@export var attack_range := 90.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
 @onready var hitbox: Area2D = %Hitbox
@@ -16,19 +13,21 @@ class_name Orc extends CharacterBody2D
 @onready var velocity_component: VelocityComponent = %VelocityComponent
 @onready var follow_component: FollowComponent = %FollowComponent
 @onready var obstacle_avoidance_component: ObstacleAvoidanceComponent = %ObstacleAvoidanceComponent
-@onready var attack_component: AttackComponent = %AttackComponent
 @onready var state_machine: StateMachine = %StateMachine
 
+var attack_cooldown_timer := Timer.new()
 
 func _ready() -> void:
 	if get_parent().get_node("Player") is Player:
 		var player: Player = get_parent().get_node("Player")
 		follow_component.target = player
 		obstacle_avoidance_component.target = player
-		attack_component.target = player
 	
 	health_component.was_hurt.connect(_on_hurt)
 	health_component.died.connect(_on_dead)
+	
+	attack_cooldown_timer.one_shot = true
+	add_child(attack_cooldown_timer)
 
 
 func _on_hurt() -> void:
@@ -37,7 +36,3 @@ func _on_hurt() -> void:
 
 func _on_dead() -> void:
 	state_machine.transition_to_state(OrcState.DEAD)
-
-
-func can_attack() -> bool:
-	return attack_component.attack_timer.is_stopped()

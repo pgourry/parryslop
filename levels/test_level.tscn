@@ -16,4 +16,4 @@ position = Vector2(304, 400)
 position = Vector2(784, 224)
 
 [node name="Orc" parent="." unique_id=2066299030 instance=ExtResource("3_gmgay")]
-position = Vector2(368, 192)
+position = Vector2(464, 416)

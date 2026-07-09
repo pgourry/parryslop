@@ -1,5 +1,10 @@
 extends OrcState
 
+@export var health_damage := 10
+@export var stamina_damage := 10.0
+@export var min_cooldown := 1.0
+@export var max_cooldown := 2.0
+
 
 func _handle_frames() -> void:
 	if orc.animated_sprite_2d.animation == "attack":
@@ -15,16 +20,15 @@ func _handle_finished() -> void:
 
 
 func _dash() -> void:
-	if orc.attack_component.target != null:
-		var attack_direction = orc.global_position.direction_to(orc.attack_component.target.global_position)
-		orc.velocity_component.add_velocity(orc.dash_strength * attack_direction)
+	var attack_direction := orc.global_position.direction_to(orc.follow_component.target.global_position)
+	orc.velocity_component.add_velocity(orc.dash_strength * attack_direction)
 
 
 func enter(_previous_state_path: String, _data := {}) -> void:
 	orc.animated_sprite_2d.frame_changed.connect(_handle_frames)
 	orc.animated_sprite_2d.animation_finished.connect(_handle_finished)
 	orc.animated_sprite_2d.play("attack")
-	orc.attack_component.attack(randf_range(orc.min_attack_cooldown, orc.max_attack_cooldown))
+	orc.attack_cooldown_timer.start(randf_range(min_cooldown, max_cooldown))
 
 
 func exit() -> void:
