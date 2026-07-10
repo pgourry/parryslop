@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://deks3a6f4gxqk"]
+
+[ext_resource type="Script" uid="uid://difxouyiqtjk6" path="res://utils/components/experience_component.gd" id="1_1uqv3"]
+
+[node name="ExperienceComponent" type="Node" unique_id=1499505398]
+script = ExtResource("1_1uqv3")

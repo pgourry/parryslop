@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://pf0ms5bfjxsp"]
+
+[ext_resource type="Script" uid="uid://bttv50kj7ua2m" path="res://utils/components/controllable_component.gd" id="1_3ulrh"]
+
+[node name="ControllableComponent" type="Node" unique_id=1707620500]
+script = ExtResource("1_3ulrh")

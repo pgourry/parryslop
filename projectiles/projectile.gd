@@ -64,11 +64,10 @@ func deflect(deflecter: Node2D, hurt_player: bool, hurt_enemy: bool) -> void:
 	projectile_owner = deflecter
 
 
-func deal_damage(entity: GameEntity) -> void:
+func deal_damage(entity: Node2D) -> void:
 	if entity is Player:
 		entity.handle_hit(self)
 	else:
-		entity.take_damage(enemy_damage)
 		destroy()
 
 

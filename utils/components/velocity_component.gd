@@ -1,6 +1,7 @@
 class_name VelocityComponent extends Node
 
 @export var moving_entity: Node2D = null
+@export_subgroup("Parameters")
 @export var max_speed := 70.0
 @export var acceleration := 700.0
 @export var deceleration := 900.0

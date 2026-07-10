@@ -1,19 +1,28 @@
 [gd_scene format=3 uid="uid://cvox3smxgk4yn"]
 
-[ext_resource type="PackedScene" uid="uid://bwfhkx7jgu752" path="res://player/player.tscn" id="1_46lwt"]
+[ext_resource type="Script" uid="uid://bfhgd62qoxiu2" path="res://levels/level.gd" id="1_w7r7j"]
+[ext_resource type="Script" uid="uid://ujburk2vsm2c" path="res://levels/utils/level_event.gd" id="2_o6mel"]
 [ext_resource type="PackedScene" uid="uid://bef2paxwjvrv3" path="res://obstacles/obstacle.tscn" id="2_x25rp"]
-[ext_resource type="PackedScene" uid="uid://0domdxcgac4h" path="res://mobs/orc/orc.tscn" id="3_gmgay"]
+[ext_resource type="Script" uid="uid://bamyi2wkvflmh" path="res://levels/utils/level_commands/level_command.gd" id="3_e7anx"]
+[ext_resource type="Script" uid="uid://4s6uue1v51eg" path="res://levels/utils/level_commands/spawn_enemy_command.gd" id="4_ur00s"]
+
+[sub_resource type="Resource" id="Resource_wndkh"]
+script = ExtResource("4_ur00s")
+amount = 1
+metadata/_custom_type_script = "uid://4s6uue1v51eg"
+
+[sub_resource type="Resource" id="Resource_ly3hx"]
+script = ExtResource("2_o6mel")
+trigger_time = 3
+commands = Array[ExtResource("3_e7anx")]([SubResource("Resource_wndkh")])
+metadata/_custom_type_script = "uid://ujburk2vsm2c"
 
 [node name="TestLevel" type="Node2D" unique_id=709343610]
-
-[node name="Player" parent="." unique_id=1924622727 instance=ExtResource("1_46lwt")]
-position = Vector2(560, 304)
+script = ExtResource("1_w7r7j")
+level_events = Array[ExtResource("2_o6mel")]([SubResource("Resource_ly3hx")])
 
 [node name="Obstacle" parent="." unique_id=624400576 instance=ExtResource("2_x25rp")]
 position = Vector2(304, 400)
 
 [node name="Obstacle2" parent="." unique_id=427078022 instance=ExtResource("2_x25rp")]
 position = Vector2(784, 224)
-
-[node name="Orc" parent="." unique_id=2066299030 instance=ExtResource("3_gmgay")]
-position = Vector2(464, 416)

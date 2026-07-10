@@ -37,7 +37,7 @@ func _run_command(command: LevelCommand) -> void:
 
 func _spawn_enemy(enemy: PackedScene) -> void:
 	_spawning_points.progress_ratio = randf()
-	var new_enemy: Mob = enemy.instantiate()
+	var new_enemy: Node2D = enemy.instantiate()
 	new_enemy.global_position = _spawning_points.global_position
 	get_tree().current_scene.add_child(new_enemy)
 
@@ -47,13 +47,13 @@ func _setup_player() -> void:
 	
 	_player.parried.connect(func(attacker: Node2D) -> void:
 		GameManager.create_hitstop(hitstop_time, 3)
-		if attacker is Mob:
-			zoom_camera(camera_zoom_value, camera_zoom_duration)
-		elif attacker is Projectile:
+		if attacker is Projectile:
 			zoom_camera(camera_zoom_value, camera_zoom_duration / 2.0)
+		else:
+			zoom_camera(camera_zoom_value, camera_zoom_duration)
 	)
 	
-	_player.attacked.connect(func(_target: Mob) -> void:
+	_player.attacked.connect(func(_target: Node2D) -> void:
 		GameManager.create_hitstop(hitstop_time, 3)
 	)
 	

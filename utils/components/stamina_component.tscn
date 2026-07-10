@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://i5ioayasi34q"]
+
+[ext_resource type="Script" uid="uid://bnv537vyuf6xf" path="res://utils/components/stamina_component.gd" id="1_wjjqx"]
+
+[node name="StaminaComponent" type="Node" unique_id=1153308375]
+script = ExtResource("1_wjjqx")

@@ -7,7 +7,7 @@ class_name FollowComponent extends Node2D
 
 
 func _ready() -> void:
-	assert(velocity_component != null)
+	assert(velocity_component != null, "FollowComponent needs a VelocityComponent")
 
 
 func follow(delta: float) -> void:
