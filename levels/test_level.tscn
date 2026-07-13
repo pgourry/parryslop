@@ -11,10 +11,16 @@ script = ExtResource("4_ur00s")
 amount = 1
 metadata/_custom_type_script = "uid://4s6uue1v51eg"
 
+[sub_resource type="Resource" id="Resource_o6mel"]
+script = ExtResource("4_ur00s")
+enemy = 1
+amount = 1
+metadata/_custom_type_script = "uid://4s6uue1v51eg"
+
 [sub_resource type="Resource" id="Resource_ly3hx"]
 script = ExtResource("2_o6mel")
 trigger_time = 3
-commands = Array[ExtResource("3_e7anx")]([SubResource("Resource_wndkh")])
+commands = Array[ExtResource("3_e7anx")]([SubResource("Resource_wndkh"), SubResource("Resource_o6mel")])
 metadata/_custom_type_script = "uid://ujburk2vsm2c"
 
 [node name="TestLevel" type="Node2D" unique_id=709343610]

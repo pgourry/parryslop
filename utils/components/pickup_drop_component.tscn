@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cv2jeu7mygott"]
+
+[ext_resource type="Script" uid="uid://drnjrhcprg5ot" path="res://utils/components/pickup_drop_component.gd" id="1_y5n10"]
+
+[node name="PickupDropComponent" type="Node2D" unique_id=1499828235]
+script = ExtResource("1_y5n10")

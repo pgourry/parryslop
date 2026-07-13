@@ -13,6 +13,7 @@ class_name Orc extends CharacterBody2D
 @onready var velocity_component: VelocityComponent = %VelocityComponent
 @onready var follow_component: FollowComponent = %FollowComponent
 @onready var obstacle_avoidance_component: ObstacleAvoidanceComponent = %ObstacleAvoidanceComponent
+@onready var pickup_drop_component: PickupDropComponent = %PickupDropComponent
 @onready var state_machine: StateMachine = %StateMachine
 
 var attack_cooldown_timer := Timer.new()

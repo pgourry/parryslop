@@ -14,7 +14,10 @@ class_name SkeletonArcher extends CharacterBody2D
 @onready var velocity_component: VelocityComponent = %VelocityComponent
 @onready var follow_component: FollowComponent = %FollowComponent
 @onready var obstacle_avoidance_component: ObstacleAvoidanceComponent = %ObstacleAvoidanceComponent
+@onready var pickup_drop_component: PickupDropComponent = %PickupDropComponent
 @onready var state_machine: StateMachine = %StateMachine
+
+var attack_cooldown_timer := Timer.new()
 
 
 func _ready() -> void:
@@ -25,6 +28,9 @@ func _ready() -> void:
 	
 	health_component.was_hurt.connect(_on_hurt)
 	health_component.died.connect(_on_dead)
+	
+	attack_cooldown_timer.one_shot = true
+	add_child(attack_cooldown_timer)
 
 
 func _on_hurt() -> void:

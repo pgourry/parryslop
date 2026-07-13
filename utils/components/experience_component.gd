@@ -8,6 +8,13 @@ var experience := 0: set = _set_experience
 signal leveled_up
 
 
+func _ready() -> void:
+	await owner.ready
+	
+	_set_experience(experience)
+	_set_level(level)
+
+
 func _set_experience_required(value: int) -> void:
 	experience_required = value
 	

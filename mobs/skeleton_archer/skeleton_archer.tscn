@@ -9,8 +9,10 @@
 [ext_resource type="AudioStream" uid="uid://bfsrkybaj21uh" path="res://mobs/orc/sounds/Damage.wav" id="7_258sv"]
 [ext_resource type="PackedScene" uid="uid://bqmx8sikiyrb0" path="res://utils/components/follow_component.tscn" id="8_xb7mo"]
 [ext_resource type="PackedScene" uid="uid://gaas3mqid22a" path="res://utils/components/obstacle_avoidance_component.tscn" id="9_xb7mo"]
+[ext_resource type="PackedScene" uid="uid://cv2jeu7mygott" path="res://utils/components/pickup_drop_component.tscn" id="10_1xe1j"]
 [ext_resource type="Script" uid="uid://c5qphldrwp7oi" path="res://utils/state_machine/state_machine.gd" id="10_g6wwm"]
 [ext_resource type="Script" uid="uid://d2ib1u4sarq5" path="res://mobs/skeleton_archer/states/idle.gd" id="11_1xe1j"]
+[ext_resource type="PackedScene" uid="uid://bqcg87sjsvh83" path="res://pickups/experience_gem/experience_gem.tscn" id="11_of04w"]
 [ext_resource type="Script" uid="uid://2sv707kwtul3" path="res://mobs/skeleton_archer/states/following.gd" id="12_of04w"]
 [ext_resource type="Script" uid="uid://bjfat3pthbxx5" path="res://mobs/skeleton_archer/states/attacking.gd" id="13_btkij"]
 [ext_resource type="Script" uid="uid://c2c05dm8huoc8" path="res://mobs/skeleton_archer/states/hurt.gd" id="14_8orcs"]
@@ -313,6 +315,13 @@ min_radius = 100.0
 unique_name_in_owner = true
 velocity_component = NodePath("../VelocityComponent")
 
+[node name="PickupDropComponent" parent="Components" unique_id=1499828235 instance=ExtResource("10_1xe1j")]
+unique_name_in_owner = true
+drops = Dictionary[PackedScene, float]({
+ExtResource("11_of04w"): 1.0
+})
+value_boost = 1.5
+
 [node name="StateMachine" type="Node" parent="." unique_id=1724752971]
 unique_name_in_owner = true
 script = ExtResource("10_g6wwm")
@@ -323,7 +332,7 @@ script = ExtResource("11_1xe1j")
 [node name="Following" type="Node" parent="StateMachine" unique_id=478430060]
 script = ExtResource("12_of04w")
 
-[node name="Attacking" type="Node" parent="StateMachine" unique_id=564296178]
+[node name="ShootArrow" type="Node" parent="StateMachine" unique_id=564296178]
 script = ExtResource("13_btkij")
 
 [node name="Hurt" type="Node" parent="StateMachine" unique_id=2124727192]

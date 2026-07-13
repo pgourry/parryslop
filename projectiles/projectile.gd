@@ -1,7 +1,7 @@
 class_name Projectile extends Area2D
 
 @export var player_damage := 10
-@export var block_damage := 20
+@export var stamina_damage := 20
 @export var enemy_damage := 40
 @export var push_strength := 0.0
 @export var speed := 300.0
@@ -42,13 +42,6 @@ func _set_hurts_enemy(value: bool) -> void:
 	set_collision_mask_value(GameManager.MOBS_PHYSICS_LAYER, hurts_enemy)
 
 
-func collide(body: Node2D) -> void:
-	if body is GameEntity:
-		deal_damage(body)
-	else:
-		destroy()
-
-
 func deflect(deflecter: Node2D, hurt_player: bool, hurt_enemy: bool) -> void:
 	hurts_player = hurt_player
 	hurts_enemy = hurt_enemy
@@ -64,10 +57,15 @@ func deflect(deflecter: Node2D, hurt_player: bool, hurt_enemy: bool) -> void:
 	projectile_owner = deflecter
 
 
-func deal_damage(entity: Node2D) -> void:
-	if entity is Player:
-		entity.handle_hit(self)
+func collide(body: Node2D) -> void:
+	if body is Player:
+		body.handle_hit(self, player_damage, stamina_damage, push_strength)
+	elif body is TileMap:
+		destroy()
 	else:
+		var enemy_health_component: HealthComponent = Components.get_component(body, "HealthComponent")
+		if enemy_health_component != null:
+			enemy_health_component.take_damage(enemy_damage, true)
 		destroy()
 
 

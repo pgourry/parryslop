@@ -23,3 +23,12 @@ func physics_update(delta: float) -> void:
 	
 	if Input.is_action_pressed("block") and block_cooldown_timer.is_stopped() and player.stamina_component.stamina > 0:
 		finished.emit(BLOCKING)
+
+
+func handle_hit(attacker: Node2D, health_damage: int = 0, _stamina_damage: float = 0.0, _push_strength: float = 0.0) -> void:
+	if player.health_component.invincibility_timer.is_stopped():
+		if attacker is Projectile:
+			attacker.destroy()
+		player.health_component.take_damage(health_damage)
+	else:
+		print("Invincibility frames")

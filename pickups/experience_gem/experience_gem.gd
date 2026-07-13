@@ -11,7 +11,7 @@ func _ready() -> void:
 
 
 func _on_pickup(player: Player) -> void:
-	player.experience += experience
+	player.experience_component.experience += experience
 	super(player)
 
 

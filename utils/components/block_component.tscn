@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d2q3w1v0mk4i2"]
+
+[ext_resource type="Script" uid="uid://dtj8t2p3etbso" path="res://utils/components/block_component.gd" id="1_i88hs"]
+
+[node name="BlockComponent" type="Node2D" unique_id=1268482252]
+script = ExtResource("1_i88hs")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=816439604]

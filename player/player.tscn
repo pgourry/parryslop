@@ -15,8 +15,11 @@
 [ext_resource type="PackedScene" uid="uid://deks3a6f4gxqk" path="res://utils/components/experience_component.tscn" id="11_e7oew"]
 [ext_resource type="PackedScene" uid="uid://pf0ms5bfjxsp" path="res://utils/components/controllable_component.tscn" id="12_kb6p2"]
 [ext_resource type="Script" uid="uid://7ectwdb3ls8o" path="res://player/states/ready.gd" id="13_kb6p2"]
+[ext_resource type="PackedScene" uid="uid://d2q3w1v0mk4i2" path="res://utils/components/block_component.tscn" id="14_c35mf"]
+[ext_resource type="PackedScene" uid="uid://b41geuwgodu1k" path="res://utils/components/parry_component.tscn" id="15_65viv"]
 [ext_resource type="Script" uid="uid://mqjb1xvan5b6" path="res://player/states/blocking.gd" id="15_wodsf"]
 [ext_resource type="Script" uid="uid://cxqb8lqvxfsu2" path="res://player/states/riposte.gd" id="16_32hag"]
+[ext_resource type="AudioStream" uid="uid://1g1w0rukjj1q" path="res://player/soldier/sounds/metal hits metal 10.wav" id="16_x7c3f"]
 [ext_resource type="Script" uid="uid://ds4650e0cn5aa" path="res://player/states/dead.gd" id="17_tqiix"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oul6g"]
@@ -419,11 +422,12 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_2ieo8")
 value = 50.0
 show_percentage = false
 
-[node name="Components" type="Node" parent="." unique_id=1892439457]
+[node name="Components" type="Node2D" parent="." unique_id=81505590]
 
 [node name="HealthComponent" parent="Components" unique_id=2116158207 node_paths=PackedStringArray("health_ui") instance=ExtResource("9_8t03j")]
 unique_name_in_owner = true
 health_ui = NodePath("../../VBoxContainer/HealthBar")
+invincibility_time = 1.0
 
 [node name="StaminaComponent" parent="Components" unique_id=1153308375 node_paths=PackedStringArray("stamina_ui") instance=ExtResource("10_yllr7")]
 unique_name_in_owner = true
@@ -443,6 +447,20 @@ deceleration = 1800.0
 unique_name_in_owner = true
 velocity_component = NodePath("../VelocityComponent")
 character_sprite = NodePath("../../CharacterSprite")
+
+[node name="BlockComponent" parent="Components" unique_id=1268482252 node_paths=PackedStringArray("stamina_component", "velocity_component", "character_sprite", "block_particles") instance=ExtResource("14_c35mf")]
+unique_name_in_owner = true
+stamina_component = NodePath("../StaminaComponent")
+velocity_component = NodePath("../VelocityComponent")
+character_sprite = NodePath("../../CharacterSprite")
+block_particles = NodePath("../../BlockParticles")
+block_sound_effect = ExtResource("7_boad6")
+
+[node name="ParryComponent" parent="Components" unique_id=1589788733 node_paths=PackedStringArray("character_sprite", "block_particles") instance=ExtResource("15_65viv")]
+unique_name_in_owner = true
+character_sprite = NodePath("../../CharacterSprite")
+block_particles = NodePath("../../BlockParticles")
+parry_sound_effect = ExtResource("16_x7c3f")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1696319417]
 unique_name_in_owner = true

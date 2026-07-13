@@ -13,5 +13,5 @@ func physics_update(delta: float) -> void:
 		var distance := skeleton_archer.global_position.distance_to(skeleton_archer.follow_component.target.global_position)
 		if distance < skeleton_archer.follow_component.min_radius or distance > skeleton_archer.attack_range:
 			finished.emit(FOLLOWING)
-		elif skeleton_archer.can_attack():
-			finished.emit(ATTACKING)
+		elif skeleton_archer.attack_cooldown_timer.is_stopped():
+			finished.emit(SHOOTARROW)

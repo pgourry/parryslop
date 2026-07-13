@@ -2,7 +2,7 @@ class_name SkeletonArcherState extends State
 
 const IDLE = "Idle"
 const FOLLOWING = "Following"
-const ATTACKING = "Attacking"
+const SHOOTARROW = "ShootArrow"
 const HURT = "Hurt"
 const DEAD = "Dead"
 
