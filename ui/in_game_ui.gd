@@ -13,10 +13,14 @@ extends CanvasLayer
 @onready var _stamina_label: Label = %StaminaLabel
 @onready var _max_stamina_label: Label = %MaxStaminaLabel
 @onready var _time_label: Label = %TimeLabel
+@onready var _money_label: Label = %MoneyLabel
+@onready var _kill_count_label: Label = %KillCountLabel
+@onready var _level_up_menu: LevelUpMenu = %LevelUpMenu
 
 var _experience_tween: Tween = null
 var _health_tween: Tween = null
 var _stamina_tween: Tween = null
+var _level_up_menu_tween: Tween = null
 var _leveled_up := false
 
 var experience_required := 100: set = _set_experience_required
@@ -27,6 +31,8 @@ var health := max_health: set = _set_health
 var max_stamina := 100.0: set = _set_max_stamina
 var stamina := max_stamina: set = _set_stamina
 var current_time := "00:00": set = _set_time
+var money := 0: set = _set_money
+var kill_count := 0: set = _set_kill_count
 
 
 func _set_experience(value: int) -> void:
@@ -91,3 +97,47 @@ func _set_max_stamina(value: float) -> void:
 func _set_time(value: String) -> void:
 	current_time = value
 	_time_label.text = value
+
+
+func _set_money(value: int) -> void:
+	money = value
+	_money_label.text = "$" + str(money)
+
+
+func _set_kill_count(value: int) -> void:
+	kill_count = value
+	_kill_count_label.text = "x" + str(kill_count)
+
+
+func show_level_up_menu(upgrades: Array[Upgrade]) -> void:
+	if _level_up_menu_tween != null:
+		_level_up_menu_tween.kill()
+	
+	_level_up_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_level_up_menu.clear_upgrades()
+	_level_up_menu.fill_upgrades(upgrades)
+	
+	var center_position := (get_viewport().get_visible_rect().size.x - _level_up_menu.size.x) / 2.0
+	_level_up_menu.visible = true
+	_level_up_menu_tween = create_tween()
+	_level_up_menu_tween.finished.connect(func() -> void:
+		_level_up_menu.mouse_filter = Control.MOUSE_FILTER_STOP
+	)
+	_level_up_menu_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_level_up_menu_tween.tween_property(_level_up_menu, "position:x", center_position, 0.5)
+
+
+func hide_level_up_menu() -> void:
+	if _level_up_menu_tween != null:
+		_level_up_menu_tween.kill()
+	
+	_level_up_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	var offscreen_position := get_viewport().get_visible_rect().size.x + _level_up_menu.size.x / 2.0
+	_level_up_menu_tween = create_tween()
+	_level_up_menu_tween.finished.connect(func() -> void:
+		_level_up_menu.visible = false
+	)
+	_level_up_menu_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_level_up_menu_tween.tween_property(_level_up_menu, "position:x", offscreen_position, 0.5)
+	

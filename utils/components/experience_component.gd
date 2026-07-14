@@ -2,7 +2,7 @@ class_name ExperienceComponent extends Node
 
 @export var level := 1: set = _set_level
 
-var experience_required := 100: set = _set_experience_required
+var experience_required := 10: set = _set_experience_required
 var experience := 0: set = _set_experience
 
 signal leveled_up
@@ -11,8 +11,8 @@ signal leveled_up
 func _ready() -> void:
 	await owner.ready
 	
-	_set_experience(experience)
 	_set_level(level)
+	_set_experience(experience)
 
 
 func _set_experience_required(value: int) -> void:

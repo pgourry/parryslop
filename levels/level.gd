@@ -25,6 +25,7 @@ func _ready() -> void:
 	_setup_camera()
 	_setup_spawning_points()
 	_setup_level_event_timer()
+	InGameUI.show_level_up_menu([])
 
 
 func _run_command(command: LevelCommand) -> void:

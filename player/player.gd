@@ -34,12 +34,18 @@ var current_parry_time := 0.0
 
 
 func _ready() -> void:
+	health_component.died.connect(_on_dead)
+	
 	pickup_range.area_entered.connect(func (area: Area2D) -> void:
 		if area is Pickup:
 			area.target = self
 	)
 	
 	hitbox.body_entered.connect(deal_damage)
+
+
+func _on_dead() -> void:
+	state_machine.transition_to_state(PlayerState.DEAD)
 
 
 func handle_hit(attacker: Node2D, health_damage: int = 0, stamina_damage: float = 0.0, push_strength: float = 0.0) -> void:

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://gxuayruongcq"]
 
 [ext_resource type="Script" uid="uid://ddtcnfn5hqje" path="res://ui/in_game_ui.gd" id="1_vqyv7"]
+[ext_resource type="PackedScene" uid="uid://dpfigfww1v1sw" path="res://ui/level_up_menu.tscn" id="2_4v2ll"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iakjd"]
 bg_color = Color(0.15294118, 0.15294118, 0.15294118, 0.54901963)
@@ -8,11 +9,30 @@ bg_color = Color(0.15294118, 0.15294118, 0.15294118, 0.54901963)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lu04y"]
 bg_color = Color(0.044382982, 0.22634986, 0.9867808, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_mp7fp"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vqyv7"]
 bg_color = Color(0.15487596, 0.154876, 0.15487587, 0.54901963)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4v2ll"]
 bg_color = Color(0.84313726, 0, 0.19607843, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_iakjd"]
+font_size = 14
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lu04y"]
+font_size = 14
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2dwke"]
+font_size = 14
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e6cb0"]
 bg_color = Color(0.15294118, 0.15294118, 0.15294118, 0.54901963)
@@ -20,8 +40,35 @@ bg_color = Color(0.15294118, 0.15294118, 0.15294118, 0.54901963)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mp7fp"]
 bg_color = Color(0.15294118, 0.59607846, 0.4, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_6rrfl"]
+font_size = 14
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_smnxo"]
+font_size = 14
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ttsrg"]
+font_size = 14
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_vqyv7"]
 font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4v2ll"]
+font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_e6cb0"]
+font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
 
 [node name="InGameUI" type="CanvasLayer" unique_id=165798045]
 script = ExtResource("1_vqyv7")
@@ -49,7 +96,6 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_iakjd")
 theme_override_styles/fill = SubResource("StyleBoxFlat_lu04y")
-value = 50.0
 show_percentage = false
 
 [node name="LevelLabel" type="Label" parent="Control/VBoxContainer/ExperienceBar" unique_id=369299684]
@@ -64,6 +110,7 @@ offset_right = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Lv 10"
+label_settings = SubResource("LabelSettings_mp7fp")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -73,11 +120,12 @@ size_flags_vertical = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer" unique_id=1635342933]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=860462727]
-custom_minimum_size = Vector2(400, 0)
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 2
 size_flags_vertical = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1577577448]
@@ -86,7 +134,7 @@ size_flags_vertical = 3
 
 [node name="HealthBar" type="ProgressBar" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1472170650]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(240, 20)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -101,6 +149,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "50"
+label_settings = SubResource("LabelSettings_iakjd")
 horizontal_alignment = 2
 
 [node name="Label" type="Label" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1261843187]
@@ -108,6 +157,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 text = "/"
+label_settings = SubResource("LabelSettings_lu04y")
 horizontal_alignment = 1
 
 [node name="MaxHealthLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1839526809]
@@ -115,6 +165,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "100"
+label_settings = SubResource("LabelSettings_2dwke")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=654480633]
 layout_mode = 2
@@ -122,7 +173,7 @@ size_flags_vertical = 3
 
 [node name="StaminaBar" type="ProgressBar" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=332887041]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(240, 20)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 8.0
@@ -136,6 +187,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "50"
+label_settings = SubResource("LabelSettings_6rrfl")
 horizontal_alignment = 2
 
 [node name="Label" type="Label" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2131456064]
@@ -143,6 +195,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 text = "/"
+label_settings = SubResource("LabelSettings_smnxo")
 horizontal_alignment = 1
 
 [node name="MaxStaminaLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=628377604]
@@ -150,21 +203,142 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "100"
+label_settings = SubResource("LabelSettings_ttsrg")
 
-[node name="TimeLabel" type="Label" parent="Control" unique_id=1566352967]
+[node name="HBoxContainer3" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=783351282]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=860965474]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer2" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=892359612]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer3" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1790152787]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer4" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=848706322]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer5" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=421909644]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer6" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1428899641]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=742023505]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1579267805]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer2" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=715622624]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer3" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1800771126]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer4" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1976683684]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer5" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1265192724]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer6" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=99186335]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=2004435434]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimeLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1566352967]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -30.5
-offset_top = 55.0
-offset_right = 30.5
-offset_bottom = 89.0
-grow_horizontal = 2
+layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "00:00"
 label_settings = SubResource("LabelSettings_vqyv7")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1464775518]
+custom_minimum_size = Vector2(384, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="MoneyLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=804982412]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "$0"
+label_settings = SubResource("LabelSettings_4v2ll")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KillCountLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=549764599]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "x0"
+label_settings = SubResource("LabelSettings_e6cb0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelUpMenu" parent="Control" unique_id=774782105 instance=ExtResource("2_4v2ll")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 576.0
+offset_top = -196.0
+offset_right = 1216.0
+offset_bottom = 188.0
+pivot_offset = Vector2(320, 192)

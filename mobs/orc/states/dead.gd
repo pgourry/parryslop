@@ -8,6 +8,7 @@ func enter(_previous_state_path: String, _data := {}) -> void:
 	tween.tween_property(orc.animated_sprite_2d, "modulate", Color(orc.animated_sprite_2d.modulate, 0.0), 0.5)
 	orc.animated_sprite_2d.play("die")
 	orc.pickup_drop_component.generate_drops()
+	GameManager.kill_count += 1
 
 
 func physics_update(delta: float) -> void:
