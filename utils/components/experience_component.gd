@@ -16,19 +16,17 @@ func _ready() -> void:
 
 
 func _set_experience_required(value: int) -> void:
-	experience_required = value
+	experience_required = maxi(1, value)
 	
 	if owner is Player:
 		InGameUI.experience_required = experience_required
 
 
 func _set_experience(value: int) -> void:
-	if value >= experience_required:
-		experience = value - experience_required
-		level += 1
+	experience = maxi(0, value)
+	
+	if experience >= experience_required:
 		leveled_up.emit()
-	else:
-		experience = maxi(0, value)
 	
 	if owner is Player:
 		InGameUI.experience = experience
@@ -43,4 +41,9 @@ func _set_level(value: int) -> void:
 
 
 func _calculate_required_experience() -> int:
-	return 10 * level
+	return roundi(pow(level, 1.8) + 4 * level)
+
+
+func level_up() -> void:
+	experience -= experience_required
+	level += 1

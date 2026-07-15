@@ -1,8 +1,8 @@
 extends CanvasLayer
 
-@export var experience_update_duration := 0.2
-@export var health_update_duration := 0.2
-@export var stamina_update_duration := 0.1
+@export var experience_update_speed := 5
+@export var health_update_speed := 2
+@export var stamina_update_speed := 2
 
 @onready var _experience_bar: ProgressBar = %ExperienceBar
 @onready var _level_label: Label = %LevelLabel
@@ -42,12 +42,11 @@ func _set_experience(value: int) -> void:
 		_experience_tween.kill()
 	_experience_tween = create_tween()
 	
-	if _leveled_up:
-		_experience_tween.tween_property(_experience_bar, "value", experience_required, experience_update_duration)
-		_experience_tween.tween_property(_experience_bar, "value", 0.0, 0.0)
-		_leveled_up = false
-
-	_experience_tween.tween_property(_experience_bar, "value", experience, experience_update_duration)
+	var update_duration := 0.0
+	if experience > _experience_bar.value:
+		update_duration = (experience - _experience_bar.value) / (experience_update_speed * _experience_bar.max_value)
+	
+	_experience_tween.tween_property(_experience_bar, "value", experience, update_duration)
 
 
 func _set_experience_required(value: int) -> void:
@@ -69,7 +68,8 @@ func _set_health(value: int) -> void:
 	if _health_tween != null:
 		_health_tween.kill()
 	_health_tween = create_tween()
-	_health_tween.tween_property(_health_bar, "value", health, health_update_duration)
+	var update_duration = absf(health - _health_bar.value) / (health_update_speed * _health_bar.max_value)
+	_health_tween.tween_property(_health_bar, "value", health, update_duration)
 
 
 func _set_max_health(value: int) -> void:
@@ -85,7 +85,8 @@ func _set_stamina(value: float) -> void:
 	if _stamina_tween != null:
 		_stamina_tween.kill()
 	_stamina_tween = create_tween()
-	_stamina_tween.tween_property(_stamina_bar, "value", stamina, stamina_update_duration)
+	var update_duration = absf(stamina - _stamina_bar.value) / (stamina_update_speed * _stamina_bar.max_value)
+	_stamina_tween.tween_property(_stamina_bar, "value", stamina, update_duration)
 
 
 func _set_max_stamina(value: float) -> void:
@@ -113,7 +114,6 @@ func show_level_up_menu(upgrades: Array[Upgrade]) -> void:
 	if _level_up_menu_tween != null:
 		_level_up_menu_tween.kill()
 	
-	_level_up_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_level_up_menu.clear_upgrades()
 	_level_up_menu.fill_upgrades(upgrades)
 	
@@ -140,4 +140,3 @@ func hide_level_up_menu() -> void:
 	)
 	_level_up_menu_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_level_up_menu_tween.tween_property(_level_up_menu, "position:x", offscreen_position, 0.5)
-	

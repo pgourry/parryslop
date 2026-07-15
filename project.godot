@@ -20,6 +20,10 @@ GameManager="*uid://bwkmh1l8ruu0s"
 InGameUI="*uid://gxuayruongcq"
 EnemyDatabase="*uid://c5jb42l2im1sb"
 
+[display]
+
+window/stretch/mode="viewport"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/goutte.animated_shape_2d/plugin.cfg")

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bef2paxwjvrv3" path="res://obstacles/obstacle.tscn" id="2_x25rp"]
 [ext_resource type="Script" uid="uid://bamyi2wkvflmh" path="res://levels/utils/level_commands/level_command.gd" id="3_e7anx"]
 [ext_resource type="Script" uid="uid://4s6uue1v51eg" path="res://levels/utils/level_commands/spawn_enemy_command.gd" id="4_ur00s"]
+[ext_resource type="PackedScene" uid="uid://bqcg87sjsvh83" path="res://pickups/experience_gem/experience_gem.tscn" id="6_e7anx"]
 
 [sub_resource type="Resource" id="Resource_wndkh"]
 script = ExtResource("4_ur00s")
@@ -32,3 +33,16 @@ position = Vector2(304, 400)
 
 [node name="Obstacle2" parent="." unique_id=427078022 instance=ExtResource("2_x25rp")]
 position = Vector2(784, 224)
+
+[node name="ExperienceGem" parent="." unique_id=304877764 instance=ExtResource("6_e7anx")]
+position = Vector2(672, 368)
+
+[node name="ExperienceGem2" parent="." unique_id=1243706472 instance=ExtResource("6_e7anx")]
+position = Vector2(672, 320)
+experience = 300
+
+[node name="ExperienceGem3" parent="." unique_id=1701428007 instance=ExtResource("6_e7anx")]
+position = Vector2(464, 432)
+
+[node name="ExperienceGem4" parent="." unique_id=736694477 instance=ExtResource("6_e7anx")]
+position = Vector2(304, 192)

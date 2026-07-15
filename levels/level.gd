@@ -1,4 +1,4 @@
-extends Node2D
+class_name Level extends Node2D
 
 @export var level_events: Array[LevelEvent]
 
@@ -11,26 +11,27 @@ extends Node2D
 @export var camera_zoom_duration := 0.6
 
 @onready var _level_event_timer: LevelEventTimer
-@onready var _player: Player
 @onready var _camera_2d: Camera2D
 @onready var _spawning_points: PathFollow2D
 
 var _camera_tween: Tween = null
 
+var player: Player
+
 
 func _ready() -> void:
+	GameManager.active_level = self
 	InGameUI.current_time = "00:00"
 	
 	_setup_player()
 	_setup_camera()
 	_setup_spawning_points()
 	_setup_level_event_timer()
-	InGameUI.show_level_up_menu([])
 
 
 func _run_command(command: LevelCommand) -> void:
 	if command is SpawnEnemyCommand:
-		var enemy: PackedScene = EnemyDatabase.get_enemy_scene(command.enemy)
+		var enemy: PackedScene = EnemyDatabase.enemies[command.enemy]
 		assert(enemy != null, "Enemy is missing packed scene")
 		for index in range(command.amount):
 			_spawn_enemy(enemy)
@@ -44,9 +45,9 @@ func _spawn_enemy(enemy: PackedScene) -> void:
 
 
 func _setup_player() -> void:
-	_player = preload("uid://bwfhkx7jgu752").instantiate()
+	player = preload("uid://bwfhkx7jgu752").instantiate()
 	
-	_player.parried.connect(func(attacker: Node2D) -> void:
+	player.parried.connect(func(attacker: Node2D) -> void:
 		GameManager.create_hitstop(hitstop_time, 3)
 		if attacker is Projectile:
 			zoom_camera(camera_zoom_value, camera_zoom_duration / 2.0)
@@ -54,16 +55,16 @@ func _setup_player() -> void:
 			zoom_camera(camera_zoom_value, camera_zoom_duration)
 	)
 	
-	_player.attacked.connect(func(_target: Node2D) -> void:
+	player.attacked.connect(func(_target: Node2D) -> void:
 		GameManager.create_hitstop(hitstop_time, 3)
 	)
 	
-	add_child(_player)
+	add_child(player)
 
 
 func _setup_camera() -> void:
 	_camera_2d = Camera2D.new()
-	_player.add_child(_camera_2d)
+	player.add_child(_camera_2d)
 
 
 func _setup_spawning_points() -> void:
@@ -80,7 +81,7 @@ func _setup_spawning_points() -> void:
 	path_2d.curve = path_curve
 	
 	_spawning_points = PathFollow2D.new()
-	_player.add_child(path_2d)
+	player.add_child(path_2d)
 	path_2d.add_child(_spawning_points)
 
 
@@ -113,3 +114,7 @@ func zoom_camera(zoom_value: float, zoom_duration: float) -> void:
 	_camera_tween.tween_interval(step_duration)
 	_camera_tween.set_ease(Tween.EASE_IN)
 	_camera_tween.tween_property(_camera_2d, "zoom", Vector2.ONE, step_duration)
+
+
+func restart_level() -> void:
+	get_tree().reload_current_scene()

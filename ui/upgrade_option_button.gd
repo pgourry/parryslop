@@ -18,13 +18,16 @@ func _ready() -> void:
 func _set_upgrade(value: Upgrade) -> void:
 	upgrade = value
 	
-	_upgrade_texture.texture = upgrade.upgrade_texture
-	_upgrade_name_label.text = upgrade.upgrade_name
-	_upgrade_level_label.text = "Lv " + str(level)
+	if upgrade.upgrade_texture != null:
+		_upgrade_texture.texture = upgrade.upgrade_texture
+	
+	if upgrade.upgrade_name != null:
+		_upgrade_name_label.text = upgrade.upgrade_name
+	
+	_upgrade_level_label.text = "Lv %d" % level
 	
 	var description = "No description"
 	if level > 0 and level <= upgrade.level_descriptions.size():
 		description = upgrade.level_descriptions[level - 1]
-	
 	_upgrade_description_label.text = description
 	

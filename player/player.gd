@@ -3,6 +3,7 @@ class_name Player extends CharacterBody2D
 @export_subgroup("Stats")
 @export var damage := 40
 @export_subgroup("Parameters")
+@export var min_block_stamina := 10
 @export var block_cooldown := 0.2
 @export var parry_time := 0.2
 @export var max_parry_chain := 1
@@ -36,6 +37,10 @@ var current_parry_time := 0.0
 func _ready() -> void:
 	health_component.died.connect(_on_dead)
 	
+	experience_component.leveled_up.connect(func() -> void:
+		GameManager.start_level_up()
+	)
+	
 	pickup_range.area_entered.connect(func (area: Area2D) -> void:
 		if area is Pickup:
 			area.target = self
@@ -58,3 +63,7 @@ func deal_damage(enemy: Node2D) -> void:
 	if enemy_health_component != null:
 		enemy_health_component.take_damage(damage, true)
 		attacked.emit(enemy)
+
+
+func apply_upgrade(upgrade: Upgrade) -> void:
+	pass

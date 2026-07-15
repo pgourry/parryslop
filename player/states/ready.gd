@@ -21,7 +21,7 @@ func physics_update(delta: float) -> void:
 	
 	player.velocity_component.move()
 	
-	if Input.is_action_pressed("block") and block_cooldown_timer.is_stopped() and player.stamina_component.stamina > 0:
+	if Input.is_action_pressed("block") and block_cooldown_timer.is_stopped() and player.stamina_component.stamina >= player.min_block_stamina:
 		finished.emit(BLOCKING)
 
 

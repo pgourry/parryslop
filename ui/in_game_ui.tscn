@@ -71,6 +71,7 @@ outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
 [node name="InGameUI" type="CanvasLayer" unique_id=165798045]
+process_mode = 3
 script = ExtResource("1_vqyv7")
 
 [node name="Control" type="Control" parent="." unique_id=1475518037]
