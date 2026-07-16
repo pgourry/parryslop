@@ -21,6 +21,7 @@ var player: Player
 
 func _ready() -> void:
 	GameManager.active_level = self
+	GameManager.reset_in_game_stats()
 	InGameUI.current_time = "00:00"
 	
 	_setup_player()

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackUpgrade" format=3 uid="uid://b3hsih611s2lu"]
+
+[ext_resource type="Script" uid="uid://bxeibt64gc7kn" path="res://resources/upgrades/attack_upgrade.gd" id="1_rd3p5"]
+
+[resource]
+script = ExtResource("1_rd3p5")
+upgrade_name = "Attack Damage +"
+level_descriptions = Array[String](["Increases attack damage by [color=red]5[/color]"])
+unlocked = true
+metadata/_custom_type_script = "uid://bxeibt64gc7kn"

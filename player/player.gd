@@ -66,4 +66,4 @@ func deal_damage(enemy: Node2D) -> void:
 
 
 func apply_upgrade(upgrade: Upgrade) -> void:
-	pass
+	upgrade.apply(self)
