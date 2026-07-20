@@ -30,6 +30,8 @@ class_name Player extends CharacterBody2D
 signal parried(attacker: Node2D)
 signal attacked(target: Node2D)
 
+var upgrades: Dictionary[Upgrade, int] = {}
+
 var parry_chain := 0
 var current_parry_time := 0.0
 
@@ -65,5 +67,9 @@ func deal_damage(enemy: Node2D) -> void:
 		attacked.emit(enemy)
 
 
-func apply_upgrade(upgrade: Upgrade) -> void:
-	upgrade.apply(self)
+func apply_upgrade(new_upgrade: Upgrade) -> void:
+	if not new_upgrade in upgrades:
+		upgrades[new_upgrade] = 0
+	
+	upgrades[new_upgrade] += 1
+	new_upgrade.apply(self, upgrades[new_upgrade])

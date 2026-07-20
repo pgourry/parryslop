@@ -110,12 +110,13 @@ func _set_kill_count(value: int) -> void:
 	_kill_count_label.text = "x" + str(kill_count)
 
 
-func show_level_up_menu(upgrades: Array[Upgrade]) -> void:
+func show_level_up_menu(upgrades: Dictionary[Upgrade, int]) -> void:
 	if _level_up_menu_tween != null:
 		_level_up_menu_tween.kill()
 	
 	_level_up_menu.clear_upgrades()
-	_level_up_menu.fill_upgrades(upgrades)
+	for upgrade in upgrades:
+		_level_up_menu.add_upgrade(upgrade, upgrades[upgrade])
 	
 	var center_position := (get_viewport().get_visible_rect().size.x - _level_up_menu.size.x) / 2.0
 	_level_up_menu.visible = true

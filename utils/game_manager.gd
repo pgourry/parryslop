@@ -5,12 +5,8 @@ const MOBS_PHYSICS_LAYER := 2
 const WALLS_PHYSICS_LAYER := 3
 const PICKUPS_PHYSICS_LAYER := 4
 
-var _upgrade_probabilities: Dictionary[UpgradeDatabase.UPGRADE_TYPE, float] = {
-	UpgradeDatabase.UPGRADE_TYPE.WEAPON: 0.45,
-	UpgradeDatabase.UPGRADE_TYPE.ITEM: 0.45,
-	UpgradeDatabase.UPGRADE_TYPE.STAT: 0.1
-}
-var _available_upgrades: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array] = {}
+var _available_upgrades_by_type: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array] = {}
+var _new_upgrade_probability := 0.5
 
 var _hitstop_active := false
 var _upgrades_options_per_level := 4
@@ -32,20 +28,73 @@ func _set_kill_count(value: int) -> void:
 	InGameUI.kill_count = kill_count
 
 
-func _generate_upgrade_list() -> Array[Upgrade]:
-	var upgrades: Array[Upgrade] = []
-	for index in range(_upgrades_options_per_level):
-		var upgrade := UpgradeDatabase.pop_random_upgrade(_upgrade_probabilities, _available_upgrades)
-		if upgrade != null:
-			upgrades.append(upgrade)
+func _fill_upgrades() -> void:
+	_available_upgrades_by_type.clear()
 	
-	return upgrades
+	for upgrade_type in UpgradeDatabase.UPGRADE_TYPE.values():
+		var upgrades_of_type: Array[Upgrade] = []
+		_available_upgrades_by_type[upgrade_type] = upgrades_of_type
+	
+	for upgrade in UpgradeDatabase.get_available_upgrades():
+		_available_upgrades_by_type[upgrade.upgrade_type].append(upgrade)
+
+
+func _process_upgrade_selection(upgrade: Upgrade) -> void:
+	if upgrade.max_level > 0 and upgrade in _available_upgrades_by_type[upgrade.upgrade_type]:
+		_available_upgrades_by_type[upgrade.upgrade_type].erase(upgrade)
+
+
+func _get_random_upgrade_type(new_upgrades: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array]) -> UpgradeDatabase.UPGRADE_TYPE:
+	var total_probability := 0.0
+	for upgrade_type in UpgradeDatabase.upgrade_type_probabilities:
+		if not new_upgrades[upgrade_type].is_empty():
+			total_probability += UpgradeDatabase.upgrade_type_probabilities[upgrade_type]
+	
+	var random_type_result := randf() * total_probability
+	var probability_sum := 0.0
+	for upgrade_type in UpgradeDatabase.upgrade_type_probabilities:
+		if not new_upgrades[upgrade_type].is_empty():
+			probability_sum += UpgradeDatabase.upgrade_type_probabilities[upgrade_type]
+			if random_type_result <= probability_sum:
+				return upgrade_type
+	
+	return UpgradeDatabase.UPGRADE_TYPE.LEFTOVER
+
+
+func _pop_random_new_upgrade(new_upgrades: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array]) -> Upgrade:
+	var upgrade_type := _get_random_upgrade_type(new_upgrades)
+	new_upgrades[upgrade_type].shuffle()
+	return new_upgrades[upgrade_type].pop_front()
+
+
+func _generate_upgrade_options() -> Dictionary[Upgrade, int]:
+	var upgrade_options: Dictionary[Upgrade, int] = {}
+	var new_upgrade_candidates: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array] = {}
+	for upgrade_type in _available_upgrades_by_type:
+		new_upgrade_candidates[upgrade_type] = _available_upgrades_by_type[upgrade_type].duplicate()
+	var owned_upgrade_candidates: Array[Upgrade] = active_level.player.upgrades.keys().filter(func(upgrade: Upgrade) -> bool:
+		return upgrade.max_level > 0 and active_level.player.upgrades[upgrade] < upgrade.max_level
+	)
+	
+	for index in range(_upgrades_options_per_level):
+		var new_upgrade_random_result := randf()
+		if active_level.player.upgrades.is_empty() or new_upgrade_random_result <= _new_upgrade_probability:
+			var upgrade := _pop_random_new_upgrade(new_upgrade_candidates)
+			if upgrade != null:
+				upgrade_options[upgrade] = 1
+		else:
+			owned_upgrade_candidates.shuffle()
+			var upgrade: Upgrade = owned_upgrade_candidates.pop_front()
+			if upgrade != null:
+				upgrade_options[upgrade] = active_level.player.upgrades[upgrade] + 1
+	
+	return upgrade_options
 
 
 func reset_in_game_stats() -> void:
-	_available_upgrades = UpgradeDatabase.get_all_available_upgrades()
 	kill_count = 0
 	in_game_money = 0
+	_fill_upgrades()
 
 
 func reset_level() -> void:
@@ -68,7 +117,7 @@ func create_hitstop(duration: float, strength: float) -> void:
 
 
 func start_level_up() -> void:
-	var upgrades := _generate_upgrade_list()
+	var upgrades := _generate_upgrade_options()
 	if upgrades.size() > 0:
 		pause_game(true)
 		InGameUI.show_level_up_menu(upgrades)
@@ -78,6 +127,7 @@ func start_level_up() -> void:
 
 func process_level_up(selected_upgrade: Upgrade) -> void:
 	active_level.player.apply_upgrade(selected_upgrade)
+	_process_upgrade_selection(selected_upgrade)
 	InGameUI.hide_level_up_menu()
 	pause_game(false)
 	
