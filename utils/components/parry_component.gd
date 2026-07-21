@@ -6,6 +6,8 @@ class_name ParryComponent extends Node2D
 
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
+signal parried(attacker: Node2D)
+
 
 func _ready() -> void:
 	await owner.ready
@@ -27,6 +29,8 @@ func parry(attacker: Node2D) -> bool:
 		block_particles.restart()
 	
 	audio_stream_player_2d.play()
+	
+	parried.emit(attacker)
 	
 	if attacker is Projectile:
 		var is_player := owner is Player

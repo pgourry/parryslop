@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bjqfm7qh2k4dx"]
+
+[ext_resource type="Script" uid="uid://pe2857yg2g3j" path="res://ui/upgrades_container.gd" id="1_s3dmp"]
+
+[node name="UpgradesContainer" type="HBoxContainer" unique_id=1317603426]
+custom_minimum_size = Vector2(0, 30)
+size_flags_horizontal = 0
+theme_override_constants/separation = 12
+script = ExtResource("1_s3dmp")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=876453733]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="FirstUpgradeTexture" type="TextureRect" parent="PanelContainer" unique_id=1392968180]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=2107646940]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="SecondUpgradeTexture" type="TextureRect" parent="PanelContainer2" unique_id=1600496866]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="PanelContainer3" type="PanelContainer" parent="." unique_id=59877745]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ThirdUpgradeTexture" type="TextureRect" parent="PanelContainer3" unique_id=668467241]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="PanelContainer4" type="PanelContainer" parent="." unique_id=624570884]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="FourthUpgradeTexture" type="TextureRect" parent="PanelContainer4" unique_id=1431023723]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="PanelContainer5" type="PanelContainer" parent="." unique_id=502045635]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="FifthUpgradeTexture" type="TextureRect" parent="PanelContainer5" unique_id=372556631]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="PanelContainer6" type="PanelContainer" parent="." unique_id=1776542077]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="SixthUpgradeTexture" type="TextureRect" parent="PanelContainer6" unique_id=225582789]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5

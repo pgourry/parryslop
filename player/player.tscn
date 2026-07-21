@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cuqmkaticlti" path="res://utils/components/velocity_component.tscn" id="10_2ieo8"]
 [ext_resource type="PackedScene" uid="uid://i5ioayasi34q" path="res://utils/components/stamina_component.tscn" id="10_yllr7"]
 [ext_resource type="Script" uid="uid://c5qphldrwp7oi" path="res://utils/state_machine/state_machine.gd" id="11_2ieo8"]
+[ext_resource type="PackedScene" uid="uid://civo03m1trdf5" path="res://utils/components/attack_component.tscn" id="11_bjvpn"]
 [ext_resource type="PackedScene" uid="uid://deks3a6f4gxqk" path="res://utils/components/experience_component.tscn" id="11_e7oew"]
 [ext_resource type="PackedScene" uid="uid://pf0ms5bfjxsp" path="res://utils/components/controllable_component.tscn" id="12_kb6p2"]
 [ext_resource type="Script" uid="uid://7ectwdb3ls8o" path="res://player/states/ready.gd" id="13_kb6p2"]
@@ -21,6 +22,7 @@
 [ext_resource type="Script" uid="uid://cxqb8lqvxfsu2" path="res://player/states/riposte.gd" id="16_32hag"]
 [ext_resource type="AudioStream" uid="uid://1g1w0rukjj1q" path="res://player/soldier/sounds/metal hits metal 10.wav" id="16_x7c3f"]
 [ext_resource type="Script" uid="uid://ds4650e0cn5aa" path="res://player/states/dead.gd" id="17_tqiix"]
+[ext_resource type="PackedScene" uid="uid://ppv4oowmnj1r" path="res://utils/components/upgrades_component.tscn" id="18_s7qer"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_oul6g"]
 radius = 16.0
@@ -433,6 +435,10 @@ invincibility_time = 1.0
 unique_name_in_owner = true
 stamina_ui = NodePath("../../VBoxContainer/StaminaBar")
 
+[node name="AttackComponent" parent="Components" unique_id=2086208423 instance=ExtResource("11_bjvpn")]
+unique_name_in_owner = true
+base_health_damage = 40
+
 [node name="ExperienceComponent" parent="Components" unique_id=1499505398 instance=ExtResource("11_e7oew")]
 unique_name_in_owner = true
 
@@ -448,10 +454,8 @@ unique_name_in_owner = true
 velocity_component = NodePath("../VelocityComponent")
 character_sprite = NodePath("../../CharacterSprite")
 
-[node name="BlockComponent" parent="Components" unique_id=1268482252 node_paths=PackedStringArray("stamina_component", "velocity_component", "character_sprite", "block_particles") instance=ExtResource("14_c35mf")]
+[node name="BlockComponent" parent="Components" unique_id=1268482252 node_paths=PackedStringArray("character_sprite", "block_particles") instance=ExtResource("14_c35mf")]
 unique_name_in_owner = true
-stamina_component = NodePath("../StaminaComponent")
-velocity_component = NodePath("../VelocityComponent")
 character_sprite = NodePath("../../CharacterSprite")
 block_particles = NodePath("../../BlockParticles")
 block_sound_effect = ExtResource("7_boad6")
@@ -461,6 +465,9 @@ unique_name_in_owner = true
 character_sprite = NodePath("../../CharacterSprite")
 block_particles = NodePath("../../BlockParticles")
 parry_sound_effect = ExtResource("16_x7c3f")
+
+[node name="UpgradesComponent" parent="Components" unique_id=1255562706 instance=ExtResource("18_s7qer")]
+unique_name_in_owner = true
 
 [node name="StateMachine" type="Node" parent="." unique_id=1696319417]
 unique_name_in_owner = true

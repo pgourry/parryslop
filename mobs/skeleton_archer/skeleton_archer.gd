@@ -34,8 +34,8 @@ func _ready() -> void:
 
 
 func _on_hurt() -> void:
-	state_machine.transition_to_state(OrcState.HURT)
+	state_machine.transition_to_state(SkeletonArcherState.HURT)
 
 
 func _on_dead() -> void:
-	state_machine.transition_to_state(OrcState.DEAD)
+	state_machine.transition_to_state(SkeletonArcherState.DEAD)

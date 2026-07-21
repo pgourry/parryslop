@@ -16,6 +16,8 @@ extends CanvasLayer
 @onready var _money_label: Label = %MoneyLabel
 @onready var _kill_count_label: Label = %KillCountLabel
 @onready var _level_up_menu: LevelUpMenu = %LevelUpMenu
+@onready var _weapons_container: UpgradesContainer = %WeaponsContainer
+@onready var _items_container: UpgradesContainer = %ItemsContainer
 
 var _experience_tween: Tween = null
 var _health_tween: Tween = null
@@ -141,3 +143,15 @@ func hide_level_up_menu() -> void:
 	)
 	_level_up_menu_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_level_up_menu_tween.tween_property(_level_up_menu, "position:x", offscreen_position, 0.5)
+
+
+func add_upgrade(upgrade: Upgrade) -> void:
+	if upgrade.upgrade_type == UpgradeDatabase.UPGRADE_TYPE.WEAPON:
+		_weapons_container.add_upgrade(upgrade)
+	elif upgrade.upgrade_type == UpgradeDatabase.UPGRADE_TYPE.ITEM:
+		_items_container.add_upgrade(upgrade)
+
+
+func clear_upgrades() -> void:
+	_weapons_container.clear_upgrades()
+	_items_container.clear_upgrades()

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://csc32psa764cj" path="res://projectiles/arrow/Arrow03(100x100).png" id="1_3l46j"]
 [ext_resource type="Script" uid="uid://dldwdta3j854i" path="res://projectiles/projectile.gd" id="1_ivdpe"]
+[ext_resource type="PackedScene" uid="uid://civo03m1trdf5" path="res://utils/components/attack_component.tscn" id="3_f80p4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ivdpe"]
 radius = 6.0
@@ -22,3 +23,9 @@ texture = ExtResource("1_3l46j")
 position = Vector2(2, 1)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_ivdpe")
+
+[node name="Components" type="Node2D" parent="." unique_id=1044142882]
+
+[node name="AttackComponent" parent="Components" unique_id=2086208423 instance=ExtResource("3_f80p4")]
+unique_name_in_owner = true
+push_strength = 0.0

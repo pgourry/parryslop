@@ -72,13 +72,11 @@ func _generate_upgrade_options() -> Dictionary[Upgrade, int]:
 	var new_upgrade_candidates: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array] = {}
 	for upgrade_type in _available_upgrades_by_type:
 		new_upgrade_candidates[upgrade_type] = _available_upgrades_by_type[upgrade_type].duplicate()
-	var owned_upgrade_candidates: Array[Upgrade] = active_level.player.upgrades.keys().filter(func(upgrade: Upgrade) -> bool:
-		return upgrade.max_level > 0 and active_level.player.upgrades[upgrade] < upgrade.max_level
-	)
+	var owned_upgrade_candidates: Array[Upgrade] = active_level.player.upgrades_component.get_non_maxed_upgrades()
 	
 	for index in range(_upgrades_options_per_level):
 		var new_upgrade_random_result := randf()
-		if active_level.player.upgrades.is_empty() or new_upgrade_random_result <= _new_upgrade_probability:
+		if active_level.player.upgrades_component.has_upgrades() or new_upgrade_random_result <= _new_upgrade_probability:
 			var upgrade := _pop_random_new_upgrade(new_upgrade_candidates)
 			if upgrade != null:
 				upgrade_options[upgrade] = 1
@@ -86,7 +84,7 @@ func _generate_upgrade_options() -> Dictionary[Upgrade, int]:
 			owned_upgrade_candidates.shuffle()
 			var upgrade: Upgrade = owned_upgrade_candidates.pop_front()
 			if upgrade != null:
-				upgrade_options[upgrade] = active_level.player.upgrades[upgrade] + 1
+				upgrade_options[upgrade] = active_level.player.upgrades_component.get_upgrade_level(upgrade) + 1
 	
 	return upgrade_options
 
@@ -94,6 +92,7 @@ func _generate_upgrade_options() -> Dictionary[Upgrade, int]:
 func reset_in_game_stats() -> void:
 	kill_count = 0
 	in_game_money = 0
+	InGameUI.clear_upgrades()
 	_fill_upgrades()
 
 
@@ -126,7 +125,7 @@ func start_level_up() -> void:
 
 
 func process_level_up(selected_upgrade: Upgrade) -> void:
-	active_level.player.apply_upgrade(selected_upgrade)
+	active_level.player.upgrades_component.apply_upgrade(selected_upgrade)
 	_process_upgrade_selection(selected_upgrade)
 	InGameUI.hide_level_up_menu()
 	pause_game(false)

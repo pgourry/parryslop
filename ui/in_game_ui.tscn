@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ddtcnfn5hqje" path="res://ui/in_game_ui.gd" id="1_vqyv7"]
 [ext_resource type="PackedScene" uid="uid://dpfigfww1v1sw" path="res://ui/level_up_menu.tscn" id="2_4v2ll"]
+[ext_resource type="PackedScene" uid="uid://bjqfm7qh2k4dx" path="res://ui/upgrades_container.tscn" id="2_e6cb0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iakjd"]
 bg_color = Color(0.15294118, 0.15294118, 0.15294118, 0.54901963)
@@ -206,89 +207,13 @@ size_flags_horizontal = 3
 text = "100"
 label_settings = SubResource("LabelSettings_ttsrg")
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=783351282]
-custom_minimum_size = Vector2(0, 30)
+[node name="WeaponsContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1317603426 instance=ExtResource("2_e6cb0")]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/separation = 12
 
-[node name="PanelContainer" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=860965474]
-custom_minimum_size = Vector2(30, 30)
+[node name="ItemsContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=471456030 instance=ExtResource("2_e6cb0")]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer2" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=892359612]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer3" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1790152787]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer4" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=848706322]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer5" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=421909644]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer6" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1428899641]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="HBoxContainer4" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=742023505]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/separation = 12
-
-[node name="PanelContainer" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1579267805]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer2" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=715622624]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer3" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1800771126]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer4" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1976683684]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer5" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1265192724]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer6" type="PanelContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=99186335]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="Control/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=2004435434]
 layout_mode = 2

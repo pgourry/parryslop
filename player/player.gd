@@ -1,7 +1,8 @@
 class_name Player extends CharacterBody2D
 
 @export_subgroup("Stats")
-@export var damage := 40
+@export var max_weapons := 6
+@export var max_items := 6
 @export_subgroup("Parameters")
 @export var min_block_stamina := 10
 @export var block_cooldown := 0.2
@@ -19,18 +20,14 @@ class_name Player extends CharacterBody2D
 @onready var stamina_bar: ProgressBar = %StaminaBar
 @onready var health_component: HealthComponent = %HealthComponent
 @onready var stamina_component: StaminaComponent = %StaminaComponent
+@onready var attack_component: AttackComponent = %AttackComponent
 @onready var experience_component: ExperienceComponent = %ExperienceComponent
 @onready var velocity_component: VelocityComponent = %VelocityComponent
 @onready var controllable_component: ControllableComponent = %ControllableComponent
 @onready var block_component: BlockComponent = %BlockComponent
 @onready var parry_component: ParryComponent = %ParryComponent
+@onready var upgrades_component: UpgradesComponent = %UpgradesComponent
 @onready var state_machine: StateMachine = %StateMachine
-
-
-signal parried(attacker: Node2D)
-signal attacked(target: Node2D)
-
-var upgrades: Dictionary[Upgrade, int] = {}
 
 var parry_chain := 0
 var current_parry_time := 0.0
@@ -48,28 +45,13 @@ func _ready() -> void:
 			area.target = self
 	)
 	
-	hitbox.body_entered.connect(deal_damage)
+	hitbox.body_entered.connect(attack_component.deal_health_damage)
 
 
 func _on_dead() -> void:
 	state_machine.transition_to_state(PlayerState.DEAD)
 
 
-func handle_hit(attacker: Node2D, health_damage: int = 0, stamina_damage: float = 0.0, push_strength: float = 0.0) -> void:
+func handle_hit(attacker: Node2D) -> void:
 	var current_state: PlayerState = state_machine.state
-	current_state.handle_hit(attacker, health_damage, stamina_damage, push_strength)
-
-
-func deal_damage(enemy: Node2D) -> void:
-	var enemy_health_component: HealthComponent = Components.get_component(enemy, "HealthComponent")
-	if enemy_health_component != null:
-		enemy_health_component.take_damage(damage, true)
-		attacked.emit(enemy)
-
-
-func apply_upgrade(new_upgrade: Upgrade) -> void:
-	if not new_upgrade in upgrades:
-		upgrades[new_upgrade] = 0
-	
-	upgrades[new_upgrade] += 1
-	new_upgrade.apply(self, upgrades[new_upgrade])
+	current_state.handle_hit(attacker)

@@ -8,15 +8,18 @@ class_name Upgrade extends Resource
 @export var unlocked := false
 
 
-func apply(_player: Player, _level: int) -> void:
+func apply(_entity: Node2D, _level: int) -> void:
 	pass
 
 
 func get_description(level: int) -> String:
+	if level_descriptions.size() == 0:
+		return "No description"
+	
 	if level <= level_descriptions.size() and level > 0:
 		return level_descriptions[level - 1]
-	
-	return "No description"
+	else:
+		return level_descriptions.back()
 
 
 func get_level_text(level: int) -> String:

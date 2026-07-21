@@ -6,8 +6,6 @@ class_name VelocityComponent extends Node
 @export var acceleration := 700.0
 @export var deceleration := 900.0
 
-signal stopped
-
 var velocity := Vector2.ZERO
 
 
@@ -25,9 +23,6 @@ func decelerate(delta: float) -> void:
 		return
 	
 	velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
-	
-	if velocity == Vector2.ZERO:
-		stopped.emit()
 
 
 func add_velocity(added_velocity: Vector2) -> void:

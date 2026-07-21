@@ -11,6 +11,7 @@ class_name Orc extends CharacterBody2D
 @onready var attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
 @onready var health_component: HealthComponent = %HealthComponent
 @onready var velocity_component: VelocityComponent = %VelocityComponent
+@onready var attack_component: AttackComponent = %AttackComponent
 @onready var follow_component: FollowComponent = %FollowComponent
 @onready var obstacle_avoidance_component: ObstacleAvoidanceComponent = %ObstacleAvoidanceComponent
 @onready var pickup_drop_component: PickupDropComponent = %PickupDropComponent

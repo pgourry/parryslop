@@ -47,8 +47,9 @@ func _spawn_enemy(enemy: PackedScene) -> void:
 
 func _setup_player() -> void:
 	player = preload("uid://bwfhkx7jgu752").instantiate()
+	add_child(player)
 	
-	player.parried.connect(func(attacker: Node2D) -> void:
+	player.parry_component.parried.connect(func(attacker: Node2D) -> void:
 		GameManager.create_hitstop(hitstop_time, 3)
 		if attacker is Projectile:
 			zoom_camera(camera_zoom_value, camera_zoom_duration / 2.0)
@@ -56,11 +57,9 @@ func _setup_player() -> void:
 			zoom_camera(camera_zoom_value, camera_zoom_duration)
 	)
 	
-	player.attacked.connect(func(_target: Node2D) -> void:
+	player.attack_component.attacked.connect(func(_target: Node2D) -> void:
 		GameManager.create_hitstop(hitstop_time, 3)
 	)
-	
-	add_child(player)
 
 
 func _setup_camera() -> void:

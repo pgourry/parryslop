@@ -22,7 +22,7 @@ func _handle_finished() -> void:
 
 func _handle_hitbox(body: Node2D) -> void:
 	if body is Player:
-		body.handle_hit(orc, health_damage, stamina_damage, push_strength)
+		body.handle_hit(orc)
 
 
 func _dash() -> void:

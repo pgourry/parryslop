@@ -3,6 +3,7 @@ class_name HealthComponent extends Node
 @export var health_ui: ProgressBar = null
 @export var max_health := 100: set = _set_max_health
 @export var invincibility_time := 0.0
+@export var shows_damage_numbers := true
 
 signal was_hurt
 signal died
@@ -47,7 +48,7 @@ func _setup_timer() -> void:
 	add_child(invincibility_timer)
 
 
-func take_damage(amount: int, display_damage: bool = false) -> void:
+func take_damage(amount: int) -> void:
 	if amount <= 0 or not invincibility_timer.is_stopped():
 		return
 	
@@ -56,7 +57,7 @@ func take_damage(amount: int, display_damage: bool = false) -> void:
 	if invincibility_time > 0.0:
 		invincibility_timer.start(invincibility_time)
 	
-	if display_damage:
+	if shows_damage_numbers:
 		var damage_indicator: DamageIndicator = preload("uid://2i0x1nj6lcx8").instantiate()
 		owner.add_child(damage_indicator)
 		damage_indicator.display(amount)
