@@ -124,7 +124,7 @@ func show_level_up_menu(upgrades: Dictionary[Upgrade, int]) -> void:
 	_level_up_menu.visible = true
 	_level_up_menu_tween = create_tween()
 	_level_up_menu_tween.finished.connect(func() -> void:
-		_level_up_menu.mouse_filter = Control.MOUSE_FILTER_STOP
+		_level_up_menu.enable_buttons()
 	)
 	_level_up_menu_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_level_up_menu_tween.tween_property(_level_up_menu, "position:x", center_position, 0.5)
@@ -134,7 +134,7 @@ func hide_level_up_menu() -> void:
 	if _level_up_menu_tween != null:
 		_level_up_menu_tween.kill()
 	
-	_level_up_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_level_up_menu.disable_buttons()
 	
 	var offscreen_position := get_viewport().get_visible_rect().size.x + _level_up_menu.size.x / 2.0
 	_level_up_menu_tween = create_tween()

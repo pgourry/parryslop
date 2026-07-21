@@ -63,6 +63,9 @@ func _get_random_upgrade_type(new_upgrades: Dictionary[UpgradeDatabase.UPGRADE_T
 
 func _pop_random_new_upgrade(new_upgrades: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array]) -> Upgrade:
 	var upgrade_type := _get_random_upgrade_type(new_upgrades)
+	if upgrade_type == UpgradeDatabase.UPGRADE_TYPE.LEFTOVER:
+		return null
+	
 	new_upgrades[upgrade_type].shuffle()
 	return new_upgrades[upgrade_type].pop_front()
 
@@ -71,20 +74,44 @@ func _generate_upgrade_options() -> Dictionary[Upgrade, int]:
 	var upgrade_options: Dictionary[Upgrade, int] = {}
 	var new_upgrade_candidates: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array] = {}
 	for upgrade_type in _available_upgrades_by_type:
-		new_upgrade_candidates[upgrade_type] = _available_upgrades_by_type[upgrade_type].duplicate()
+		if upgrade_type != UpgradeDatabase.UPGRADE_TYPE.LEFTOVER:
+			new_upgrade_candidates[upgrade_type] = _available_upgrades_by_type[upgrade_type].duplicate()
 	var owned_upgrade_candidates: Array[Upgrade] = active_level.player.upgrades_component.get_non_maxed_upgrades()
+	var leftover_upgrades: Array[Upgrade] = _available_upgrades_by_type[UpgradeDatabase.UPGRADE_TYPE.LEFTOVER].duplicate()
 	
 	for index in range(_upgrades_options_per_level):
-		var new_upgrade_random_result := randf()
-		if active_level.player.upgrades_component.has_upgrades() or new_upgrade_random_result <= _new_upgrade_probability:
+		var new_upgrade_count := 0
+		for upgrade_type in new_upgrade_candidates:
+			new_upgrade_count += new_upgrade_candidates[upgrade_type].size()
+		
+		if new_upgrade_count == 0 and owned_upgrade_candidates.is_empty():
+			leftover_upgrades.shuffle()
+			var upgrade: Upgrade = leftover_upgrades.pop_front()
+			if upgrade != null:
+				upgrade_options[upgrade] = 1
+		
+		elif new_upgrade_count > 0 and owned_upgrade_candidates.is_empty():
 			var upgrade := _pop_random_new_upgrade(new_upgrade_candidates)
 			if upgrade != null:
 				upgrade_options[upgrade] = 1
-		else:
+		
+		elif new_upgrade_count == 0 and not owned_upgrade_candidates.is_empty():
 			owned_upgrade_candidates.shuffle()
 			var upgrade: Upgrade = owned_upgrade_candidates.pop_front()
 			if upgrade != null:
 				upgrade_options[upgrade] = active_level.player.upgrades_component.get_upgrade_level(upgrade) + 1
+		
+		else:
+			var new_upgrade_random_result := randf()
+			if new_upgrade_random_result <= _new_upgrade_probability:
+				var upgrade := _pop_random_new_upgrade(new_upgrade_candidates)
+				if upgrade != null:
+					upgrade_options[upgrade] = 1
+			else:
+				owned_upgrade_candidates.shuffle()
+				var upgrade: Upgrade = owned_upgrade_candidates.pop_front()
+				if upgrade != null:
+					upgrade_options[upgrade] = active_level.player.upgrades_component.get_upgrade_level(upgrade) + 1
 	
 	return upgrade_options
 

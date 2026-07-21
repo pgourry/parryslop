@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MoneyLeftover" format=3 uid="uid://bsyvomom366vh"]
+
+[ext_resource type="Script" uid="uid://bi6alom2so3vt" path="res://resources/upgrades/money_leftover.gd" id="1_7y68q"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7y68q"]
+
+[resource]
+script = ExtResource("1_7y68q")
+upgrade_type = 3
+upgrade_name = "Money"
+upgrade_texture = SubResource("PlaceholderTexture2D_7y68q")
+max_level = 0
+level_descriptions = Array[String](["Get [color=yellow]100[/color] money"])
+unlocked = true
+metadata/_custom_type_script = "uid://bi6alom2so3vt"

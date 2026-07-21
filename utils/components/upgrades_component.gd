@@ -23,7 +23,7 @@ func get_non_maxed_upgrades() -> Array[Upgrade]:
 
 
 func has_upgrades() -> bool:
-	return upgrades.is_empty()
+	return not upgrades.is_empty()
 
 
 func get_upgrade_level(upgrade: Upgrade) -> int:

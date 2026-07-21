@@ -7,6 +7,6 @@ script = ExtResource("1_rd3p5")
 upgrade_type = 2
 upgrade_name = "Attack Damage +"
 max_level = 10
-level_descriptions = Array[String](["Increases attack damage by [color=red]10%[/color]"])
+level_descriptions = Array[String](["Increases base attack damage by [color=red]10%[/color]"])
 unlocked = true
 metadata/_custom_type_script = "uid://bxeibt64gc7kn"
