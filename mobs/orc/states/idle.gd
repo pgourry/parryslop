@@ -2,7 +2,7 @@ extends OrcState
 
 
 func enter(_previous_state_path: String, _data := {}) -> void:
-	orc.animated_sprite_2d.play("idle")
+	orc.animation_player.play("idle")
 
 
 func physics_update(delta: float) -> void:

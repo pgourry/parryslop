@@ -8,7 +8,7 @@ class_name SkeletonArcher extends CharacterBody2D
 @export var max_attack_cooldown := 5.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
-@onready var hurt_audio_player: AudioStreamPlayer2D = %HurtAudioPlayer
+@onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
 @onready var health_component: HealthComponent = %HealthComponent
 @onready var velocity_component: VelocityComponent = %VelocityComponent

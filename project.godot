@@ -25,10 +25,6 @@ UpgradeDatabase="*uid://bl0rjkng0aoyv"
 
 window/stretch/mode="viewport"
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/goutte.animated_shape_2d/plugin.cfg")
-
 [input]
 
 move_left={

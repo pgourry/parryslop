@@ -266,6 +266,235 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="Animation" id="Animation_of04w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpritePosition/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpritePosition/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_kgf5o"]
+resource_name = "attack"
+length = 0.9
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpritePosition/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpritePosition/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 8, 7]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StateMachine/ShootArrow")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"_shoot_arrow"
+}, {
+"args": [],
+"method": &"_handle_finished"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackAudioPlayer")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_to25e"]
+resource_name = "die"
+length = 0.4
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpritePosition/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"die"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpritePosition/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_h7n7s"]
+resource_name = "hurt"
+length = 0.4
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpritePosition/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"hurt"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpritePosition/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StateMachine/Hurt")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_handle_finished"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_btkij"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpritePosition/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpritePosition/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_8orcs"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpritePosition/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpritePosition/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8orcs"]
+_data = {
+&"RESET": SubResource("Animation_of04w"),
+&"attack": SubResource("Animation_kgf5o"),
+&"die": SubResource("Animation_to25e"),
+&"hurt": SubResource("Animation_h7n7s"),
+&"idle": SubResource("Animation_btkij"),
+&"walk": SubResource("Animation_8orcs")
+}
+
 [node name="SkeletonArcher" type="CharacterBody2D" unique_id=2066299030]
 collision_layer = 2
 collision_mask = 6
@@ -276,39 +505,41 @@ projectile = ExtResource("2_e8y2e")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1810622994]
 shape = SubResource("CircleShape2D_bteyy")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=506507195]
+[node name="SpritePosition" type="Node2D" parent="." unique_id=385040456]
+unique_name_in_owner = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SpritePosition" unique_id=506507195]
 unique_name_in_owner = true
 texture_filter = 1
 position = Vector2(-4, 0)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_4qlem")
-animation = &"attack"
-frame = 8
-frame_progress = 1.0
+animation = &"idle"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1515036937]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_8orcs")
 
 [node name="AttackAudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=342036776]
 unique_name_in_owner = true
 stream = ExtResource("6_3kymv")
 bus = &"SFX"
 
-[node name="HurtAudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=2024139345]
-unique_name_in_owner = true
-stream = ExtResource("7_258sv")
-bus = &"SFX"
-
 [node name="Components" type="Node2D" parent="." unique_id=1123204601]
 
 [node name="HealthComponent" parent="Components" unique_id=2116158207 instance=ExtResource("6_qwol4")]
 unique_name_in_owner = true
+damage_sound = ExtResource("7_258sv")
+max_health = 50
 
 [node name="VelocityComponent" parent="Components" unique_id=1075996670 node_paths=PackedStringArray("moving_entity") instance=ExtResource("7_4w5e8")]
 unique_name_in_owner = true
 moving_entity = NodePath("../..")
 
-[node name="FollowComponent" parent="Components" unique_id=1549975463 node_paths=PackedStringArray("velocity_component", "sprite") instance=ExtResource("8_xb7mo")]
+[node name="FollowComponent" parent="Components" unique_id=1549975463 node_paths=PackedStringArray("velocity_component", "sprite_position") instance=ExtResource("8_xb7mo")]
 unique_name_in_owner = true
 velocity_component = NodePath("../VelocityComponent")
-sprite = NodePath("../../AnimatedSprite2D")
+sprite_position = NodePath("../../SpritePosition")
 min_radius = 100.0
 
 [node name="ObstacleAvoidanceComponent" parent="Components" unique_id=1884850481 node_paths=PackedStringArray("velocity_component") instance=ExtResource("9_xb7mo")]

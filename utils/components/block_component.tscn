@@ -4,5 +4,3 @@
 
 [node name="BlockComponent" type="Node2D" unique_id=1268482252]
 script = ExtResource("1_i88hs")
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=816439604]

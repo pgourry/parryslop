@@ -14,7 +14,6 @@ class_name Player extends CharacterBody2D
 @onready var character_sprite: AnimatedSprite2D = %CharacterSprite
 @onready var hitbox: Area2D = %Hitbox
 @onready var block_particles: GPUParticles2D = %BlockParticles
-@onready var block_audio_player: AudioStreamPlayer2D = %BlockAudioPlayer
 @onready var attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var stamina_bar: ProgressBar = %StaminaBar

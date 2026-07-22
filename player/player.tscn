@@ -382,13 +382,9 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_boad6")
 
-[node name="BlockAudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1731030130]
-unique_name_in_owner = true
-stream = ExtResource("7_boad6")
-bus = &"SFX"
-
 [node name="AttackAudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=790338071]
 unique_name_in_owner = true
+process_mode = 3
 stream = ExtResource("8_rgyib")
 bus = &"SFX"
 
@@ -430,6 +426,7 @@ show_percentage = false
 unique_name_in_owner = true
 health_ui = NodePath("../../VBoxContainer/HealthBar")
 invincibility_time = 1.0
+shows_damage_numbers = false
 
 [node name="StaminaComponent" parent="Components" unique_id=1153308375 node_paths=PackedStringArray("stamina_ui") instance=ExtResource("10_yllr7")]
 unique_name_in_owner = true

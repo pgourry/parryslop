@@ -6,18 +6,10 @@ extends OrcState
 @export var min_cooldown := 1.0
 @export var max_cooldown := 2.0
 
-
-func _handle_frames() -> void:
-	if orc.animated_sprite_2d.animation == "attack":
-		match orc.animated_sprite_2d.frame:
-			3:
-				orc.attack_audio_player.play()
-				_dash()
-
+var _dashing := false
 
 func _handle_finished() -> void:
-	if orc.animated_sprite_2d.animation == "attack":
-		finished.emit(IDLE)
+	finished.emit(IDLE)
 
 
 func _handle_hitbox(body: Node2D) -> void:
@@ -28,24 +20,24 @@ func _handle_hitbox(body: Node2D) -> void:
 func _dash() -> void:
 	var attack_direction := orc.global_position.direction_to(orc.follow_component.target.global_position)
 	orc.velocity_component.add_velocity(orc.dash_strength * attack_direction)
+	_dashing = true
 
 
 func enter(_previous_state_path: String, _data := {}) -> void:
-	orc.animated_sprite_2d.frame_changed.connect(_handle_frames)
-	orc.animated_sprite_2d.animation_finished.connect(_handle_finished)
-	orc.animated_sprite_2d.play("attack")
+	orc.animation_player.play("dash_attack")
 	orc.attack_cooldown_timer.start(randf_range(min_cooldown, max_cooldown))
+	_dashing = false
 	
 	orc.hitbox.body_entered.connect(_handle_hitbox)
 
 
 func exit() -> void:
-	orc.animated_sprite_2d.frame_changed.disconnect(_handle_frames)
-	orc.animated_sprite_2d.animation_finished.disconnect(_handle_finished)
-	
 	orc.hitbox.body_entered.disconnect(_handle_hitbox)
+	_dashing = false
 
 
 func physics_update(delta: float) -> void:
+	if not _dashing:
+		orc.follow_component.look_at_target()
 	orc.velocity_component.decelerate(delta)
 	orc.velocity_component.move()

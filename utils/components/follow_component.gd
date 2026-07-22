@@ -2,7 +2,7 @@ class_name FollowComponent extends Node2D
 
 @export var velocity_component: VelocityComponent
 @export var target: Node2D
-@export var sprite: AnimatedSprite2D
+@export var sprite_position: Node2D
 @export var min_radius := 70.0
 
 
@@ -16,11 +16,20 @@ func follow(delta: float) -> void:
 	
 	var direction := global_position.direction_to(target.global_position)
 	
-	if sprite != null:
-		sprite.flip_h = direction.x < 0.0
+	face_direction(direction)
 	
 	var distance := global_position.distance_to(target.global_position)
 	if distance < min_radius:
 		direction = -direction
 	
 	velocity_component.accelerate(direction, delta)
+
+
+func face_direction(direction: Vector2) -> void:
+	if sprite_position != null and direction.x != 0.0:
+		sprite_position.scale.x = sign(direction.x)
+
+
+func look_at_target() -> void:
+	var direction := global_position.direction_to(target.global_position)
+	face_direction(direction)
