@@ -5,13 +5,13 @@ class_name UpgradesComponent extends Node2D
 
 func apply_upgrade(new_upgrade: Upgrade) -> void:
 	if not new_upgrade in upgrades:
-		upgrades[new_upgrade] = 0
-	
-	upgrades[new_upgrade] += 1
-	new_upgrade.apply(owner, upgrades[new_upgrade])
-	
-	if owner is Player:
-		InGameUI.add_upgrade(new_upgrade)
+		new_upgrade.apply(owner, 1)
+		upgrades[new_upgrade] = 1
+		if owner is Player:
+			InGameUI.add_upgrade(new_upgrade)
+	else:
+		upgrades[new_upgrade] += 1
+		new_upgrade.apply(owner, upgrades[new_upgrade])
 
 
 func get_non_maxed_upgrades() -> Array[Upgrade]:
@@ -22,8 +22,12 @@ func get_non_maxed_upgrades() -> Array[Upgrade]:
 	return upgrades.keys().filter(filter)
 
 
-func has_upgrades() -> bool:
-	return not upgrades.is_empty()
+func has_upgrade(upgrade_name: String) -> bool:
+	for upgrade in upgrades:
+		if upgrade.upgrade_name == upgrade_name:
+			return true
+	
+	return false
 
 
 func get_upgrade_level(upgrade: Upgrade) -> int:

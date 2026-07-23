@@ -7,8 +7,9 @@ enum UPGRADE_TYPE {
 	LEFTOVER
 }
 
-const ATTACK_UPGRADE = preload("uid://b3hsih611s2lu")
-const MONEY_LEFTOVER = preload("uid://bsyvomom366vh")
+const WEAPON_AURA = preload("uid://c7dgmro8h6o1")
+const STAT_ATTACK = preload("uid://b3hsih611s2lu")
+const LEFTOVER_MONEY = preload("uid://bsyvomom366vh")
 
 var upgrade_type_probabilities: Dictionary[UPGRADE_TYPE, float] = {
 	UPGRADE_TYPE.WEAPON: 0.45,
@@ -17,8 +18,9 @@ var upgrade_type_probabilities: Dictionary[UPGRADE_TYPE, float] = {
 }
 
 var upgrades: Array[Upgrade] = [
-	ATTACK_UPGRADE,
-	MONEY_LEFTOVER
+	WEAPON_AURA,
+	STAT_ATTACK,
+	LEFTOVER_MONEY
 ]
 
 

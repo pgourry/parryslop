@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dgdu0rwcfne3c"]
+
+[ext_resource type="Script" uid="uid://b270b81l2vn1w" path="res://utils/components/level_component.gd" id="1_lwe5l"]
+
+[node name="LevelComponent" type="Node" unique_id=425895628]
+script = ExtResource("1_lwe5l")

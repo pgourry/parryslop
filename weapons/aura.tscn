@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b7k24tkrudp0i"]
+
+[ext_resource type="Script" uid="uid://c8khr7ca0207q" path="res://weapons/aura.gd" id="1_a4qu0"]
+[ext_resource type="PackedScene" uid="uid://dgdu0rwcfne3c" path="res://utils/components/level_component.tscn" id="2_8616t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pnkv1"]
+radius = 30.0
+
+[node name="Aura" type="Area2D" unique_id=2020735661]
+z_index = 5
+z_as_relative = false
+collision_mask = 2
+script = ExtResource("1_a4qu0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=931788898]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_pnkv1")
+
+[node name="ActivationTimer" type="Timer" parent="." unique_id=2095573637]
+unique_name_in_owner = true
+autostart = true
+
+[node name="Components" type="Node2D" parent="." unique_id=966227775]
+
+[node name="LevelComponent" parent="Components" unique_id=425895628 instance=ExtResource("2_8616t")]
+unique_name_in_owner = true

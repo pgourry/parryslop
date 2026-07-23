@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponUpgrade" format=3 uid="uid://c7dgmro8h6o1"]
+
+[ext_resource type="Script" uid="uid://ckscjxmxdup0m" path="res://resources/upgrades/weapons/weapon_upgrade.gd" id="1_htmql"]
+[ext_resource type="PackedScene" uid="uid://b7k24tkrudp0i" path="res://weapons/aura.tscn" id="2_6vts4"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6b23i"]
+
+[resource]
+script = ExtResource("1_htmql")
+weapon_scene = ExtResource("2_6vts4")
+upgrade_name = "Aura"
+upgrade_texture = SubResource("PlaceholderTexture2D_6b23i")
+max_level = 10
+unlocked = true
+metadata/_custom_type_script = "uid://ckscjxmxdup0m"

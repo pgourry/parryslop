@@ -65,7 +65,7 @@ func _setup_audio() -> void:
 		audio_player.stream = damage_sound
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, react: bool = true) -> void:
 	if amount <= 0 or not invincibility_timer.is_stopped():
 		return
 	
@@ -82,5 +82,5 @@ func take_damage(amount: int) -> void:
 	if damage_sound != null:
 		audio_player.play()
 	
-	if health > 0:
+	if health > 0 and react:
 		was_hurt.emit()

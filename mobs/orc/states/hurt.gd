@@ -6,12 +6,7 @@ func _handle_finished() -> void:
 
 
 func enter(_previous_state_path: String, _data := {}) -> void:
-	orc.animated_sprite_2d.animation_finished.connect(_handle_finished)
-	orc.animated_sprite_2d.play("hurt")
-
-
-func exit() -> void:
-	orc.animated_sprite_2d.animation_finished.disconnect(_handle_finished)
+	orc.animation_player.play("hurt")
 
 
 func physics_update(delta: float) -> void:
