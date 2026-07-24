@@ -147,8 +147,6 @@ func start_level_up() -> void:
 	if upgrades.size() > 0:
 		pause_game(true)
 		InGameUI.show_level_up_menu(upgrades)
-	else:
-		active_level.player.experience_component.level_up()
 
 
 func process_level_up(selected_upgrade: Upgrade) -> void:
@@ -156,5 +154,3 @@ func process_level_up(selected_upgrade: Upgrade) -> void:
 	_process_upgrade_selection(selected_upgrade)
 	InGameUI.hide_level_up_menu()
 	pause_game(false)
-	
-	active_level.player.experience_component.level_up()
