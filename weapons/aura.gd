@@ -1,8 +1,8 @@
 class_name Aura extends Area2D
 
-@export var radius := 80.0: set = _set_radius
+@export var base_radius := 80.0
 @export var alpha := 0.3
-@export var base_damage := 1
+@export var base_damage := 5
 @export var activation_time := 1.0: set = _set_activation_time
 
 @onready var _collision_shape_2d: CollisionShape2D = %CollisionShape2D
@@ -10,15 +10,20 @@ class_name Aura extends Area2D
 @onready var level_component: LevelComponent = %LevelComponent
 
 var _circle_shape: CircleShape2D = null
+var _radius_multiplier := 1.0
+var _damage_multiplier := 1.0
 
 
 func _ready() -> void:
 	_circle_shape = _collision_shape_2d.shape
 	
-	_set_radius(radius)
 	_set_activation_time(activation_time)
 	
 	_activation_timer.timeout.connect(_activate)
+	
+	_set_aura_radius()
+	
+	level_component.level_changed.connect(_set_level_parameters)
 
 
 func _draw() -> void:
@@ -32,9 +37,8 @@ func _draw() -> void:
 	draw_circle(center, circle_drawing_radius, color)
 
 
-func _set_radius(value: float) -> void:
-	radius = value
-	_circle_shape.radius = radius
+func _set_aura_radius() -> void:
+	_circle_shape.radius = _calculate_radius()
 	queue_redraw()
 
 
@@ -50,5 +54,28 @@ func _activate() -> void:
 			health_component.take_damage(_calculate_damage(), false)
 
 
+func _set_level_parameters() -> void:
+	var new_damage_multiplier := 1.0
+	var new_radius_multiplier := 1.0
+	
+	if level_component.level >= 2:
+		new_damage_multiplier += 0.2
+	
+	if level_component.level >= 3:
+		new_radius_multiplier += 0.15
+	
+	if level_component.level >= 4:
+		new_damage_multiplier += 0.2
+	
+	_damage_multiplier = new_damage_multiplier
+	_radius_multiplier = new_radius_multiplier
+	
+	_set_aura_radius()
+
+
 func _calculate_damage() -> int:
-	return base_damage * level_component.level
+	return ceili(base_damage * _damage_multiplier)
+
+
+func _calculate_radius() -> float:
+	return base_radius * _radius_multiplier
