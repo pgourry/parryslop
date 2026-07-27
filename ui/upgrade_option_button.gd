@@ -15,4 +15,3 @@ func fill_button(upgrade: Upgrade, level: int) -> void:
 	
 	_upgrade_description_label.text = upgrade.get_description(level)
 	_upgrade_level_label.text = upgrade.get_level_text(level)
-	

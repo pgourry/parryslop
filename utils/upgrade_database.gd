@@ -9,6 +9,7 @@ enum UPGRADE_TYPE {
 
 const WEAPON_AURA = preload("uid://c7dgmro8h6o1")
 const STAT_ATTACK = preload("uid://b3hsih611s2lu")
+const STAT_HEALTH = preload("uid://tgug7m8ed2ts")
 const LEFTOVER_MONEY = preload("uid://bsyvomom366vh")
 
 var upgrade_type_probabilities: Dictionary[UPGRADE_TYPE, float] = {
@@ -20,6 +21,7 @@ var upgrade_type_probabilities: Dictionary[UPGRADE_TYPE, float] = {
 var upgrades: Array[Upgrade] = [
 	WEAPON_AURA,
 	STAT_ATTACK,
+	STAT_HEALTH,
 	LEFTOVER_MONEY
 ]
 

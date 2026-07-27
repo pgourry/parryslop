@@ -2,24 +2,24 @@ class_name LevelEventTimer extends Node
 
 @export var level_events: Array[LevelEvent] = []
 
-@onready var _timer: Timer = Timer.new()
-
 signal event_triggered(commands: Array[LevelCommand])
 signal time_updated(time: String)
 
-var _start_time := 0.0
 var _event_index := 0
+var _elapsed_time := 0.0
+var _counting := false
 
 
-func _ready() -> void:
-	_setup_timer()
-
-
-func _count() -> void:
-	var current_time := roundi(Time.get_unix_time_from_system() - _start_time)
-	time_updated.emit(_seconds_to_time(current_time))
+func _physics_process(delta: float) -> void:
+	if not _counting:
+		return
 	
-	_check_trigger(current_time)
+	_elapsed_time += delta
+	var elapsed_time_seconds := roundi(_elapsed_time)
+	
+	time_updated.emit(_seconds_to_time(elapsed_time_seconds))
+	
+	_check_trigger(elapsed_time_seconds)
 
 
 func _check_trigger(current_time: int) -> void:
@@ -39,11 +39,5 @@ func _seconds_to_time(total_seconds: int) -> String:
 	return "%s:%s" % [minutes_text, seconds_text]
 
 
-func _setup_timer() -> void:
-	_timer.timeout.connect(_count)
-	add_child(_timer)
-
-
 func start() -> void:
-	_start_time = Time.get_unix_time_from_system()
-	_timer.start()
+	_counting = true

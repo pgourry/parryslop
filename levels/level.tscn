@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d4jg66dtp2t6u"]
 
 [ext_resource type="Script" uid="uid://bfhgd62qoxiu2" path="res://levels/level.gd" id="1_hjsbj"]
+[ext_resource type="Script" uid="uid://bamyi2wkvflmh" path="res://levels/utils/level_commands/level_command.gd" id="3_5mrsh"]
 [ext_resource type="Script" uid="uid://ujburk2vsm2c" path="res://levels/utils/level_event.gd" id="3_gjl0y"]
 [ext_resource type="Script" uid="uid://4s6uue1v51eg" path="res://levels/utils/level_commands/spawn_enemy_command.gd" id="4_vnv7o"]
 
@@ -18,7 +19,7 @@ metadata/_custom_type_script = "uid://4s6uue1v51eg"
 [sub_resource type="Resource" id="Resource_5mrsh"]
 script = ExtResource("3_gjl0y")
 trigger_time = 3
-commands = Array[Resource]([SubResource("Resource_cwqvt"), SubResource("Resource_safpt")])
+commands = Array[ExtResource("3_5mrsh")]([SubResource("Resource_cwqvt"), SubResource("Resource_safpt")])
 metadata/_custom_type_script = "uid://ujburk2vsm2c"
 
 [node name="Level" type="Node2D" unique_id=852921075]

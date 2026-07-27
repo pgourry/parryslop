@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://c5qphldrwp7oi" path="res://utils/state_machine/state_machine.gd" id="10_g6wwm"]
 [ext_resource type="Script" uid="uid://d2ib1u4sarq5" path="res://mobs/skeleton_archer/states/idle.gd" id="11_1xe1j"]
 [ext_resource type="PackedScene" uid="uid://bqcg87sjsvh83" path="res://pickups/experience_gem/experience_gem.tscn" id="11_of04w"]
+[ext_resource type="PackedScene" uid="uid://4kjyi1s15dym" path="res://utils/components/status_effect_component.tscn" id="12_btkij"]
 [ext_resource type="Script" uid="uid://2sv707kwtul3" path="res://mobs/skeleton_archer/states/following.gd" id="12_of04w"]
 [ext_resource type="Script" uid="uid://bjfat3pthbxx5" path="res://mobs/skeleton_archer/states/attacking.gd" id="13_btkij"]
 [ext_resource type="Script" uid="uid://c2c05dm8huoc8" path="res://mobs/skeleton_archer/states/hurt.gd" id="14_8orcs"]
@@ -552,6 +553,8 @@ drops = Dictionary[PackedScene, float]({
 ExtResource("11_of04w"): 1.0
 })
 value_boost = 1.5
+
+[node name="StatusEffectComponent" parent="Components" unique_id=1431630176 instance=ExtResource("12_btkij")]
 
 [node name="StateMachine" type="Node" parent="." unique_id=1724752971]
 unique_name_in_owner = true

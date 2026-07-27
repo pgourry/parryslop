@@ -23,7 +23,9 @@ func get_description(level: int) -> String:
 
 
 func get_level_text(level: int) -> String:
-	if max_level > 0:
+	if max_level > 0 and max_level > level:
 		return "Lv %d" % level
+	elif level == max_level:
+		return "Lv MAX"
 	
 	return ""

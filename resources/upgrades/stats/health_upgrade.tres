@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StatUpgrade" format=3 uid="uid://tgug7m8ed2ts"]
+
+[ext_resource type="Script" uid="uid://bxeibt64gc7kn" path="res://resources/upgrades/stats/stat_upgrade.gd" id="1_k4ijg"]
+[ext_resource type="Texture2D" uid="uid://bfajgh7s2meiy" path="res://resources/upgrades/stats/health.svg" id="2_dfppn"]
+
+[resource]
+script = ExtResource("1_k4ijg")
+stat = 2
+increase_amount = 10.0
+upgrade_type = 2
+upgrade_name = "Max Health +"
+upgrade_texture = ExtResource("2_dfppn")
+max_level = 10
+level_descriptions = Array[String](["Increases max health by [color=green]10[/color]."])
+unlocked = true
+metadata/_custom_type_script = "uid://bxeibt64gc7kn"

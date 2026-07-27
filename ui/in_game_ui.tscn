@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://dpfigfww1v1sw" path="res://ui/level_up_menu.tscn" id="2_4v2ll"]
 [ext_resource type="PackedScene" uid="uid://bjqfm7qh2k4dx" path="res://ui/upgrades_container.tscn" id="2_e6cb0"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dwke"]
+bg_color = Color(0.09998595, 0.09998601, 0.099985965, 0.39215687)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iakjd"]
 bg_color = Color(0.15294118, 0.15294118, 0.15294118, 0.54901963)
 
@@ -83,16 +86,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=206942457]
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=155280577]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="FadePanel" type="Panel" parent="Control/MarginContainer" unique_id=1740282842]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2dwke")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=206942457]
+layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="ExperienceBar" type="ProgressBar" parent="Control/VBoxContainer" unique_id=2096504320]
+[node name="ExperienceBar" type="ProgressBar" parent="Control/MarginContainer/VBoxContainer" unique_id=2096504320]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -100,7 +112,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_iakjd")
 theme_override_styles/fill = SubResource("StyleBoxFlat_lu04y")
 show_percentage = false
 
-[node name="LevelLabel" type="Label" parent="Control/VBoxContainer/ExperienceBar" unique_id=369299684]
+[node name="LevelLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/ExperienceBar" unique_id=369299684]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 13
@@ -116,30 +128,30 @@ label_settings = SubResource("LabelSettings_mp7fp")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/VBoxContainer" unique_id=1294616604]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1294616604]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/VBoxContainer" unique_id=467035348]
+[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer" unique_id=467035348]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_right = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/MarginContainer" unique_id=1635342933]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer" unique_id=1635342933]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=860462727]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=860462727]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1577577448]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1577577448]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HealthBar" type="ProgressBar" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1472170650]
+[node name="HealthBar" type="ProgressBar" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1472170650]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 20)
 layout_mode = 2
@@ -151,7 +163,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_4v2ll")
 value = 50.0
 show_percentage = false
 
-[node name="HealthLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1040046576]
+[node name="HealthLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1040046576]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -159,7 +171,7 @@ text = "50"
 label_settings = SubResource("LabelSettings_iakjd")
 horizontal_alignment = 2
 
-[node name="Label" type="Label" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1261843187]
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1261843187]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
@@ -167,18 +179,18 @@ text = "/"
 label_settings = SubResource("LabelSettings_lu04y")
 horizontal_alignment = 1
 
-[node name="MaxHealthLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1839526809]
+[node name="MaxHealthLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1839526809]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "100"
 label_settings = SubResource("LabelSettings_2dwke")
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=654480633]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=654480633]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="StaminaBar" type="ProgressBar" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=332887041]
+[node name="StaminaBar" type="ProgressBar" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=332887041]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 20)
 layout_mode = 2
@@ -189,7 +201,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_mp7fp")
 value = 50.0
 show_percentage = false
 
-[node name="StaminaLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1985478484]
+[node name="StaminaLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1985478484]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -197,7 +209,7 @@ text = "50"
 label_settings = SubResource("LabelSettings_6rrfl")
 horizontal_alignment = 2
 
-[node name="Label" type="Label" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2131456064]
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2131456064]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
@@ -205,26 +217,26 @@ text = "/"
 label_settings = SubResource("LabelSettings_smnxo")
 horizontal_alignment = 1
 
-[node name="MaxStaminaLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=628377604]
+[node name="MaxStaminaLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=628377604]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "100"
 label_settings = SubResource("LabelSettings_ttsrg")
 
-[node name="WeaponsContainer" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1317603426 instance=ExtResource("2_e6cb0")]
+[node name="WeaponsContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1317603426 instance=ExtResource("2_e6cb0")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ItemsContainer" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=471456030 instance=ExtResource("2_e6cb0")]
+[node name="ItemsContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=471456030 instance=ExtResource("2_e6cb0")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2004435434]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2004435434]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TimeLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1566352967]
+[node name="TimeLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1566352967]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
@@ -234,12 +246,12 @@ label_settings = SubResource("LabelSettings_vqyv7")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1464775518]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1464775518]
 custom_minimum_size = Vector2(384, 0)
 layout_mode = 2
 size_flags_horizontal = 10
 
-[node name="MoneyLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer" unique_id=804982412]
+[node name="MoneyLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer" unique_id=804982412]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -249,7 +261,7 @@ label_settings = SubResource("LabelSettings_4v2ll")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="KillCountLabel" type="Label" parent="Control/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer" unique_id=549764599]
+[node name="KillCountLabel" type="Label" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer" unique_id=549764599]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

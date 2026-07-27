@@ -21,6 +21,7 @@ func process_movement(delta: float) -> void:
 	
 	if is_moving:
 		character_sprite.play("walk")
-		character_sprite.flip_h = direction.x < 0.0
+		if direction.x != 0.0:
+			character_sprite.flip_h = direction.x < 0.0
 	else:
 		character_sprite.play("idle")

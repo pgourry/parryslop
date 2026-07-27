@@ -1,9 +1,12 @@
 extends CanvasLayer
 
-@export var experience_update_speed := 5
-@export var health_update_speed := 2
-@export var stamina_update_speed := 2
+@export var experience_update_speed := 5.0
+@export var health_update_speed := 2.0
+@export var stamina_update_speed := 2.0
+@export var level_up_menu_slide_speed := 2000.0
+@export var fade_speed := 10.0
 
+@onready var _fade_panel: Panel = %FadePanel
 @onready var _experience_bar: ProgressBar = %ExperienceBar
 @onready var _level_label: Label = %LevelLabel
 @onready var _health_bar: ProgressBar = %HealthBar
@@ -23,6 +26,7 @@ var _experience_tween: Tween = null
 var _health_tween: Tween = null
 var _stamina_tween: Tween = null
 var _level_up_menu_tween: Tween = null
+var _fade_tween: Tween = null
 var _leveled_up := false
 
 var experience_required := 100: set = _set_experience_required
@@ -43,6 +47,7 @@ func _set_experience(value: int) -> void:
 	if _experience_tween != null:
 		_experience_tween.kill()
 	_experience_tween = create_tween()
+	_experience_tween.set_ignore_time_scale(true)
 	
 	var update_duration := 0.0
 	if experience > _experience_bar.value:
@@ -70,6 +75,7 @@ func _set_health(value: int) -> void:
 	if _health_tween != null:
 		_health_tween.kill()
 	_health_tween = create_tween()
+	_health_tween.set_ignore_time_scale(true)
 	var update_duration = absf(health - _health_bar.value) / (health_update_speed * _health_bar.max_value)
 	_health_tween.tween_property(_health_bar, "value", health, update_duration)
 
@@ -87,7 +93,8 @@ func _set_stamina(value: float) -> void:
 	if _stamina_tween != null:
 		_stamina_tween.kill()
 	_stamina_tween = create_tween()
-	var update_duration = absf(stamina - _stamina_bar.value) / (stamina_update_speed * _stamina_bar.max_value)
+	_stamina_tween.set_ignore_time_scale(true)
+	var update_duration := absf(stamina - _stamina_bar.value) / (stamina_update_speed * _stamina_bar.max_value)
 	_stamina_tween.tween_property(_stamina_bar, "value", stamina, update_duration)
 
 
@@ -116,18 +123,22 @@ func show_level_up_menu(upgrades: Dictionary[Upgrade, int]) -> void:
 	if _level_up_menu_tween != null:
 		_level_up_menu_tween.kill()
 	
+	fade_ui(true)
+	
 	_level_up_menu.clear_upgrades()
 	for upgrade in upgrades:
 		_level_up_menu.add_upgrade(upgrade, upgrades[upgrade])
 	
 	var center_position := (get_viewport().get_visible_rect().size.x - _level_up_menu.size.x) / 2.0
+	var slide_duration := absf(_level_up_menu.position.x - center_position) / level_up_menu_slide_speed
 	_level_up_menu.visible = true
 	_level_up_menu_tween = create_tween()
+	_level_up_menu_tween.set_ignore_time_scale(true)
 	_level_up_menu_tween.finished.connect(func() -> void:
 		_level_up_menu.enable_buttons()
 	)
 	_level_up_menu_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_level_up_menu_tween.tween_property(_level_up_menu, "position:x", center_position, 0.5)
+	_level_up_menu_tween.tween_property(_level_up_menu, "position:x", center_position, slide_duration)
 
 
 func hide_level_up_menu() -> void:
@@ -136,13 +147,12 @@ func hide_level_up_menu() -> void:
 	
 	_level_up_menu.disable_buttons()
 	
+	_level_up_menu.visible = false
+	
 	var offscreen_position := get_viewport().get_visible_rect().size.x + _level_up_menu.size.x / 2.0
-	_level_up_menu_tween = create_tween()
-	_level_up_menu_tween.finished.connect(func() -> void:
-		_level_up_menu.visible = false
-	)
-	_level_up_menu_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_level_up_menu_tween.tween_property(_level_up_menu, "position:x", offscreen_position, 0.5)
+	_level_up_menu.position.x = offscreen_position
+	
+	fade_ui(false)
 
 
 func add_upgrade(upgrade: Upgrade) -> void:
@@ -155,3 +165,15 @@ func add_upgrade(upgrade: Upgrade) -> void:
 func clear_upgrades() -> void:
 	_weapons_container.clear_upgrades()
 	_items_container.clear_upgrades()
+
+
+func fade_ui(fade: bool) -> void:
+	if _fade_tween != null:
+		_fade_tween.kill()
+	
+	_fade_tween = create_tween()
+	_fade_tween.set_ignore_time_scale(true)
+	
+	var target_alpha := 1.0 if fade else 0.0
+	var duration := absf(_fade_panel.modulate.a - target_alpha) / fade_speed
+	_fade_tween.tween_property(_fade_panel, "modulate:a", target_alpha, duration)
