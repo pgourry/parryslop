@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c0ir3imhq36nx" path="res://mobs/orc/Orc.png" id="2_p7hwu"]
 [ext_resource type="AudioStream" uid="uid://dadk5j1i2bdoq" path="res://mobs/orc/sounds/woosh 10.wav" id="6_il41e"]
 [ext_resource type="AudioStream" uid="uid://bfsrkybaj21uh" path="res://mobs/orc/sounds/Damage.wav" id="7_fbdti"]
+[ext_resource type="PackedScene" uid="uid://cumn35k6rwifj" path="res://utils/components/animation_component.tscn" id="8_pn4oh"]
 [ext_resource type="PackedScene" uid="uid://cuqmkaticlti" path="res://utils/components/velocity_component.tscn" id="8_t5sf0"]
 [ext_resource type="PackedScene" uid="uid://bxyt3216vykqa" path="res://utils/components/health_component.tscn" id="9_0wjiw"]
 [ext_resource type="PackedScene" uid="uid://bqmx8sikiyrb0" path="res://utils/components/follow_component.tscn" id="10_1mjsb"]
@@ -323,6 +324,18 @@ tracks/5/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SpritePosition/AnimatedSprite2D:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_n5dmx"]
 resource_name = "dash_attack"
@@ -470,6 +483,32 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SpritePosition/AnimatedSprite2D:modulate")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_b8ali"]
@@ -673,6 +712,10 @@ moving_entity = NodePath("../..")
 [node name="AttackComponent" parent="Components" unique_id=2086208423 instance=ExtResource("10_2rehf")]
 unique_name_in_owner = true
 
+[node name="AnimationComponent" parent="Components" unique_id=1860551012 node_paths=PackedStringArray("animation_player") instance=ExtResource("8_pn4oh")]
+unique_name_in_owner = true
+animation_player = NodePath("../../AnimationPlayer")
+
 [node name="FollowComponent" parent="Components" unique_id=1549975463 node_paths=PackedStringArray("velocity_component", "sprite_position") instance=ExtResource("10_1mjsb")]
 unique_name_in_owner = true
 velocity_component = NodePath("../VelocityComponent")
@@ -689,6 +732,7 @@ ExtResource("13_pn4oh"): 1.0
 })
 
 [node name="StatusEffectComponent" parent="Components" unique_id=1431630176 instance=ExtResource("12_pn4oh")]
+unique_name_in_owner = true
 
 [node name="StateMachine" type="Node" parent="." unique_id=994373504 node_paths=PackedStringArray("initial_state")]
 unique_name_in_owner = true

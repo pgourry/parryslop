@@ -1,6 +1,6 @@
 class_name BlockComponent extends Node2D
 
-@export var character_sprite: AnimatedSprite2D = null
+@export var sprite_position: Node2D = null
 @export var block_particles: GPUParticles2D = null
 @export var block_sound_effect: AudioStream = null: set = _set_block_sound
 
@@ -29,14 +29,11 @@ func _set_block_sound(value: AudioStream) -> void:
 
 func block(attacker: Node2D) -> void:
 	var hit_direction := global_position.direction_to(attacker.global_position)
-	var hit_left := hit_direction.x < 0
 	
-	if character_sprite != null:
-		character_sprite.flip_h = hit_left
+	if sprite_position != null and hit_direction.x != 0.0:
+		sprite_position.scale.x = sign(hit_direction.x)
 	
 	if block_particles != null:
-		var particles_abs_position := absf(block_particles.position.x)
-		block_particles.position.x = -particles_abs_position if hit_left else particles_abs_position
 		block_particles.restart()
 	
 	var attacker_attack_component: AttackComponent = Components.get_component(attacker, "AttackComponent")

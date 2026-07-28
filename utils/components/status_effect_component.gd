@@ -1,12 +1,11 @@
 class_name StatusEffectComponent extends Node2D
 
-var applied_effects: Array[StatusEffect] = []
-
 
 func apply_effect(effect: StatusEffect.EFFECTS, duration: float) -> void:
+	var applied_effects := get_children()
 	var status_effect: StatusEffect = null
 	for current_effect in applied_effects:
-		if current_effect.effect == effect:
+		if current_effect is StatusEffect and current_effect.effect == effect:
 			status_effect = current_effect
 			break
 	
@@ -17,5 +16,6 @@ func apply_effect(effect: StatusEffect.EFFECTS, duration: float) -> void:
 		
 		status_effect.entity = owner
 		add_child(status_effect)
+		applied_effects.append(status_effect)
 	
 	status_effect.duration = duration

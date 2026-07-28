@@ -1,7 +1,8 @@
 class_name ControllableComponent extends Node
 
 @export var velocity_component: VelocityComponent = null
-@export var character_sprite: AnimatedSprite2D = null
+@export var animation_component: AnimationComponent = null
+@export var sprite_position: Node2D = null
 
 
 func _ready() -> void:
@@ -16,12 +17,12 @@ func process_movement(delta: float) -> void:
 	else:
 		velocity_component.decelerate(delta)
 	
-	if character_sprite == null:
+	if animation_component == null:
 		return
 	
 	if is_moving:
-		character_sprite.play("walk")
-		if direction.x != 0.0:
-			character_sprite.flip_h = direction.x < 0.0
+		animation_component.play("walk")
+		if sprite_position != null and direction.x != 0.0:
+			sprite_position.scale.x = sign(direction.x)
 	else:
-		character_sprite.play("idle")
+		animation_component.play("idle")

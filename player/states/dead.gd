@@ -2,7 +2,7 @@ extends PlayerState
 
 
 func enter(_previous_state_path: String, _data := {}) -> void:
-	player.character_sprite.play("die")
+	player.animation_component.play("die")
 	player.collision_shape_2d.set_deferred("disabled", true)
 
 

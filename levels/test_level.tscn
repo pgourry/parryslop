@@ -39,7 +39,7 @@ position = Vector2(672, 368)
 
 [node name="ExperienceGem2" parent="." unique_id=1243706472 instance=ExtResource("6_e7anx")]
 position = Vector2(672, 320)
-experience = 300
+experience = 500
 
 [node name="ExperienceGem3" parent="." unique_id=1701428007 instance=ExtResource("6_e7anx")]
 position = Vector2(464, 432)

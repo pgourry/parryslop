@@ -5,13 +5,12 @@ class_name Orc extends CharacterBody2D
 @export_subgroup("Parameters")
 @export var attack_range := 90.0
 
-@onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
-@onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var hitbox: Area2D = %Hitbox
 @onready var attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
 @onready var health_component: HealthComponent = %HealthComponent
 @onready var velocity_component: VelocityComponent = %VelocityComponent
 @onready var attack_component: AttackComponent = %AttackComponent
+@onready var animation_component: AnimationComponent = %AnimationComponent
 @onready var follow_component: FollowComponent = %FollowComponent
 @onready var obstacle_avoidance_component: ObstacleAvoidanceComponent = %ObstacleAvoidanceComponent
 @onready var pickup_drop_component: PickupDropComponent = %PickupDropComponent

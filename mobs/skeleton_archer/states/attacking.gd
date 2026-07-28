@@ -15,7 +15,7 @@ func _shoot_arrow() -> void:
 
 
 func enter(_previous_state_path: String, _data := {}) -> void:
-	skeleton_archer.animation_player.play("attack")
+	skeleton_archer.animation_component.play("attack")
 	skeleton_archer.attack_cooldown_timer.start(randf_range(skeleton_archer.min_attack_cooldown, skeleton_archer.max_attack_cooldown))
 
 

@@ -6,10 +6,15 @@ enum EFFECTS {
 
 @export var duration := 10.0
 
+var effect: EFFECTS
 var entity: Node2D = null
 
 func _physics_process(delta: float) -> void:
 	duration -= delta
 	
 	if duration <= 0.0:
-		queue_free()
+		remove_effect()
+
+
+func remove_effect() -> void:
+	queue_free()

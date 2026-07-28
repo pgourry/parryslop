@@ -11,7 +11,6 @@ class_name Player extends CharacterBody2D
 
 @onready var collision_shape_2d: CollisionShape2D = %CollisionShape2D
 @onready var pickup_range: Area2D = %PickupRange
-@onready var character_sprite: AnimatedSprite2D = %CharacterSprite
 @onready var hitbox: Area2D = %Hitbox
 @onready var block_particles: GPUParticles2D = %BlockParticles
 @onready var attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
@@ -20,6 +19,7 @@ class_name Player extends CharacterBody2D
 @onready var health_component: HealthComponent = %HealthComponent
 @onready var stamina_component: StaminaComponent = %StaminaComponent
 @onready var attack_component: AttackComponent = %AttackComponent
+@onready var animation_component: AnimationComponent = %AnimationComponent
 @onready var experience_component: ExperienceComponent = %ExperienceComponent
 @onready var velocity_component: VelocityComponent = %VelocityComponent
 @onready var controllable_component: ControllableComponent = %ControllableComponent

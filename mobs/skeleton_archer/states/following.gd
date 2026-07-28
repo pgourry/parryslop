@@ -1,7 +1,7 @@
 extends SkeletonArcherState
 
 func enter(_previous_state_path: String, _data := {}) -> void:
-	skeleton_archer.animation_player.play("walk")
+	skeleton_archer.animation_component.play("walk")
 
 
 func physics_update(delta: float) -> void:

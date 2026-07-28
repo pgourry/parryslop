@@ -6,7 +6,7 @@ func enter(previous_state_path: String, _data := {}) -> void:
 		player.parry_chain = 0
 	
 	player.current_parry_time = 0.0
-	player.character_sprite.play("block")
+	player.animation_component.play("block")
 
 
 func physics_update(delta: float) -> void:

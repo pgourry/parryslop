@@ -6,7 +6,7 @@ func _handle_finished() -> void:
 
 
 func enter(_previous_state_path: String, _data := {}) -> void:
-	orc.animation_player.play("hurt")
+	orc.animation_component.play("hurt")
 
 
 func physics_update(delta: float) -> void:

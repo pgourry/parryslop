@@ -24,7 +24,7 @@ func _dash() -> void:
 
 
 func enter(_previous_state_path: String, _data := {}) -> void:
-	orc.animation_player.play("dash_attack")
+	orc.animation_component.play("dash_attack")
 	orc.attack_cooldown_timer.start(randf_range(min_cooldown, max_cooldown))
 	_dashing = false
 	
