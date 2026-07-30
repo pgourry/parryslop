@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bc7sslcd6gqvs"]
+
+[ext_resource type="Script" uid="uid://bc0x5ihjqq7at" path="res://levels/utils/infinite_map.gd" id="1_ofjaa"]
+
+[node name="InfiniteMap" type="Node2D" unique_id=1296633585]
+script = ExtResource("1_ofjaa")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=473658640]
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1261447068]
+
+[node name="TileMapLayer3" type="TileMapLayer" parent="." unique_id=1034725500]
+
+[node name="TileMapLayer4" type="TileMapLayer" parent="." unique_id=1569631772]
+
+[node name="TileMapLayer5" type="TileMapLayer" parent="." unique_id=510471706]
+
+[node name="TileMapLayer6" type="TileMapLayer" parent="." unique_id=1344495860]
+
+[node name="TileMapLayer7" type="TileMapLayer" parent="." unique_id=828487075]
+
+[node name="TileMapLayer8" type="TileMapLayer" parent="." unique_id=88470120]
+
+[node name="TileMapLayer9" type="TileMapLayer" parent="." unique_id=1674074049]

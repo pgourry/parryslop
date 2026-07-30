@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwgak166wa6hw"
-path="res://.godot/imported/zoom_less.png-ea172f3b8537da096481d713108fafea.ctex"
+uid="uid://c4i5tb2yavy1a"
+path="res://.godot/imported/ground_tiles.png-7ae268b1770f408dcc68eb2e6043522c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/goutte.animated_shape_2d/editor/icons/zoom_less.png"
-dest_files=["res://.godot/imported/zoom_less.png-ea172f3b8537da096481d713108fafea.ctex"]
+source_file="res://levels/tilesets/ground_tiles.png"
+dest_files=["res://.godot/imported/ground_tiles.png-7ae268b1770f408dcc68eb2e6043522c.ctex"]
 
 [params]
 
