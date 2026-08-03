@@ -13,6 +13,9 @@ func _ready() -> void:
 	
 	_set_level(level)
 	_set_experience(experience)
+	
+	if not owner is Player:
+		set_physics_process(false)
 
 
 func _physics_process(_delta: float) -> void:
@@ -39,6 +42,9 @@ func _set_level(value: int) -> void:
 	
 	if owner is Player:
 		InGameUI.level = level
+	
+	if level > 1:
+		leveled_up.emit()
 
 
 func _calculate_required_experience() -> int:
@@ -49,4 +55,3 @@ func check_level_up() -> void:
 	if experience >= experience_required:
 		experience -= experience_required
 		level += 1
-		leveled_up.emit()

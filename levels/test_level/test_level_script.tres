@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="LevelScript" format=3 uid="uid://c44kvj0kijrbf"]
+
+[ext_resource type="Script" uid="uid://ptbaiqa2j0fh" path="res://levels/utils/level_script.gd" id="1_x6lxi"]
+
+[resource]
+script = ExtResource("1_x6lxi")
+level_script = Array[String](["3,spawn,orc,1", "8,spawn,orc,1,10", "8,spawn,skeleton_archer,1"])
+metadata/_custom_type_script = "uid://ptbaiqa2j0fh"

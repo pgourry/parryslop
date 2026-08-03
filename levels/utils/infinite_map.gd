@@ -4,9 +4,12 @@ class_name InfiniteMap extends Node2D
 @export var map_section_scenes: Array[PackedScene] = []
 
 @onready var map_grid_container: Node2D = %MapGridContainer
+@onready var grid_center_marker: Marker2D = %GridCenterMarker
 
 var _map_grid: Array[Array] = []
 var _map_size := Vector2i.ZERO
+var _allowed_vertical_distance := 0.0
+var _allowed_horizontal_distance := 0.0
 
 
 func _ready() -> void:
@@ -35,9 +38,6 @@ func _setup_grid() -> void:
 			map_section.position.x = width
 			width += map_section.section_size.x
 			map_section.position.y = _map_size.y
-			map_section.grid_position = Vector2i(column_index, row_index)
-			map_section.player_entered.connect(_on_section_entered)
-			print(map_section.section_size)
 			max_height = maxi(max_height, map_section.section_size.y)
 			row.append(map_section)
 		_map_size.y += max_height
@@ -46,6 +46,9 @@ func _setup_grid() -> void:
 	_map_size.x = max_width
 	
 	map_grid_container.position -= _map_size / 2.0
+	
+	_allowed_vertical_distance = float(_map_size.y) / (grid_length * 2.0)
+	_allowed_horizontal_distance = float(_map_size.x) / (grid_length * 2.0)
 
 
 func _shift_row(forward: bool) -> void:
@@ -60,7 +63,8 @@ func _shift_row(forward: bool) -> void:
 			map_section.position.y -= _map_size.y
 		_map_grid.insert(0, row)
 	
-	_update_grid_positions()
+	var center_movement := float(_map_size.y) / grid_length
+	grid_center_marker.position.y += center_movement if forward else -center_movement
 
 
 func _shift_column(forward: bool) -> void:
@@ -75,25 +79,15 @@ func _shift_column(forward: bool) -> void:
 			map_section.position.x -= _map_size.x
 			row.insert(0, map_section)
 	
-	_update_grid_positions()
+	var center_movement := float(_map_size.x) / grid_length
+	grid_center_marker.position.x += center_movement if forward else -center_movement
 
 
-func _update_grid_positions() -> void:
-	for row_index in range(grid_length):
-		for column_index in range(grid_length):
-			var map_section: MapSection = _map_grid[row_index][column_index]
-			map_section.grid_position = Vector2i(column_index, row_index)
-
-
-func _on_section_entered(grid_position: Vector2i) -> void:
-	var center_position := Vector2i(floori(grid_length / 2.0), floori(grid_length / 2.0))
+func check_and_shift_grid(entity_global_position: Vector2) -> void:
+	var vertical_distance := entity_global_position.y - grid_center_marker.global_position.y
+	if absf(vertical_distance) > _allowed_vertical_distance:
+		_shift_row(vertical_distance > 0)
 	
-	if grid_position.x < center_position.x:
-		_shift_column(false)
-	elif grid_position.x > center_position.x:
-		_shift_column(true)
-	
-	if grid_position.y < center_position.y:
-		_shift_row(false)
-	elif grid_position.y > center_position.y:
-		_shift_row(true)
+	var horizontal_distance := entity_global_position.x - grid_center_marker.global_position.x
+	if absf(horizontal_distance) > _allowed_horizontal_distance:
+		_shift_column(horizontal_distance > 0)

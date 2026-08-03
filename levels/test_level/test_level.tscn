@@ -1,38 +1,20 @@
 [gd_scene format=3 uid="uid://cvox3smxgk4yn"]
 
 [ext_resource type="Script" uid="uid://bfhgd62qoxiu2" path="res://levels/level.gd" id="1_21gvb"]
-[ext_resource type="Script" uid="uid://ujburk2vsm2c" path="res://levels/utils/level_event.gd" id="2_tn4ko"]
-[ext_resource type="Script" uid="uid://bamyi2wkvflmh" path="res://levels/utils/level_commands/level_command.gd" id="3_v7owi"]
-[ext_resource type="Script" uid="uid://4s6uue1v51eg" path="res://levels/utils/level_commands/spawn_enemy_command.gd" id="4_81dj1"]
+[ext_resource type="Resource" uid="uid://c44kvj0kijrbf" path="res://levels/test_level/test_level_script.tres" id="2_18dot"]
 [ext_resource type="PackedScene" uid="uid://bc7sslcd6gqvs" path="res://levels/utils/infinite_map.tscn" id="5_mmwcm"]
 [ext_resource type="PackedScene" uid="uid://cd1wol4ippmc1" path="res://levels/test_level/map_sections/grass_map_section.tscn" id="6_umisj"]
 [ext_resource type="PackedScene" uid="uid://cdfnya5otat8" path="res://levels/test_level/map_sections/sand_map_section.tscn" id="7_hwfu5"]
 [ext_resource type="PackedScene" uid="uid://bef2paxwjvrv3" path="res://obstacles/obstacle.tscn" id="8_kbb12"]
 [ext_resource type="PackedScene" uid="uid://bqcg87sjsvh83" path="res://pickups/experience_gem/experience_gem.tscn" id="9_s3pba"]
 
-[sub_resource type="Resource" id="Resource_wndkh"]
-script = ExtResource("4_81dj1")
-amount = 1
-metadata/_custom_type_script = "uid://4s6uue1v51eg"
-
-[sub_resource type="Resource" id="Resource_o6mel"]
-script = ExtResource("4_81dj1")
-enemy = 1
-amount = 1
-metadata/_custom_type_script = "uid://4s6uue1v51eg"
-
-[sub_resource type="Resource" id="Resource_ly3hx"]
-script = ExtResource("2_tn4ko")
-trigger_time = 3
-commands = Array[ExtResource("3_v7owi")]([SubResource("Resource_wndkh"), SubResource("Resource_o6mel")])
-metadata/_custom_type_script = "uid://ujburk2vsm2c"
-
 [node name="TestLevel" type="Node2D" unique_id=709343610]
 script = ExtResource("1_21gvb")
-level_events = Array[ExtResource("2_tn4ko")]([SubResource("Resource_ly3hx")])
+level_script = ExtResource("2_18dot")
 
 [node name="InfiniteMap" parent="." unique_id=1296633585 instance=ExtResource("5_mmwcm")]
-grid_length = 4
+unique_name_in_owner = true
+grid_length = 5
 map_section_scenes = Array[PackedScene]([ExtResource("6_umisj"), ExtResource("7_hwfu5")])
 
 [node name="Obstacle" parent="." unique_id=624400576 instance=ExtResource("8_kbb12")]

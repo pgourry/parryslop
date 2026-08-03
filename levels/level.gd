@@ -1,6 +1,6 @@
 class_name Level extends Node2D
 
-@export var level_events: Array[LevelEvent]
+@export var level_script: LevelScript
 
 @export_subgroup("Enemy Spawning")
 @export var spawn_point_camera_offset := 32
@@ -10,6 +10,7 @@ class_name Level extends Node2D
 @export var camera_zoom_value := 1.05
 @export var camera_zoom_duration := 0.6
 
+@onready var _infinite_map: InfiniteMap = %InfiniteMap
 @onready var _level_event_timer: LevelEventTimer
 @onready var _camera_2d: Camera2D
 @onready var _spawning_points: PathFollow2D
@@ -30,19 +31,27 @@ func _ready() -> void:
 	_setup_level_event_timer()
 
 
+func _physics_process(_delta: float) -> void:
+	_infinite_map.check_and_shift_grid(player.global_position)
+
+
 func _run_command(command: LevelCommand) -> void:
 	if command is SpawnEnemyCommand:
 		var enemy: PackedScene = EnemyDatabase.enemies[command.enemy]
 		assert(enemy != null, "Enemy is missing packed scene")
 		for index in range(command.amount):
-			_spawn_enemy(enemy)
+			_spawn_enemy(enemy, command.enemy_level)
 
 
-func _spawn_enemy(enemy: PackedScene) -> void:
+func _spawn_enemy(enemy: PackedScene, enemy_level: int) -> void:
 	_spawning_points.progress_ratio = randf()
 	var new_enemy: Node2D = enemy.instantiate()
 	new_enemy.global_position = _spawning_points.global_position
 	get_tree().current_scene.add_child(new_enemy)
+	
+	var experience_component: ExperienceComponent = Components.get_component(new_enemy, "ExperienceComponent")
+	if experience_component != null:
+		experience_component.level = enemy_level
 
 
 func _setup_player() -> void:
@@ -86,8 +95,9 @@ func _setup_spawning_points() -> void:
 
 
 func _setup_level_event_timer() -> void:
+	assert(level_script != null, "Level is missing its LevelScript")
 	_level_event_timer = LevelEventTimer.new()
-	_level_event_timer.level_events = level_events
+	_level_event_timer.level_events = level_script.generate_level_events()
 	
 	_level_event_timer.time_updated.connect(func(time: String) -> void:
 		InGameUI.current_time = time

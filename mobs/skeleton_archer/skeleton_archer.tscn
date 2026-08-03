@@ -570,7 +570,7 @@ bus = &"SFX"
 [node name="HealthComponent" parent="Components" unique_id=2116158207 instance=ExtResource("6_qwol4")]
 unique_name_in_owner = true
 damage_sound = ExtResource("7_258sv")
-max_health = 50
+max_health = 30
 
 [node name="VelocityComponent" parent="Components" unique_id=1075996670 node_paths=PackedStringArray("moving_entity") instance=ExtResource("7_4w5e8")]
 unique_name_in_owner = true

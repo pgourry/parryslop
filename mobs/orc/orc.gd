@@ -10,6 +10,7 @@ class_name Orc extends CharacterBody2D
 @onready var health_component: HealthComponent = %HealthComponent
 @onready var velocity_component: VelocityComponent = %VelocityComponent
 @onready var attack_component: AttackComponent = %AttackComponent
+@onready var experience_component: ExperienceComponent = %ExperienceComponent
 @onready var animation_component: AnimationComponent = %AnimationComponent
 @onready var follow_component: FollowComponent = %FollowComponent
 @onready var obstacle_avoidance_component: ObstacleAvoidanceComponent = %ObstacleAvoidanceComponent
@@ -27,6 +28,8 @@ func _ready() -> void:
 	health_component.was_hurt.connect(_on_hurt)
 	health_component.died.connect(_on_dead)
 	
+	experience_component.leveled_up.connect(_on_level_up)
+	
 	attack_cooldown_timer.one_shot = true
 	add_child(attack_cooldown_timer)
 
@@ -37,3 +40,12 @@ func _on_hurt() -> void:
 
 func _on_dead() -> void:
 	state_machine.transition_to_state(OrcState.DEAD)
+
+
+func _on_level_up() -> void:
+	var level = experience_component.level
+	
+	attack_component.health_damage_multiplier += 0.1 * level
+	
+	health_component.max_health += 10 * level
+	health_component.health += 10 * level

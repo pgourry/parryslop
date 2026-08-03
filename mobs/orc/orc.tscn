@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c0ir3imhq36nx" path="res://mobs/orc/Orc.png" id="2_p7hwu"]
 [ext_resource type="AudioStream" uid="uid://dadk5j1i2bdoq" path="res://mobs/orc/sounds/woosh 10.wav" id="6_il41e"]
 [ext_resource type="AudioStream" uid="uid://bfsrkybaj21uh" path="res://mobs/orc/sounds/Damage.wav" id="7_fbdti"]
+[ext_resource type="PackedScene" uid="uid://deks3a6f4gxqk" path="res://utils/components/experience_component.tscn" id="8_2rehf"]
 [ext_resource type="PackedScene" uid="uid://cumn35k6rwifj" path="res://utils/components/animation_component.tscn" id="8_pn4oh"]
 [ext_resource type="PackedScene" uid="uid://cuqmkaticlti" path="res://utils/components/velocity_component.tscn" id="8_t5sf0"]
 [ext_resource type="PackedScene" uid="uid://bxyt3216vykqa" path="res://utils/components/health_component.tscn" id="9_0wjiw"]
@@ -704,12 +705,16 @@ bus = &"SFX"
 [node name="HealthComponent" parent="Components" unique_id=2116158207 instance=ExtResource("9_0wjiw")]
 unique_name_in_owner = true
 damage_sound = ExtResource("7_fbdti")
+max_health = 40
 
 [node name="VelocityComponent" parent="Components" unique_id=1075996670 node_paths=PackedStringArray("moving_entity") instance=ExtResource("8_t5sf0")]
 unique_name_in_owner = true
 moving_entity = NodePath("../..")
 
 [node name="AttackComponent" parent="Components" unique_id=2086208423 instance=ExtResource("10_2rehf")]
+unique_name_in_owner = true
+
+[node name="ExperienceComponent" parent="Components" unique_id=1499505398 instance=ExtResource("8_2rehf")]
 unique_name_in_owner = true
 
 [node name="AnimationComponent" parent="Components" unique_id=1860551012 node_paths=PackedStringArray("animation_player") instance=ExtResource("8_pn4oh")]
