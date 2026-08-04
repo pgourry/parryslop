@@ -21,6 +21,9 @@ extends CanvasLayer
 @onready var _level_up_menu: LevelUpMenu = %LevelUpMenu
 @onready var _weapons_container: UpgradesContainer = %WeaponsContainer
 @onready var _items_container: UpgradesContainer = %ItemsContainer
+@onready var _level_up_audio: AudioStreamPlayer = %LevelUpAudio
+@onready var _level_up_particles: GPUParticles2D = %LevelUpParticles
+@onready var _level_up_particles_2: GPUParticles2D = %LevelUpParticles2
 
 var _experience_tween: Tween = null
 var _health_tween: Tween = null
@@ -119,6 +122,13 @@ func _set_kill_count(value: int) -> void:
 	_kill_count_label.text = "x" + str(kill_count)
 
 
+func _emit_level_up_particles(active: bool) -> void:
+	_level_up_particles.restart()
+	_level_up_particles.emitting = active
+	_level_up_particles_2.restart()
+	_level_up_particles_2.emitting = active
+
+
 func show_level_up_menu(upgrades: Dictionary[Upgrade, int]) -> void:
 	if _level_up_menu_tween != null:
 		_level_up_menu_tween.kill()
@@ -139,6 +149,9 @@ func show_level_up_menu(upgrades: Dictionary[Upgrade, int]) -> void:
 	)
 	_level_up_menu_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_level_up_menu_tween.tween_property(_level_up_menu, "position:x", center_position, slide_duration)
+	
+	_level_up_audio.play()
+	_emit_level_up_particles(true)
 
 
 func hide_level_up_menu() -> void:
@@ -152,6 +165,7 @@ func hide_level_up_menu() -> void:
 	var offscreen_position := get_viewport().get_visible_rect().size.x + _level_up_menu.size.x / 2.0
 	_level_up_menu.position.x = offscreen_position
 	
+	_emit_level_up_particles(false)
 	fade_ui(false)
 
 

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://ddtcnfn5hqje" path="res://ui/in_game_ui.gd" id="1_vqyv7"]
 [ext_resource type="PackedScene" uid="uid://dpfigfww1v1sw" path="res://ui/level_up_menu.tscn" id="2_4v2ll"]
 [ext_resource type="PackedScene" uid="uid://bjqfm7qh2k4dx" path="res://ui/upgrades_container.tscn" id="2_e6cb0"]
+[ext_resource type="Texture2D" uid="uid://bnowr0w63eumj" path="res://particles/star_06.png" id="3_iakjd"]
+[ext_resource type="AudioStream" uid="uid://dwyh4sixiinei" path="res://ui/sounds/level_up.wav" id="4_mp7fp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dwke"]
 bg_color = Color(0.09998595, 0.09998601, 0.099985965, 0.39215687)
@@ -73,6 +75,27 @@ outline_color = Color(0, 0, 0, 1)
 font_size = 24
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Curve" id="Curve_mp7fp"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.049999997, 0.99999994), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.758762, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_iakjd"]
+curve = SubResource("Curve_mp7fp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lu04y"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(100, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 700.0
+initial_velocity_max = 700.0
+gravity = Vector3(0, 98, 0)
+scale_min = 0.08
+scale_max = 0.08
+color = Color(0.12962028, 0.9105221, 0.83262104, 1)
+emission_curve = SubResource("CurveTexture_iakjd")
 
 [node name="InGameUI" type="CanvasLayer" unique_id=165798045]
 process_mode = 3
@@ -271,6 +294,22 @@ label_settings = SubResource("LabelSettings_e6cb0")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="LevelUpParticles" type="GPUParticles2D" parent="Control" unique_id=1022191687]
+unique_name_in_owner = true
+position = Vector2(192, 656)
+emitting = false
+amount = 30
+texture = ExtResource("3_iakjd")
+process_material = SubResource("ParticleProcessMaterial_lu04y")
+
+[node name="LevelUpParticles2" type="GPUParticles2D" parent="Control" unique_id=767408816]
+unique_name_in_owner = true
+position = Vector2(960, 656)
+emitting = false
+amount = 30
+texture = ExtResource("3_iakjd")
+process_material = SubResource("ParticleProcessMaterial_lu04y")
+
 [node name="LevelUpMenu" parent="Control" unique_id=774782105 instance=ExtResource("2_4v2ll")]
 unique_name_in_owner = true
 visible = false
@@ -285,3 +324,9 @@ offset_top = -196.0
 offset_right = 1216.0
 offset_bottom = 188.0
 pivot_offset = Vector2(320, 192)
+
+[node name="LevelUpAudio" type="AudioStreamPlayer" parent="." unique_id=948520974]
+unique_name_in_owner = true
+stream = ExtResource("4_mp7fp")
+volume_db = -10.0
+bus = &"SFX"

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjt4cpxtao7oh" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="Texture2D" uid="uid://ct6i8bmkowfb0" path="res://player/soldier/Soldier.png" id="2_rkbax"]
+[ext_resource type="AudioStream" uid="uid://xb7gwc4swcg7" path="res://player/soldier/sounds/PlayerDamage.wav" id="6_bjvpn"]
 [ext_resource type="Texture2D" uid="uid://brpej4syqeu4k" path="res://particles/star_05.png" id="6_g6k8r"]
 [ext_resource type="AudioStream" uid="uid://chphb6hyo2twl" path="res://player/soldier/sounds/metal hit with hammer 11.wav" id="7_boad6"]
 [ext_resource type="AudioStream" uid="uid://cs67pjdjd6o4u" path="res://player/soldier/sounds/knife schwing 4.wav" id="8_rgyib"]
@@ -745,6 +746,7 @@ show_percentage = false
 [node name="HealthComponent" parent="Components" unique_id=2116158207 node_paths=PackedStringArray("health_ui") instance=ExtResource("9_8t03j")]
 unique_name_in_owner = true
 health_ui = NodePath("../../VBoxContainer/HealthBar")
+damage_sound = ExtResource("6_bjvpn")
 invincibility_time = 1.0
 shows_damage_numbers = false
 
@@ -772,8 +774,9 @@ velocity_component = NodePath("../VelocityComponent")
 animation_component = NodePath("../AnimationComponent")
 sprite_position = NodePath("../../SpritePosition")
 
-[node name="AnimationComponent" parent="Components" unique_id=1860551012 node_paths=PackedStringArray("animation_player") instance=ExtResource("11_x7c3f")]
+[node name="AnimationComponent" parent="Components" unique_id=1860551012 node_paths=PackedStringArray("entity_sprite", "animation_player") instance=ExtResource("11_x7c3f")]
 unique_name_in_owner = true
+entity_sprite = NodePath("../../SpritePosition/CharacterSprite")
 animation_player = NodePath("../../AnimationPlayer")
 
 [node name="BlockComponent" parent="Components" unique_id=1268482252 node_paths=PackedStringArray("sprite_position", "block_particles") instance=ExtResource("14_c35mf")]
