@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillUpgrade" format=3 uid="uid://c7dgmro8h6o1"]
+
+[ext_resource type="Script" uid="uid://ckscjxmxdup0m" path="res://resources/upgrades/skills/skill_upgrade.gd" id="1_enf8d"]
+[ext_resource type="PackedScene" uid="uid://b7k24tkrudp0i" path="res://skills/aura.tscn" id="2_c4qmm"]
+[ext_resource type="Texture2D" uid="uid://h24sl4fibhj4" path="res://resources/upgrades/skills/aura.png" id="3_8u37g"]
+
+[resource]
+script = ExtResource("1_enf8d")
+skill_scene = ExtResource("2_c4qmm")
+upgrade_name = "Aura"
+upgrade_texture = ExtResource("3_8u37g")
+max_level = 7
+level_descriptions = Array[String](["[p]Farm aura and intimidate enemies around you.[/p][p]Deals damage periodically to enemies inside its range.[/p]", "[p]Farm harder.[/p][p]Aura damage increases by [color=green]20%[/color] of base damage.[/p]", "[p]Farm higher.[/p][p]Aura radius increases by [color=green]15%[/color] of base radius.[/p]", "[p]Farm even harder.[/p][p]Aura damage increases an additional [color=green]20%[/color] of base damage.[/p]", "[p]Farm faster.[/p][p]Aura damage activation time is reduced by [color=green]20%[/color] of base time.[/p]", "[p]Farm from the very top.[/p][p]Aura radius increases by [color=green]25%[/color] of base radius.[/p]", "[p]Farming complete. Your aura is unmatched.[/p][p]Enemies hit by your aura have a [color=green]10%[/color] chance of being afflicted with [color=blue]Fear[/color], slowing them down.[/p]"])
+unlocked = true
+metadata/_custom_type_script = "uid://ckscjxmxdup0m"

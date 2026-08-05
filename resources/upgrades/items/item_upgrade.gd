@@ -1,6 +1,6 @@
-class_name WeaponUpgrade extends Upgrade
+class_name ItemUpgrade extends Upgrade
 
-@export var weapon_scene: PackedScene = null
+@export var item_scene: PackedScene = null
 
 
 func apply(entity: Node2D, level: int) -> void:
@@ -8,11 +8,11 @@ func apply(entity: Node2D, level: int) -> void:
 	if upgrades_component == null:
 		return
 	
-	var weapon = weapon_scene.instantiate()
+	var item = item_scene.instantiate()
 	if not upgrades_component.has_upgrade(upgrade_name):
-		entity.add_child(weapon)
+		entity.add_child(item)
 	else:
-		var script: Script = weapon.get_script()
+		var script: Script = item.get_script()
 		if script != null:
 			for child in entity.get_children():
 				if is_instance_of(child, script):
@@ -20,4 +20,4 @@ func apply(entity: Node2D, level: int) -> void:
 					if level_component != null:
 						level_component.level = level
 		
-		weapon.free()
+		item.free()

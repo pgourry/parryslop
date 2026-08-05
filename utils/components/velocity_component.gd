@@ -35,8 +35,11 @@ func add_velocity(added_velocity: Vector2) -> void:
 
 
 func add_velocity_restricted(added_velocity: Vector2) -> void:
-	velocity += added_velocity
-	velocity = velocity.limit_length(max_speed * speed_modifier)
+	velocity += added_velocity.limit_length(max_speed * speed_modifier)
+
+
+func override_velocity(new_velocity: Vector2) -> void:
+	velocity = new_velocity
 
 
 func move() -> void:

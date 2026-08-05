@@ -4,7 +4,7 @@ class_name ObstacleAvoidanceComponent extends Node2D
 @export var target: Node2D
 @export var avoidance_range := 50.0
 @export_range(0, 180, 0.1, "radians") var avoidance_cone_angle := PI / 2.0
-@export var avoidance_strength := 10000.0
+@export var avoidance_strength := 2000.0
 @export var avoid_player := false
 @export var avoid_enemies := true
 @export var avoid_walls := true
@@ -42,7 +42,7 @@ func _calculate_avoidance_force(raycast: RayCast2D) -> Vector2:
 		var collision_position := raycast.get_collision_point()
 		var direction_away_from_obstacle := collision_position.direction_to(raycast.global_position)
 		var ray_length := raycast.target_position.length()
-		var intensity := 1.0 - collision_position.distance_to(raycast.global_position) / ray_length
+		var intensity := 1.0 - exp(-collision_position.distance_to(raycast.global_position) / ray_length)
 		var force := direction_away_from_obstacle * avoidance_strength * intensity
 		avoidance_force = force
 	

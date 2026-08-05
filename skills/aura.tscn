@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7k24tkrudp0i"]
 
-[ext_resource type="Script" uid="uid://c8khr7ca0207q" path="res://weapons/aura.gd" id="1_a4qu0"]
+[ext_resource type="Script" uid="uid://c8khr7ca0207q" path="res://skills/aura.gd" id="1_a4qu0"]
 [ext_resource type="PackedScene" uid="uid://dgdu0rwcfne3c" path="res://utils/components/level_component.tscn" id="2_8616t"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pnkv1"]

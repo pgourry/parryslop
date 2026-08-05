@@ -19,7 +19,7 @@ extends CanvasLayer
 @onready var _money_label: Label = %MoneyLabel
 @onready var _kill_count_label: Label = %KillCountLabel
 @onready var _level_up_menu: LevelUpMenu = %LevelUpMenu
-@onready var _weapons_container: UpgradesContainer = %WeaponsContainer
+@onready var _skills_container: UpgradesContainer = %SkillsContainer
 @onready var _items_container: UpgradesContainer = %ItemsContainer
 @onready var _level_up_audio: AudioStreamPlayer = %LevelUpAudio
 @onready var _level_up_particles: GPUParticles2D = %LevelUpParticles
@@ -170,14 +170,14 @@ func hide_level_up_menu() -> void:
 
 
 func add_upgrade(upgrade: Upgrade) -> void:
-	if upgrade.upgrade_type == UpgradeDatabase.UPGRADE_TYPE.WEAPON:
-		_weapons_container.add_upgrade(upgrade)
+	if upgrade.upgrade_type == UpgradeDatabase.UPGRADE_TYPE.SKILL:
+		_skills_container.add_upgrade(upgrade)
 	elif upgrade.upgrade_type == UpgradeDatabase.UPGRADE_TYPE.ITEM:
 		_items_container.add_upgrade(upgrade)
 
 
 func clear_upgrades() -> void:
-	_weapons_container.clear_upgrades()
+	_skills_container.clear_upgrades()
 	_items_container.clear_upgrades()
 
 

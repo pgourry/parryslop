@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://h24sl4fibhj4"
-path="res://.godot/imported/aura.png-1da7227af8839a794f8ef9d5e7f3004e.ctex"
+uid="uid://drdpfd176uiny"
+path="res://.godot/imported/rage_of_the_deities.png-2ba7425d2b64d6c28605284772e63c24.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/upgrades/weapons/aura.png"
-dest_files=["res://.godot/imported/aura.png-1da7227af8839a794f8ef9d5e7f3004e.ctex"]
+source_file="res://resources/upgrades/skills/rage_of_the_deities.png"
+dest_files=["res://.godot/imported/rage_of_the_deities.png-2ba7425d2b64d6c28605284772e63c24.ctex"]
 
 [params]
 

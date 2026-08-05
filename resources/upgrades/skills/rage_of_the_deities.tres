@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillUpgrade" format=3 uid="uid://d1h3lm46j62vw"]
+
+[ext_resource type="Script" uid="uid://ckscjxmxdup0m" path="res://resources/upgrades/skills/skill_upgrade.gd" id="1_ame08"]
+[ext_resource type="PackedScene" uid="uid://d01nv5ktdgrj4" path="res://skills/rage_of_the_deities.tscn" id="2_72c67"]
+[ext_resource type="Texture2D" uid="uid://drdpfd176uiny" path="res://resources/upgrades/skills/rage_of_the_deities.png" id="3_v72x0"]
+
+[resource]
+script = ExtResource("1_ame08")
+skill_scene = ExtResource("2_72c67")
+upgrade_name = "Rage Of The Deities"
+upgrade_texture = ExtResource("3_v72x0")
+max_level = 4
+level_descriptions = Array[String](["[p]Communicate your frustration through primal force.[/p][p]On parry, has a [color=green]20%[/color] chance of creating a shockwave that pushes and damages all enemies in range.[/p]", "[p]Get madder.[/p][p]Increases range by [color=green]50%[/color][/p]", "[p]Get deity-er.[/p][p]Increases pushing strength by [color=green]20%[/color] and damage by [color=green]15%[/color].[/p]", "[p]Explode.[/p][p]Raises activation chance to [color=green]40%[/color].[/p]"])
+unlocked = true
+metadata/_custom_type_script = "uid://ckscjxmxdup0m"

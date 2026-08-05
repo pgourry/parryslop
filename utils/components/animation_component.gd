@@ -27,7 +27,6 @@ func add_fading_effect() -> void:
 	if entity_sprite == null:
 		return
 	
-	print("Add")
 	if _effect_tween != null:
 		_effect_tween.kill()
 	
@@ -38,6 +37,5 @@ func add_fading_effect() -> void:
 
 func remove_fading_effect() -> void:
 	if _effect_tween != null:
-		print("Remove")
 		_effect_tween.kill()
 		entity_sprite.modulate.a = 1.0

@@ -249,6 +249,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d2ckd"]
+resource_local_to_scene = true
 size = Vector2(0, 0)
 
 [sub_resource type="Animation" id="Animation_2rehf"]

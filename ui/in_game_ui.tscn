@@ -247,7 +247,7 @@ size_flags_horizontal = 3
 text = "100"
 label_settings = SubResource("LabelSettings_ttsrg")
 
-[node name="WeaponsContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1317603426 instance=ExtResource("2_e6cb0")]
+[node name="SkillsContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1317603426 instance=ExtResource("2_e6cb0")]
 unique_name_in_owner = true
 layout_mode = 2
 
