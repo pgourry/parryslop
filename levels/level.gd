@@ -2,6 +2,10 @@ class_name Level extends Node2D
 
 @export var level_script: LevelScript
 
+@export_subgroup("BGM")
+@export var background_music: AudioStream
+@export_range(-80.0, 24.0) var bgm_db := 0.0: set = _set_bgm_db
+
 @export_subgroup("Enemy Spawning")
 @export var spawn_point_camera_offset := 32
 
@@ -14,6 +18,7 @@ class_name Level extends Node2D
 @onready var _level_event_timer: LevelEventTimer
 @onready var _camera_2d: Camera2D
 @onready var _spawning_points: PathFollow2D
+@onready var _background_music_player: AudioStreamPlayer
 
 var _camera_tween: Tween = null
 
@@ -29,6 +34,7 @@ func _ready() -> void:
 	_setup_camera()
 	_setup_spawning_points()
 	_setup_level_event_timer()
+	_setup_music_player()
 
 
 func _physics_process(_delta: float) -> void:
@@ -52,6 +58,13 @@ func _spawn_enemy(enemy: PackedScene, enemy_level: int) -> void:
 	var experience_component: ExperienceComponent = Components.get_component(new_enemy, "ExperienceComponent")
 	if experience_component != null:
 		experience_component.level = enemy_level
+
+
+func _set_bgm_db(value: float) -> void:
+	bgm_db = value
+	
+	if _background_music_player != null:
+		_background_music_player.volume_db = bgm_db
 
 
 func _setup_player() -> void:
@@ -111,6 +124,19 @@ func _setup_level_event_timer() -> void:
 	add_child(_level_event_timer)
 	
 	_level_event_timer.start()
+
+
+func _setup_music_player() -> void:
+	_background_music_player = AudioStreamPlayer.new()
+	_background_music_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	_background_music_player.autoplay = true
+	_background_music_player.bus = "Music"
+	_background_music_player.volume_db = bgm_db
+	
+	if background_music != null:
+		_background_music_player.stream = background_music
+	
+	add_child(_background_music_player)
 
 
 func zoom_camera(zoom_value: float, zoom_duration: float) -> void:

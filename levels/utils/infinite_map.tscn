@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bc0x5ihjqq7at" path="res://levels/utils/infinite_map.gd" id="1_ofjaa"]
 
 [node name="InfiniteMap" type="Node2D" unique_id=1296633585]
+z_index = -1
+z_as_relative = false
 script = ExtResource("1_ofjaa")
 
 [node name="MapGridContainer" type="Node2D" parent="." unique_id=2035893736]

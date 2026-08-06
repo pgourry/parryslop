@@ -32,5 +32,3 @@ func handle_hit(attacker: Node2D) -> void:
 		
 		if attacker is Projectile:
 			attacker.destroy()
-	else:
-		print("Invincibility frames")

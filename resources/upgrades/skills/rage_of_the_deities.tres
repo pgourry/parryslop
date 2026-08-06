@@ -9,7 +9,7 @@ script = ExtResource("1_ame08")
 skill_scene = ExtResource("2_72c67")
 upgrade_name = "Rage Of The Deities"
 upgrade_texture = ExtResource("3_v72x0")
-max_level = 4
-level_descriptions = Array[String](["[p]Communicate your frustration through primal force.[/p][p]On parry, has a [color=green]20%[/color] chance of creating a shockwave that pushes and damages all enemies in range.[/p]", "[p]Get madder.[/p][p]Increases range by [color=green]50%[/color][/p]", "[p]Get deity-er.[/p][p]Increases pushing strength by [color=green]20%[/color] and damage by [color=green]15%[/color].[/p]", "[p]Explode.[/p][p]Raises activation chance to [color=green]40%[/color].[/p]"])
+max_level = 5
+level_descriptions = Array[String](["[p]Communicate your frustration through primal force.[/p][p]On parry, has a [color=green]25%[/color] chance of creating a shockwave that pushes and damages all enemies in range.[/p]", "[p]Get madder.[/p][p]Increases damage by [color=green]20%[/color].[/p]", "[p]Get deity-er.[/p][p]Increases range by [color=green]50%[/color].[/p]", "[p]You're not gonna take it anymore..[/p][p]Increases damage by a further [color=green]20%[/color].[/p]", "[p]Explode.[/p][p]Raises activation chance to [color=green]50%[/color].[/p]"])
 unlocked = true
 metadata/_custom_type_script = "uid://ckscjxmxdup0m"

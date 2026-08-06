@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bfhgd62qoxiu2" path="res://levels/level.gd" id="1_21gvb"]
 [ext_resource type="Resource" uid="uid://c44kvj0kijrbf" path="res://levels/test_level/test_level_script.tres" id="2_18dot"]
+[ext_resource type="AudioStream" uid="uid://culborooxyn8u" path="res://levels/test_level/fight_looped.wav" id="3_v1acv"]
 [ext_resource type="PackedScene" uid="uid://bc7sslcd6gqvs" path="res://levels/utils/infinite_map.tscn" id="5_mmwcm"]
 [ext_resource type="PackedScene" uid="uid://cd1wol4ippmc1" path="res://levels/test_level/map_sections/grass_map_section.tscn" id="6_umisj"]
 [ext_resource type="PackedScene" uid="uid://cdfnya5otat8" path="res://levels/test_level/map_sections/sand_map_section.tscn" id="7_hwfu5"]
@@ -11,6 +12,8 @@
 [node name="TestLevel" type="Node2D" unique_id=709343610]
 script = ExtResource("1_21gvb")
 level_script = ExtResource("2_18dot")
+background_music = ExtResource("3_v1acv")
+bgm_db = -15.0
 
 [node name="InfiniteMap" parent="." unique_id=1296633585 instance=ExtResource("5_mmwcm")]
 unique_name_in_owner = true

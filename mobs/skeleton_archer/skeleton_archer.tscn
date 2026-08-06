@@ -536,6 +536,7 @@ _data = {
 }
 
 [node name="SkeletonArcher" type="CharacterBody2D" unique_id=2066299030]
+z_index = 5
 collision_layer = 2
 collision_mask = 6
 motion_mode = 1
