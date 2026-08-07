@@ -7,8 +7,10 @@ var _previous_modulate: Color = Color("white")
 
 func _ready() -> void:
 	effect = EFFECTS.FEAR
-	_previous_modulate = entity.modulate
-	entity.modulate = Color("blue")
+	
+	if entity_visual != null:
+		_previous_modulate = entity_visual.modulate
+		entity_visual.modulate = Color("blue")
 	
 	var entity_velocity_component: VelocityComponent = Components.get_component(entity, "VelocityComponent")
 	if entity_velocity_component != null:
@@ -16,7 +18,8 @@ func _ready() -> void:
 
 
 func remove_effect() -> void:
-	entity.modulate = _previous_modulate
+	if entity_visual != null:
+		entity_visual.modulate = _previous_modulate
 	
 	var entity_animation_component: AnimationComponent = Components.get_component(entity, "AnimationComponent")
 	if entity_animation_component != null:

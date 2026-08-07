@@ -119,13 +119,18 @@ func _generate_upgrade_options() -> Dictionary[Upgrade, int]:
 func reset_in_game_stats() -> void:
 	kill_count = 0
 	in_game_money = 0
-	InGameUI.clear_upgrades()
 	_fill_upgrades()
 
 
 func reset_level() -> void:
 	reset_in_game_stats()
+	InGameUI.reset_ui()
 	active_level.restart_level()
+	pause_game(false)
+
+
+func quit_game() -> void:
+	get_tree().quit()
 
 
 func pause_game(paused: bool) -> void:
@@ -154,3 +159,10 @@ func process_level_up(selected_upgrade: Upgrade) -> void:
 	_process_upgrade_selection(selected_upgrade)
 	InGameUI.hide_level_up_menu()
 	pause_game(false)
+
+
+func start_game_over() -> void:
+	await get_tree().create_timer(2.0).timeout
+	active_level.pause_music()
+	pause_game(true)
+	InGameUI.show_game_over_menu()

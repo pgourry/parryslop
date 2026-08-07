@@ -597,7 +597,8 @@ ExtResource("11_of04w"): 1.0
 })
 value_boost = 1.5
 
-[node name="StatusEffectComponent" parent="Components" unique_id=1431630176 instance=ExtResource("12_btkij")]
+[node name="StatusEffectComponent" parent="Components" unique_id=1431630176 node_paths=PackedStringArray("entity_visual") instance=ExtResource("12_btkij")]
+entity_visual = NodePath("../../SpritePosition/AnimatedSprite2D")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1724752971]
 unique_name_in_owner = true

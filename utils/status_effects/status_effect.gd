@@ -8,6 +8,7 @@ enum EFFECTS {
 
 var effect: EFFECTS
 var entity: Node2D = null
+var entity_visual: Node2D = null
 
 func _physics_process(delta: float) -> void:
 	duration -= delta

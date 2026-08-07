@@ -82,6 +82,10 @@ func _setup_player() -> void:
 	player.attack_component.attacked.connect(func(_target: Node2D) -> void:
 		GameManager.create_hitstop(hitstop_time, 3)
 	)
+	
+	player.health_component.died.connect(func() -> void:
+		GameManager.start_game_over()
+	)
 
 
 func _setup_camera() -> void:
@@ -154,3 +158,13 @@ func zoom_camera(zoom_value: float, zoom_duration: float) -> void:
 
 func restart_level() -> void:
 	get_tree().reload_current_scene()
+
+
+func pause_music() -> void:
+	var music_tween := create_tween()
+	music_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	music_tween.tween_property(_background_music_player, "volume_db", -80.0, 0.5)
+	music_tween.tween_callback(_background_music_player.stop)
+	music_tween.finished.connect(func() -> void:
+		_background_music_player.volume_db = bgm_db
+	)

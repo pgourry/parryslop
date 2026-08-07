@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6yejbqghvuo2" path="res://ui/level_up_menu.gd" id="1_7pyyd"]
 [ext_resource type="PackedScene" uid="uid://cun3r4mx7dooh" path="res://ui/upgrade_option_button.tscn" id="1_dubad"]
+[ext_resource type="AudioStream" uid="uid://dwyh4sixiinei" path="res://ui/sounds/level_up.wav" id="3_o8t78"]
 
 [sub_resource type="Theme" id="Theme_qbmea"]
 
@@ -59,3 +60,8 @@ layout_mode = 2
 
 [node name="UpgradeOptionButton4" parent="VBoxContainer/MarginContainer/UpgradeButtonsContainer" unique_id=2035869482 instance=ExtResource("1_dubad")]
 layout_mode = 2
+
+[node name="LevelUpAudio" type="AudioStreamPlayer" parent="." unique_id=990189791]
+unique_name_in_owner = true
+stream = ExtResource("3_o8t78")
+bus = &"SFX"

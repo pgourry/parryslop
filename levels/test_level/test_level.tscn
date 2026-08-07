@@ -6,8 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bc7sslcd6gqvs" path="res://levels/utils/infinite_map.tscn" id="5_mmwcm"]
 [ext_resource type="PackedScene" uid="uid://cd1wol4ippmc1" path="res://levels/test_level/map_sections/grass_map_section.tscn" id="6_umisj"]
 [ext_resource type="PackedScene" uid="uid://cdfnya5otat8" path="res://levels/test_level/map_sections/sand_map_section.tscn" id="7_hwfu5"]
-[ext_resource type="PackedScene" uid="uid://bef2paxwjvrv3" path="res://obstacles/obstacle.tscn" id="8_kbb12"]
-[ext_resource type="PackedScene" uid="uid://bqcg87sjsvh83" path="res://pickups/experience_gem/experience_gem.tscn" id="9_s3pba"]
 
 [node name="TestLevel" type="Node2D" unique_id=709343610]
 script = ExtResource("1_21gvb")
@@ -19,22 +17,3 @@ bgm_db = -15.0
 unique_name_in_owner = true
 grid_length = 5
 map_section_scenes = Array[PackedScene]([ExtResource("6_umisj"), ExtResource("7_hwfu5")])
-
-[node name="Obstacle" parent="." unique_id=624400576 instance=ExtResource("8_kbb12")]
-position = Vector2(304, 400)
-
-[node name="Obstacle2" parent="." unique_id=427078022 instance=ExtResource("8_kbb12")]
-position = Vector2(784, 224)
-
-[node name="ExperienceGem" parent="." unique_id=304877764 instance=ExtResource("9_s3pba")]
-position = Vector2(672, 368)
-
-[node name="ExperienceGem2" parent="." unique_id=1243706472 instance=ExtResource("9_s3pba")]
-position = Vector2(672, 320)
-experience = 500
-
-[node name="ExperienceGem3" parent="." unique_id=1701428007 instance=ExtResource("9_s3pba")]
-position = Vector2(464, 432)
-
-[node name="ExperienceGem4" parent="." unique_id=736694477 instance=ExtResource("9_s3pba")]
-position = Vector2(304, 192)

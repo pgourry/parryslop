@@ -1,5 +1,7 @@
 class_name StatusEffectComponent extends Node2D
 
+@export var entity_visual: Node2D = null
+
 
 func apply_effect(effect: StatusEffect.EFFECTS, duration: float) -> void:
 	var applied_effects := get_children()
@@ -15,6 +17,9 @@ func apply_effect(effect: StatusEffect.EFFECTS, duration: float) -> void:
 				status_effect = FearStatusEffect.new()
 		
 		status_effect.entity = owner
+		if entity_visual != null:
+			status_effect.entity_visual = entity_visual
+		
 		add_child(status_effect)
 		applied_effects.append(status_effect)
 	

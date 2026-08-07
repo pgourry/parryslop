@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dpfigfww1v1sw" path="res://ui/level_up_menu.tscn" id="2_4v2ll"]
 [ext_resource type="PackedScene" uid="uid://bjqfm7qh2k4dx" path="res://ui/upgrades_container.tscn" id="2_e6cb0"]
 [ext_resource type="Texture2D" uid="uid://bnowr0w63eumj" path="res://particles/star_06.png" id="3_iakjd"]
-[ext_resource type="AudioStream" uid="uid://dwyh4sixiinei" path="res://ui/sounds/level_up.wav" id="4_mp7fp"]
+[ext_resource type="PackedScene" uid="uid://dxkgjepbamsjv" path="res://ui/game_over_menu.tscn" id="5_lu04y"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dwke"]
 bg_color = Color(0.09998595, 0.09998601, 0.099985965, 0.39215687)
@@ -324,9 +324,14 @@ offset_top = -196.0
 offset_right = 1216.0
 offset_bottom = 188.0
 pivot_offset = Vector2(320, 192)
+level_up_sound_db = -10.0
 
-[node name="LevelUpAudio" type="AudioStreamPlayer" parent="." unique_id=948520974]
+[node name="GameOverMenu" parent="Control" unique_id=1961009518 instance=ExtResource("5_lu04y")]
 unique_name_in_owner = true
-stream = ExtResource("4_mp7fp")
-volume_db = -10.0
-bus = &"SFX"
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+offset_left = -320.0
+offset_top = -136.5
+offset_right = 320.0
+offset_bottom = 136.5

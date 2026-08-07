@@ -19,9 +19,9 @@ extends CanvasLayer
 @onready var _money_label: Label = %MoneyLabel
 @onready var _kill_count_label: Label = %KillCountLabel
 @onready var _level_up_menu: LevelUpMenu = %LevelUpMenu
+@onready var _game_over_menu: GameOverMenu = %GameOverMenu
 @onready var _skills_container: UpgradesContainer = %SkillsContainer
 @onready var _items_container: UpgradesContainer = %ItemsContainer
-@onready var _level_up_audio: AudioStreamPlayer = %LevelUpAudio
 @onready var _level_up_particles: GPUParticles2D = %LevelUpParticles
 @onready var _level_up_particles_2: GPUParticles2D = %LevelUpParticles2
 
@@ -150,7 +150,7 @@ func show_level_up_menu(upgrades: Dictionary[Upgrade, int]) -> void:
 	_level_up_menu_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_level_up_menu_tween.tween_property(_level_up_menu, "position:x", center_position, slide_duration)
 	
-	_level_up_audio.play()
+	_level_up_menu.play_audio()
 	_emit_level_up_particles(true)
 
 
@@ -181,6 +181,26 @@ func clear_upgrades() -> void:
 	_items_container.clear_upgrades()
 
 
+func show_game_over_menu() -> void:
+	_game_over_menu.visible = true
+	
+	var tween := create_tween()
+	tween.set_ignore_time_scale(true)
+	tween.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
+	
+	var duration := 1.0 / fade_speed
+	tween.tween_property(_game_over_menu, "modulate:a", 1.0, duration)
+	
+	fade_ui(true)
+
+
+func hide_game_over_menu() -> void:
+	_game_over_menu.visible = false
+	_game_over_menu.modulate.a = 0.0
+	
+	fade_ui(false)
+
+
 func fade_ui(fade: bool) -> void:
 	if _fade_tween != null:
 		_fade_tween.kill()
@@ -191,3 +211,9 @@ func fade_ui(fade: bool) -> void:
 	var target_alpha := 1.0 if fade else 0.0
 	var duration := absf(_fade_panel.modulate.a - target_alpha) / fade_speed
 	_fade_tween.tween_property(_fade_panel, "modulate:a", target_alpha, duration)
+
+
+func reset_ui() -> void:
+	hide_level_up_menu()
+	hide_game_over_menu()
+	clear_upgrades()
