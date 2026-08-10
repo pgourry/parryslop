@@ -166,3 +166,16 @@ func start_game_over() -> void:
 	active_level.pause_music()
 	pause_game(true)
 	InGameUI.show_game_over_menu()
+
+
+func start_victory() -> void:
+	active_level.pause_music()
+	pause_game(true)
+	InGameUI.show_victory_menu()
+
+
+func show_tutorial() -> void:
+	InGameUI.show_tutorial_window()
+	get_tree().create_timer(5.0).timeout.connect(func() -> void:
+		InGameUI.hide_tutorial_window()
+	)

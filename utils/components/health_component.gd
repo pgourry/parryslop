@@ -94,7 +94,7 @@ func take_damage(amount: int, react: bool = true) -> void:
 		owner.add_child(damage_indicator)
 		damage_indicator.display(amount)
 	
-	if damage_sound != null:
+	if react and damage_sound != null:
 		audio_player.play()
 	
 	health -= amount

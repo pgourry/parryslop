@@ -20,6 +20,8 @@ extends CanvasLayer
 @onready var _kill_count_label: Label = %KillCountLabel
 @onready var _level_up_menu: LevelUpMenu = %LevelUpMenu
 @onready var _game_over_menu: GameOverMenu = %GameOverMenu
+@onready var _victory_menu: VictoryMenu = %VictoryMenu
+@onready var _tutorial_window: Control = %TutorialWindow
 @onready var _skills_container: UpgradesContainer = %SkillsContainer
 @onready var _items_container: UpgradesContainer = %ItemsContainer
 @onready var _level_up_particles: GPUParticles2D = %LevelUpParticles
@@ -192,6 +194,8 @@ func show_game_over_menu() -> void:
 	tween.tween_property(_game_over_menu, "modulate:a", 1.0, duration)
 	
 	fade_ui(true)
+	
+	_game_over_menu.play_audio()
 
 
 func hide_game_over_menu() -> void:
@@ -199,6 +203,52 @@ func hide_game_over_menu() -> void:
 	_game_over_menu.modulate.a = 0.0
 	
 	fade_ui(false)
+
+
+func show_victory_menu() -> void:
+	_victory_menu.update_values(kill_count, money)
+	_victory_menu.visible = true
+	
+	var tween := create_tween()
+	tween.set_ignore_time_scale(true)
+	tween.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
+	
+	var duration := 1.0 / fade_speed
+	tween.tween_property(_victory_menu, "modulate:a", 1.0, duration)
+	
+	fade_ui(true)
+	
+	_victory_menu.play_audio()
+
+
+func hide_victory_menu() -> void:
+	_victory_menu.visible = false
+	_victory_menu.modulate.a = 0.0
+	
+	fade_ui(false)
+
+
+func show_tutorial_window() -> void:
+	_tutorial_window.visible = true
+	
+	var tween := create_tween()
+	tween.set_ignore_time_scale(true)
+	tween.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
+	
+	var duration := 1.0 / fade_speed
+	tween.tween_property(_tutorial_window, "modulate:a", 1.0, duration)
+
+
+func hide_tutorial_window() -> void:
+	var tween := create_tween()
+	tween.set_ignore_time_scale(true)
+	tween.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
+	tween.finished.connect( func() -> void:
+		_tutorial_window.visible = false
+	)
+	
+	var duration := 1.0 / fade_speed
+	tween.tween_property(_tutorial_window, "modulate:a", 0.0, duration)
 
 
 func fade_ui(fade: bool) -> void:
@@ -216,4 +266,5 @@ func fade_ui(fade: bool) -> void:
 func reset_ui() -> void:
 	hide_level_up_menu()
 	hide_game_over_menu()
+	hide_victory_menu()
 	clear_upgrades()

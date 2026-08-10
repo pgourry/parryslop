@@ -35,6 +35,8 @@ func _ready() -> void:
 	_setup_spawning_points()
 	_setup_level_event_timer()
 	_setup_music_player()
+	
+	GameManager.show_tutorial()
 
 
 func _physics_process(_delta: float) -> void:
@@ -47,6 +49,9 @@ func _run_command(command: LevelCommand) -> void:
 		assert(enemy != null, "Enemy is missing packed scene")
 		for index in range(command.amount):
 			_spawn_enemy(enemy, command.enemy_level)
+	
+	elif command is EndLevelCommand:
+		GameManager.start_victory()
 
 
 func _spawn_enemy(enemy: PackedScene, enemy_level: int) -> void:

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dxkgjepbamsjv"]
 
 [ext_resource type="Script" uid="uid://ba77lv7xof35q" path="res://ui/game_over_menu.gd" id="1_m16wd"]
+[ext_resource type="AudioStream" uid="uid://bhmytd3u8dgg8" path="res://ui/sounds/game_over.mp3" id="2_x1dv2"]
 
 [sub_resource type="Theme" id="Theme_qbmea"]
 
@@ -67,3 +68,8 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Quit"
+
+[node name="GameOverAudio" type="AudioStreamPlayer" parent="." unique_id=810922744]
+unique_name_in_owner = true
+stream = ExtResource("2_x1dv2")
+bus = &"Music"

@@ -3,7 +3,8 @@ class_name LevelScript extends Resource
 @export var level_script: Array[String] = []
 
 var _level_commands: Array[String] = [
-	"spawn"
+	"spawn",
+	"end"
 ]
 
 var _enemies: Dictionary[String, EnemyDatabase.ENEMY] = {
@@ -32,12 +33,17 @@ func _process_spawn_command(level_event: LevelEvent, values: PackedStringArray, 
 	level_event.commands.append(spawn_command)
 
 
+func _process_end_command(level_event: LevelEvent) -> void:
+	var end_command := EndLevelCommand.new()
+	level_event.commands.append(end_command)
+
+
 func generate_level_events() -> Array[LevelEvent]:
 	var level_events: Dictionary[int, LevelEvent] = {}
 	
 	for index in level_script.size():
 		var line_values := level_script[index].split(",", false)
-		assert(line_values.size() >= 3, "Invalid amount of values in LevelScript line %d" % index)
+		assert(line_values.size() >= 2, "Invalid amount of values in LevelScript line %d" % index)
 		
 		assert(line_values[0].is_valid_int(), "Invalid event time in LevelScript line %d" % index)
 		var event_time := line_values[0].to_int()
@@ -52,5 +58,8 @@ func generate_level_events() -> Array[LevelEvent]:
 		match command:
 			"spawn":
 				_process_spawn_command(level_events[event_time], parameters, index)
+			
+			"end":
+				_process_end_command(level_events[event_time])
 	
 	return level_events.values()

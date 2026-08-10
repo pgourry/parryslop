@@ -1,0 +1,265 @@
+[gd_scene format=3 uid="uid://bybsnaax0b7i7"]
+
+[ext_resource type="Script" uid="uid://bma8tpl41kwtf" path="res://ui/tutorial_window.gd" id="1_uupdj"]
+[ext_resource type="Texture2D" uid="uid://dfspuxoiqflm6" path="res://ui/icons/kb_light_all.png" id="1_yo6i7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uupdj"]
+atlas = ExtResource("1_yo6i7")
+region = Rect2(0, 352, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8w6qn"]
+atlas = ExtResource("1_yo6i7")
+region = Rect2(32, 352, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rdniu"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_uupdj")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_8w6qn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3vji"]
+atlas = ExtResource("1_yo6i7")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uh2bc"]
+atlas = ExtResource("1_yo6i7")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_737wm"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_y3vji")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_uh2bc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olmxn"]
+atlas = ExtResource("1_yo6i7")
+region = Rect2(0, 288, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xucr7"]
+atlas = ExtResource("1_yo6i7")
+region = Rect2(32, 288, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k1vbb"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_olmxn")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_xucr7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfuvn"]
+atlas = ExtResource("1_yo6i7")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2b8uc"]
+atlas = ExtResource("1_yo6i7")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l0qb7"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_hfuvn")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_2b8uc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yo6i7"]
+font_size = 12
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8knl"]
+atlas = ExtResource("1_yo6i7")
+region = Rect2(128, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pkd0"]
+atlas = ExtResource("1_yo6i7")
+region = Rect2(160, 128, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jj682"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_c8knl")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_0pkd0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uupdj"]
+font_size = 12
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8w6qn"]
+font_size = 12
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="TutorialWindow" type="Control" unique_id=1437786117]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uupdj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=220730489]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -24.5
+offset_right = 44.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=850736862]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1698459671]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=823287741]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer/VBoxContainer/CenterContainer" unique_id=1820956540]
+layout_mode = 2
+
+[node name="WKey" type="AnimatedSprite2D" parent="VBoxContainer/HBoxContainer/VBoxContainer/CenterContainer/Control" unique_id=2122317761]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_rdniu")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1344542317]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=967849261]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/CenterContainer" unique_id=1569341024]
+layout_mode = 2
+
+[node name="AKey" type="AnimatedSprite2D" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/CenterContainer/Control" unique_id=77248123]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_737wm")
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=413653763]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/CenterContainer2" unique_id=716461339]
+layout_mode = 2
+
+[node name="SKey" type="AnimatedSprite2D" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/CenterContainer2/Control" unique_id=79272181]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_k1vbb")
+
+[node name="CenterContainer3" type="CenterContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=631566529]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/CenterContainer3" unique_id=1254209280]
+layout_mode = 2
+
+[node name="DKey" type="AnimatedSprite2D" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2/CenterContainer3/Control" unique_id=581937336]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_l0qb7")
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1371653464]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer/CenterContainer2" unique_id=1452626053]
+layout_mode = 2
+text = "Move"
+label_settings = SubResource("LabelSettings_yo6i7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=768800748]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1042120448]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer/VBoxContainer2/CenterContainer" unique_id=1918984985]
+layout_mode = 2
+
+[node name="SpaceBar" type="AnimatedSprite2D" parent="VBoxContainer/HBoxContainer/VBoxContainer2/CenterContainer/Control" unique_id=1202347130]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_jj682")
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1749541654]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer2/CenterContainer2" unique_id=66068049]
+layout_mode = 2
+text = "Block"
+label_settings = SubResource("LabelSettings_uupdj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=999855278]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/CenterContainer" unique_id=1691993131]
+layout_mode = 2
+text = "Block with timing -> Parry"
+label_settings = SubResource("LabelSettings_8w6qn")
+horizontal_alignment = 1
+vertical_alignment = 1

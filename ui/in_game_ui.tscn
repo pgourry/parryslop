@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bjqfm7qh2k4dx" path="res://ui/upgrades_container.tscn" id="2_e6cb0"]
 [ext_resource type="Texture2D" uid="uid://bnowr0w63eumj" path="res://particles/star_06.png" id="3_iakjd"]
 [ext_resource type="PackedScene" uid="uid://dxkgjepbamsjv" path="res://ui/game_over_menu.tscn" id="5_lu04y"]
+[ext_resource type="PackedScene" uid="uid://dh5ovumissa1" path="res://ui/victory_menu.tscn" id="6_lu04y"]
+[ext_resource type="PackedScene" uid="uid://bybsnaax0b7i7" path="res://ui/tutorial_window.tscn" id="7_2dwke"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dwke"]
 bg_color = Color(0.09998595, 0.09998601, 0.099985965, 0.39215687)
@@ -335,3 +337,22 @@ offset_left = -320.0
 offset_top = -136.5
 offset_right = 320.0
 offset_bottom = 136.5
+
+[node name="VictoryMenu" parent="Control" unique_id=2014259575 instance=ExtResource("6_lu04y")]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+offset_left = -320.0
+offset_top = -156.5
+offset_right = 320.0
+offset_bottom = 156.5
+
+[node name="TutorialWindow" parent="Control" unique_id=1437786117 instance=ExtResource("7_2dwke")]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+offset_top = -132.0
+offset_bottom = -132.0
+scale = Vector2(2, 2)

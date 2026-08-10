@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_x6lxi")
-level_script = Array[String](["3,spawn,orc,10", "15,spawn,orc,10", "30,spawn,orc,10", "45,spawn,skeleton_archer,3", "60,spawn,orc,10"])
+level_script = Array[String](["3,spawn,orc,10", "15,spawn,orc,10", "30,spawn,orc,10", "45,spawn,skeleton_archer,3", "60,spawn,orc,10", "90,end"])
 metadata/_custom_type_script = "uid://ptbaiqa2j0fh"
