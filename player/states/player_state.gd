@@ -14,5 +14,5 @@ func _ready() -> void:
 	assert(player != null, "The PlayerState state type must be used only in the Player scene. It needs the owner to be an Player node.")
 
 
-func handle_hit(_attacker: Node2D) -> void:
+func handle_hit(_attacker: Node2D, _can_riposte: bool) -> void:
 	pass

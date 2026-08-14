@@ -14,6 +14,10 @@ func enter(_previous_state_path: String, _data := {}) -> void:
 	player.parry_chain += 1
 
 
+func exit() -> void:
+	player.become_invincible()
+
+
 func physics_update(delta: float) -> void:
 	player.velocity_component.decelerate(delta)
 	player.velocity_component.move()

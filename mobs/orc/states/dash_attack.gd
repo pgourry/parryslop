@@ -14,7 +14,7 @@ func _handle_finished() -> void:
 
 func _handle_hitbox(body: Node2D) -> void:
 	if body is Player:
-		body.handle_hit(orc)
+		body.handle_hit(orc, true)
 
 
 func _dash() -> void:

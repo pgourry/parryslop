@@ -59,7 +59,7 @@ func deflect(deflecter: Node2D, hurt_player: bool, hurt_enemy: bool) -> void:
 
 func collide(body: Node2D) -> void:
 	if body is Player:
-		body.handle_hit(self)
+		body.handle_hit(self, false)
 	elif body is TileMap:
 		destroy()
 	else:

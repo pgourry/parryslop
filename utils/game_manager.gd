@@ -159,6 +159,7 @@ func process_level_up(selected_upgrade: Upgrade) -> void:
 	_process_upgrade_selection(selected_upgrade)
 	InGameUI.hide_level_up_menu()
 	pause_game(false)
+	active_level.player.become_invincible()
 
 
 func start_game_over() -> void:

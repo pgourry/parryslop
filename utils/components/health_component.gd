@@ -1,4 +1,4 @@
-class_name HealthComponent extends Node
+class_name HealthComponent extends Node2D
 
 @export var health_ui: ProgressBar = null
 @export var damage_sound: AudioStream = null: set = _set_damage_sound

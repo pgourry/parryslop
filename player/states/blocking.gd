@@ -20,10 +20,10 @@ func physics_update(delta: float) -> void:
 		finished.emit(READY)
 
 
-func handle_hit(attacker: Node2D) -> void:
+func handle_hit(attacker: Node2D, can_riposte: bool) -> void:
 	if player.current_parry_time <= player.parry_time and player.parry_chain < player.max_parry_chain:
-		var should_riposte := player.parry_component.parry(attacker)
-		if should_riposte:
+		player.parry_component.parry(attacker)
+		if can_riposte:
 			finished.emit(RIPOSTE)
 	else:
 		player.block_component.block(attacker)

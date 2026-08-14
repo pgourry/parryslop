@@ -1,13 +1,14 @@
 class_name Player extends CharacterBody2D
 
 @export_subgroup("Stats")
-@export var max_weapons := 6
+@export var max_skills := 6
 @export var max_items := 6
 @export_subgroup("Parameters")
 @export var min_block_stamina := 10
 @export var block_cooldown := 0.2
 @export var parry_time := 0.2
 @export var max_parry_chain := 1
+@export var invincibility_time := 0.2
 
 @onready var collision_shape_2d: CollisionShape2D = %CollisionShape2D
 @onready var pickup_range: Area2D = %PickupRange
@@ -28,11 +29,15 @@ class_name Player extends CharacterBody2D
 @onready var upgrades_component: UpgradesComponent = %UpgradesComponent
 @onready var state_machine: StateMachine = %StateMachine
 
+var _invincibility_timer: Timer = Timer.new()
+
 var parry_chain := 0
 var current_parry_time := 0.0
 
 
 func _ready() -> void:
+	_setup_invincibility_timer()
+	
 	health_component.died.connect(_on_dead)
 	
 	experience_component.leveled_up.connect(func() -> void:
@@ -51,6 +56,17 @@ func _on_dead() -> void:
 	state_machine.transition_to_state(PlayerState.DEAD)
 
 
-func handle_hit(attacker: Node2D) -> void:
-	var current_state: PlayerState = state_machine.state
-	current_state.handle_hit(attacker)
+func _setup_invincibility_timer() -> void:
+	_invincibility_timer.one_shot = true
+	_invincibility_timer.wait_time = invincibility_time
+	add_child(_invincibility_timer)
+
+
+func handle_hit(attacker: Node2D, can_riposte: bool) -> void:
+	if _invincibility_timer.is_stopped():
+		var current_state: PlayerState = state_machine.state
+		current_state.handle_hit(attacker, can_riposte)
+
+
+func become_invincible() -> void:
+	_invincibility_timer.start()

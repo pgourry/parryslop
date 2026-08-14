@@ -16,7 +16,7 @@ func _ready() -> void:
 	audio_stream_player_2d.stream = parry_sound_effect
 
 
-func parry(attacker: Node2D) -> bool:
+func parry(attacker: Node2D) -> void:
 	var hit_direction := global_position.direction_to(attacker.global_position)
 	
 	if sprite_position != null and hit_direction.x != 0.0:
@@ -32,6 +32,3 @@ func parry(attacker: Node2D) -> bool:
 	if attacker is Projectile:
 		var is_player := owner is Player
 		attacker.deflect(self, not is_player, is_player)
-		return false
-	else:
-		return true
