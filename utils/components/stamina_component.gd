@@ -5,6 +5,8 @@ class_name StaminaComponent extends Node
 @export var stamina_regen_per_second := 20
 @export var stamina_regen_cooldown := 0.5: set = _set_stamina_regen_cooldown
 
+signal stamina_changed(value: float)
+signal max_stamina_changed(value: float)
 signal depleted
 
 var stamina := max_stamina: set = _set_stamina
@@ -26,8 +28,7 @@ func _set_max_stamina(value: float) -> void:
 	if stamina_ui != null:
 		stamina_ui.max_value = max_stamina
 	
-	if owner is Player:
-		InGameUI.max_stamina = max_stamina
+	max_stamina_changed.emit(max_stamina)
 
 
 func _set_stamina(value: float) -> void:
@@ -43,8 +44,7 @@ func _set_stamina(value: float) -> void:
 	if stamina <= 0:
 		regen_cooldown_timer.start()
 	
-	if owner is Player:
-		InGameUI.stamina = stamina
+	stamina_changed.emit(stamina)
 
 
 func _set_stamina_regen_cooldown(value: float) -> void:

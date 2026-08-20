@@ -7,6 +7,8 @@ class_name HealthComponent extends Node2D
 @export var invincibility_time := 0.0
 @export var shows_damage_numbers := true
 
+signal health_changed(value: int)
+signal max_health_changed(value: int)
 signal was_hurt
 signal died
 
@@ -33,8 +35,7 @@ func _set_max_health(value: int) -> void:
 	if health_ui != null:
 		health_ui.max_value = max_health
 	
-	if owner is Player:
-		InGameUI.max_health = max_health
+	max_health_changed.emit(max_health)
 
 
 func _set_health(value: int) -> void:
@@ -46,8 +47,7 @@ func _set_health(value: int) -> void:
 	if health_ui != null:
 		health_ui.value = health
 	
-	if owner is Player:
-		InGameUI.health = health
+	health_changed.emit(health)
 
 
 func _set_damage_sound(value: AudioStream) -> void:

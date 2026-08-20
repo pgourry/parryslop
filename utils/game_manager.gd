@@ -20,15 +20,15 @@ var active_level: Level = null
 
 func _set_in_game_money(value: int) -> void:
 	in_game_money = value
-	InGameUI.money = in_game_money
+	active_level.game_ui.money = in_game_money
 
 
 func _set_kill_count(value: int) -> void:
 	kill_count = value
-	InGameUI.kill_count = kill_count
+	active_level.game_ui.kill_count = kill_count
 
 
-func _fill_upgrades() -> void:
+func _fill_available_upgrades() -> void:
 	_available_upgrades_by_type.clear()
 	
 	for upgrade_type in UpgradeDatabase.UPGRADE_TYPE.values():
@@ -39,9 +39,19 @@ func _fill_upgrades() -> void:
 		_available_upgrades_by_type[upgrade.upgrade_type].append(upgrade)
 
 
+func _remove_upgrade_from_available(upgrade: Upgrade) -> void:
+	_available_upgrades_by_type[upgrade.upgrade_type].erase(upgrade)
+
+
 func _process_upgrade_selection(upgrade: Upgrade) -> void:
+	if not active_level.player.upgrades_component.has_upgrade(upgrade.upgrade_name):
+		active_level.player.upgrades_component.add_upgrade(upgrade)
+		active_level.game_ui.add_upgrade(upgrade)
+	else:
+		active_level.player.upgrades_component.level_up_upgrade(upgrade)
+	
 	if upgrade.max_level > 0 and upgrade in _available_upgrades_by_type[upgrade.upgrade_type]:
-		_available_upgrades_by_type[upgrade.upgrade_type].erase(upgrade)
+		_remove_upgrade_from_available(upgrade)
 
 
 func _get_random_upgrade_type(new_upgrades: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array]) -> UpgradeDatabase.UPGRADE_TYPE:
@@ -119,12 +129,12 @@ func _generate_upgrade_options() -> Dictionary[Upgrade, int]:
 func reset_in_game_stats() -> void:
 	kill_count = 0
 	in_game_money = 0
-	_fill_upgrades()
+	_fill_available_upgrades()
 
 
 func reset_level() -> void:
 	reset_in_game_stats()
-	InGameUI.reset_ui()
+	active_level.game_ui.reset_ui()
 	active_level.restart_level()
 	pause_game(false)
 
@@ -151,13 +161,12 @@ func start_level_up() -> void:
 	var upgrades := _generate_upgrade_options()
 	if upgrades.size() > 0:
 		pause_game(true)
-		InGameUI.show_level_up_menu(upgrades)
+		active_level.game_ui.show_level_up_menu(upgrades)
 
 
 func process_level_up(selected_upgrade: Upgrade) -> void:
-	active_level.player.upgrades_component.apply_upgrade(selected_upgrade)
 	_process_upgrade_selection(selected_upgrade)
-	InGameUI.hide_level_up_menu()
+	active_level.game_ui.hide_level_up_menu()
 	pause_game(false)
 	active_level.player.become_invincible()
 
@@ -166,17 +175,17 @@ func start_game_over() -> void:
 	await get_tree().create_timer(2.0).timeout
 	active_level.pause_music()
 	pause_game(true)
-	InGameUI.show_game_over_menu()
+	active_level.game_ui.show_game_over_menu()
 
 
 func start_victory() -> void:
 	active_level.pause_music()
 	pause_game(true)
-	InGameUI.show_victory_menu()
+	active_level.game_ui.show_victory_menu()
 
 
 func show_tutorial() -> void:
-	InGameUI.show_tutorial_window()
+	active_level.game_ui.show_tutorial_window()
 	get_tree().create_timer(5.0).timeout.connect(func() -> void:
-		InGameUI.hide_tutorial_window()
+		active_level.game_ui.hide_tutorial_window()
 	)

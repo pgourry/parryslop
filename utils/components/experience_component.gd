@@ -5,6 +5,9 @@ class_name ExperienceComponent extends Node
 var experience_required := 10: set = _set_experience_required
 var experience := 0: set = _set_experience
 
+signal experience_required_changed(value: int)
+signal experience_changed(value: int)
+signal level_changed(value: int)
 signal leveled_up
 
 
@@ -25,25 +28,23 @@ func _physics_process(_delta: float) -> void:
 func _set_experience_required(value: int) -> void:
 	experience_required = maxi(1, value)
 	
-	if owner is Player:
-		InGameUI.experience_required = experience_required
+	experience_required_changed.emit(experience_required)
 
 
 func _set_experience(value: int) -> void:
 	experience = maxi(0, value)
 	
-	if owner is Player:
-		InGameUI.experience = experience
+	experience_changed.emit(experience)
 
 
 func _set_level(value: int) -> void:
+	var previous_level := level
 	level = value
 	experience_required = _calculate_required_experience()
 	
-	if owner is Player:
-		InGameUI.level = level
+	level_changed.emit(level)
 	
-	if level > 1:
+	if level > previous_level:
 		leveled_up.emit()
 
 

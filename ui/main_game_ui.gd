@@ -1,4 +1,4 @@
-extends CanvasLayer
+class_name MainGameUI extends CanvasLayer
 
 @export var experience_update_speed := 5.0
 @export var health_update_speed := 2.0

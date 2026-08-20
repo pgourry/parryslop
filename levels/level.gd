@@ -22,20 +22,21 @@ class_name Level extends Node2D
 
 var _camera_tween: Tween = null
 
+var game_ui: MainGameUI
 var player: Player
 
 
 func _ready() -> void:
 	GameManager.active_level = self
-	GameManager.reset_in_game_stats()
-	InGameUI.current_time = "00:00"
 	
+	_setup_game_ui()
 	_setup_player()
 	_setup_camera()
 	_setup_spawning_points()
 	_setup_level_event_timer()
 	_setup_music_player()
 	
+	GameManager.reset_in_game_stats()
 	GameManager.show_tutorial()
 
 
@@ -72,6 +73,13 @@ func _set_bgm_db(value: float) -> void:
 		_background_music_player.volume_db = bgm_db
 
 
+func _setup_game_ui() -> void:
+	game_ui = preload("uid://gxuayruongcq").instantiate()
+	add_child(game_ui)
+	
+	game_ui.current_time = "00:00"
+
+
 func _setup_player() -> void:
 	player = preload("uid://bwfhkx7jgu752").instantiate()
 	add_child(player)
@@ -90,6 +98,34 @@ func _setup_player() -> void:
 	
 	player.health_component.died.connect(func() -> void:
 		GameManager.start_game_over()
+	)
+	
+	player.health_component.max_health_changed.connect(func(value: int) -> void:
+		game_ui.max_health = value
+	)
+	
+	player.health_component.health_changed.connect(func(value: int) -> void:
+		game_ui.health = value
+	)
+	
+	player.stamina_component.max_stamina_changed.connect(func(value: float) -> void:
+		game_ui.max_stamina = value
+	)
+	
+	player.stamina_component.stamina_changed.connect(func(value: float) -> void:
+		game_ui.stamina = value
+	)
+	
+	player.experience_component.experience_required_changed.connect(func(value: int) -> void:
+		game_ui.experience_required = value
+	)
+	
+	player.experience_component.experience_changed.connect(func(value: int) -> void:
+		game_ui.experience = value
+	)
+	
+	player.experience_component.level_changed.connect(func(value: int) -> void:
+		game_ui.level = value
 	)
 
 
@@ -122,7 +158,7 @@ func _setup_level_event_timer() -> void:
 	_level_event_timer.level_events = level_script.generate_level_events()
 	
 	_level_event_timer.time_updated.connect(func(time: String) -> void:
-		InGameUI.current_time = time
+		game_ui.current_time = time
 	)
 	
 	_level_event_timer.event_triggered.connect(func(commands: Array[LevelCommand]) -> void:

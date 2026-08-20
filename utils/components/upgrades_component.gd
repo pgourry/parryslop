@@ -3,15 +3,20 @@ class_name UpgradesComponent extends Node2D
 @export var upgrades: Dictionary[Upgrade, int] = {}
 
 
-func apply_upgrade(new_upgrade: Upgrade) -> void:
-	if not new_upgrade in upgrades:
-		new_upgrade.apply(owner, 1)
-		upgrades[new_upgrade] = 1
-		if owner is Player:
-			InGameUI.add_upgrade(new_upgrade)
-	else:
-		upgrades[new_upgrade] += 1
-		new_upgrade.apply(owner, upgrades[new_upgrade])
+func add_upgrade(new_upgrade: Upgrade) -> void:
+	if new_upgrade in upgrades:
+		return
+	
+	new_upgrade.apply(owner, 1)
+	upgrades[new_upgrade] = 1
+
+
+func level_up_upgrade(upgrade: Upgrade) -> void:
+	if not upgrade in upgrades:
+		return
+	
+	upgrades[upgrade] += 1
+	upgrade.apply(owner, upgrades[upgrade])
 
 
 func get_non_maxed_upgrades() -> Array[Upgrade]:

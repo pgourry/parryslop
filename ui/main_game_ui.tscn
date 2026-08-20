@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://gxuayruongcq"]
 
-[ext_resource type="Script" uid="uid://ddtcnfn5hqje" path="res://ui/in_game_ui.gd" id="1_vqyv7"]
-[ext_resource type="PackedScene" uid="uid://dpfigfww1v1sw" path="res://ui/level_up_menu.tscn" id="2_4v2ll"]
-[ext_resource type="PackedScene" uid="uid://bjqfm7qh2k4dx" path="res://ui/upgrades_container.tscn" id="2_e6cb0"]
-[ext_resource type="Texture2D" uid="uid://bnowr0w63eumj" path="res://particles/star_06.png" id="3_iakjd"]
-[ext_resource type="PackedScene" uid="uid://dxkgjepbamsjv" path="res://ui/game_over_menu.tscn" id="5_lu04y"]
-[ext_resource type="PackedScene" uid="uid://dh5ovumissa1" path="res://ui/victory_menu.tscn" id="6_lu04y"]
-[ext_resource type="PackedScene" uid="uid://bybsnaax0b7i7" path="res://ui/tutorial_window.tscn" id="7_2dwke"]
+[ext_resource type="Script" uid="uid://ddtcnfn5hqje" path="res://ui/main_game_ui.gd" id="1_b563o"]
+[ext_resource type="PackedScene" uid="uid://bjqfm7qh2k4dx" path="res://ui/upgrades_container.tscn" id="2_b453d"]
+[ext_resource type="Texture2D" uid="uid://bnowr0w63eumj" path="res://particles/star_06.png" id="3_ijon4"]
+[ext_resource type="PackedScene" uid="uid://dpfigfww1v1sw" path="res://ui/level_up_menu.tscn" id="4_0owpc"]
+[ext_resource type="PackedScene" uid="uid://dxkgjepbamsjv" path="res://ui/game_over_menu.tscn" id="5_qwj04"]
+[ext_resource type="PackedScene" uid="uid://dh5ovumissa1" path="res://ui/victory_menu.tscn" id="6_s3gss"]
+[ext_resource type="PackedScene" uid="uid://bybsnaax0b7i7" path="res://ui/tutorial_window.tscn" id="7_0y3cq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dwke"]
 bg_color = Color(0.09998595, 0.09998601, 0.099985965, 0.39215687)
@@ -99,9 +99,9 @@ scale_max = 0.08
 color = Color(0.12962028, 0.9105221, 0.83262104, 1)
 emission_curve = SubResource("CurveTexture_iakjd")
 
-[node name="InGameUI" type="CanvasLayer" unique_id=165798045]
+[node name="MainGameUI" type="CanvasLayer" unique_id=165798045]
 process_mode = 3
-script = ExtResource("1_vqyv7")
+script = ExtResource("1_b563o")
 
 [node name="Control" type="Control" parent="." unique_id=1475518037]
 layout_mode = 3
@@ -249,11 +249,11 @@ size_flags_horizontal = 3
 text = "100"
 label_settings = SubResource("LabelSettings_ttsrg")
 
-[node name="SkillsContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1317603426 instance=ExtResource("2_e6cb0")]
+[node name="SkillsContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1317603426 instance=ExtResource("2_b453d")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ItemsContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=471456030 instance=ExtResource("2_e6cb0")]
+[node name="ItemsContainer" parent="Control/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=471456030 instance=ExtResource("2_b453d")]
 unique_name_in_owner = true
 layout_mode = 2
 
@@ -301,7 +301,7 @@ unique_name_in_owner = true
 position = Vector2(192, 656)
 emitting = false
 amount = 30
-texture = ExtResource("3_iakjd")
+texture = ExtResource("3_ijon4")
 process_material = SubResource("ParticleProcessMaterial_lu04y")
 
 [node name="LevelUpParticles2" type="GPUParticles2D" parent="Control" unique_id=767408816]
@@ -309,10 +309,10 @@ unique_name_in_owner = true
 position = Vector2(960, 656)
 emitting = false
 amount = 30
-texture = ExtResource("3_iakjd")
+texture = ExtResource("3_ijon4")
 process_material = SubResource("ParticleProcessMaterial_lu04y")
 
-[node name="LevelUpMenu" parent="Control" unique_id=774782105 instance=ExtResource("2_4v2ll")]
+[node name="LevelUpMenu" parent="Control" unique_id=774782105 instance=ExtResource("4_0owpc")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -328,7 +328,7 @@ offset_bottom = 188.0
 pivot_offset = Vector2(320, 192)
 level_up_sound_db = -10.0
 
-[node name="GameOverMenu" parent="Control" unique_id=1961009518 instance=ExtResource("5_lu04y")]
+[node name="GameOverMenu" parent="Control" unique_id=1961009518 instance=ExtResource("5_qwj04")]
 unique_name_in_owner = true
 visible = false
 modulate = Color(1, 1, 1, 0)
@@ -338,7 +338,7 @@ offset_top = -136.5
 offset_right = 320.0
 offset_bottom = 136.5
 
-[node name="VictoryMenu" parent="Control" unique_id=2014259575 instance=ExtResource("6_lu04y")]
+[node name="VictoryMenu" parent="Control" unique_id=2014259575 instance=ExtResource("6_s3gss")]
 unique_name_in_owner = true
 visible = false
 modulate = Color(1, 1, 1, 0)
@@ -348,7 +348,7 @@ offset_top = -156.5
 offset_right = 320.0
 offset_bottom = 156.5
 
-[node name="TutorialWindow" parent="Control" unique_id=1437786117 instance=ExtResource("7_2dwke")]
+[node name="TutorialWindow" parent="Control" unique_id=1437786117 instance=ExtResource("7_0y3cq")]
 unique_name_in_owner = true
 visible = false
 modulate = Color(1, 1, 1, 0)

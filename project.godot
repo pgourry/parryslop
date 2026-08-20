@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameManager="*uid://bwkmh1l8ruu0s"
-InGameUI="*uid://gxuayruongcq"
 EnemyDatabase="*uid://c5jb42l2im1sb"
 UpgradeDatabase="*uid://bl0rjkng0aoyv"
 
