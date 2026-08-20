@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dyi30ei6ga12w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_j2s5v"]
+font_size = 56
+
+[node name="MainMenuScreen" type="Control" unique_id=163597602]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBackground" type="TextureRect" parent="." unique_id=1059911133]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=817640201]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=28858077]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GameTitle" type="Label" parent="VBoxContainer/CenterContainer" unique_id=1776473010]
+layout_mode = 2
+text = "Parryslop"
+label_settings = SubResource("LabelSettings_j2s5v")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="CenterContainer" parent="VBoxContainer" unique_id=1453391573]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/MainMenu" unique_id=2036844536]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MainMenu/PanelContainer" unique_id=260835630]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer" unique_id=1333139396]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=299637342]
+layout_mode = 2
+text = "Play"
+
+[node name="UpgradesButton" type="Button" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=856075321]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1659358298]
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=265755351]
+layout_mode = 2
+text = "Quit"
