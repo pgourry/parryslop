@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dyi30ei6ga12w"]
 
+[ext_resource type="Script" uid="uid://5ean3xrf7njh" path="res://ui/main_menu_screen.gd" id="1_pah3g"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_j2s5v"]
 font_size = 56
 
@@ -10,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_pah3g")
 
 [node name="MenuBackground" type="TextureRect" parent="." unique_id=1059911133]
 layout_mode = 1
@@ -54,21 +57,30 @@ theme_override_constants/margin_right = 32
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer" unique_id=1333139396]
 layout_mode = 2
-theme_override_constants/separation = 32
+theme_override_constants/separation = 24
 alignment = 1
 
 [node name="PlayButton" type="Button" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=299637342]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Play"
 
 [node name="UpgradesButton" type="Button" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=856075321]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Upgrades"
 
 [node name="SettingsButton" type="Button" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1659358298]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Settings"
 
+[node name="CreditsButton" type="Button" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=1210030409]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+
 [node name="QuitButton" type="Button" parent="VBoxContainer/MainMenu/PanelContainer/MarginContainer/VBoxContainer" unique_id=265755351]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
