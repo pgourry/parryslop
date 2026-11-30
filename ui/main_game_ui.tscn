@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dxkgjepbamsjv" path="res://ui/game_over_menu.tscn" id="5_qwj04"]
 [ext_resource type="PackedScene" uid="uid://dh5ovumissa1" path="res://ui/victory_menu.tscn" id="6_s3gss"]
 [ext_resource type="PackedScene" uid="uid://bybsnaax0b7i7" path="res://ui/tutorial_window.tscn" id="7_0y3cq"]
+[ext_resource type="PackedScene" uid="uid://70ft0ocpf58j" path="res://ui/pause_menu.tscn" id="7_b453d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dwke"]
 bg_color = Color(0.09998595, 0.09998601, 0.099985965, 0.39215687)
@@ -347,6 +348,15 @@ offset_left = -320.0
 offset_top = -156.5
 offset_right = 320.0
 offset_bottom = 156.5
+
+[node name="PauseMenu" parent="Control" unique_id=894578777 instance=ExtResource("7_b453d")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+offset_left = -320.0
+offset_top = -136.5
+offset_right = 320.0
+offset_bottom = 136.5
 
 [node name="TutorialWindow" parent="Control" unique_id=1437786117 instance=ExtResource("7_0y3cq")]
 unique_name_in_owner = true

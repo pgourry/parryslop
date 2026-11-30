@@ -5,6 +5,10 @@ const MOBS_PHYSICS_LAYER := 2
 const WALLS_PHYSICS_LAYER := 3
 const PICKUPS_PHYSICS_LAYER := 4
 
+var TEST_LEVEL_SCENE: PackedScene = load("uid://cvox3smxgk4yn")
+var MAIN_MENU_SCENE: PackedScene = load("uid://dyi30ei6ga12w")
+var CREDITS_SCENE: PackedScene = load("uid://b3ofv7jwtcm2n")
+
 var _available_upgrades_by_type: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array] = {}
 var _new_upgrade_probability := 0.5
 
@@ -136,14 +140,14 @@ func reset_level() -> void:
 	reset_in_game_stats()
 	active_level.game_ui.reset_ui()
 	active_level.restart_level()
-	pause_game(false)
+	pause_gameplay(false)
 
 
 func quit_game() -> void:
 	get_tree().quit()
 
 
-func pause_game(paused: bool) -> void:
+func pause_gameplay(paused: bool) -> void:
 	get_tree().paused = paused
 
 
@@ -160,28 +164,38 @@ func create_hitstop(duration: float, strength: float) -> void:
 func start_level_up() -> void:
 	var upgrades := _generate_upgrade_options()
 	if upgrades.size() > 0:
-		pause_game(true)
+		pause_gameplay(true)
 		active_level.game_ui.show_level_up_menu(upgrades)
 
 
 func process_level_up(selected_upgrade: Upgrade) -> void:
 	_process_upgrade_selection(selected_upgrade)
 	active_level.game_ui.hide_level_up_menu()
-	pause_game(false)
+	pause_gameplay(false)
 	active_level.player.become_invincible()
 
 
 func start_game_over() -> void:
 	await get_tree().create_timer(2.0).timeout
 	active_level.pause_music()
-	pause_game(true)
+	pause_gameplay(true)
 	active_level.game_ui.show_game_over_menu()
 
 
 func start_victory() -> void:
 	active_level.pause_music()
-	pause_game(true)
+	pause_gameplay(true)
 	active_level.game_ui.show_victory_menu()
+
+
+func start_pause_menu() -> void:
+	pause_gameplay(true)
+	active_level.game_ui.show_pause_menu()
+
+
+func end_pause_menu() -> void:
+	active_level.game_ui.hide_pause_menu()
+	pause_gameplay(false)
 
 
 func show_tutorial() -> void:
@@ -189,3 +203,8 @@ func show_tutorial() -> void:
 	get_tree().create_timer(5.0).timeout.connect(func() -> void:
 		active_level.game_ui.hide_tutorial_window()
 	)
+
+
+func change_scene(new_scene: PackedScene) -> void:
+	pause_gameplay(false)
+	get_tree().change_scene_to_packed(new_scene)

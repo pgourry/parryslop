@@ -21,6 +21,7 @@ class_name MainGameUI extends CanvasLayer
 @onready var _level_up_menu: LevelUpMenu = %LevelUpMenu
 @onready var _game_over_menu: GameOverMenu = %GameOverMenu
 @onready var _victory_menu: VictoryMenu = %VictoryMenu
+@onready var _pause_menu: PauseMenu = %PauseMenu
 @onready var _tutorial_window: Control = %TutorialWindow
 @onready var _skills_container: UpgradesContainer = %SkillsContainer
 @onready var _items_container: UpgradesContainer = %ItemsContainer
@@ -31,6 +32,7 @@ var _experience_tween: Tween = null
 var _health_tween: Tween = null
 var _stamina_tween: Tween = null
 var _level_up_menu_tween: Tween = null
+var _pause_menu_tween: Tween = null
 var _fade_tween: Tween = null
 var _leveled_up := false
 
@@ -224,6 +226,38 @@ func show_victory_menu() -> void:
 func hide_victory_menu() -> void:
 	_victory_menu.visible = false
 	_victory_menu.modulate.a = 0.0
+	
+	fade_ui(false)
+
+
+func show_pause_menu() -> void:
+	if _pause_menu_tween != null:
+		_pause_menu_tween.kill()
+	
+	_pause_menu.visible = true
+	
+	_pause_menu_tween = create_tween()
+	_pause_menu_tween.set_ignore_time_scale(true)
+	_pause_menu_tween.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
+	
+	_pause_menu_tween.finished.connect(func() -> void:
+		_pause_menu.enable_buttons()
+	)
+	
+	var duration := 1.0 / fade_speed
+	_pause_menu_tween.tween_property(_pause_menu, "modulate:a", 1.0, duration)
+	
+	fade_ui(true)
+
+
+func hide_pause_menu() -> void:
+	if _pause_menu_tween != null:
+		_pause_menu_tween.kill()
+	
+	_pause_menu.disable_buttons()
+	
+	_pause_menu.visible = false
+	_pause_menu.modulate.a = 0.0
 	
 	fade_ui(false)
 

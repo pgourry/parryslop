@@ -9,7 +9,7 @@ class_name GameOverMenu extends PanelContainer
 
 func _ready() -> void:
 	_retry_button.pressed.connect(retry_stage)
-	_quit_button.pressed.connect(quit_game)
+	_quit_button.pressed.connect(quit_to_menu)
 	_set_game_over_db(game_over_audio_db)
 
 
@@ -24,8 +24,8 @@ func retry_stage() -> void:
 	GameManager.reset_level()
 
 
-func quit_game() -> void:
-	GameManager.quit_game()
+func quit_to_menu() -> void:
+	GameManager.change_scene(GameManager.MAIN_MENU_SCENE)
 
 
 func play_audio() -> void:

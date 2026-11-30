@@ -44,6 +44,12 @@ func _physics_process(_delta: float) -> void:
 	_infinite_map.check_and_shift_grid(player.global_position)
 
 
+func _process(_delta: float) -> void:
+	if Input.is_action_pressed("pause"):
+		GameManager.start_pause_menu()
+	
+
+
 func _run_command(command: LevelCommand) -> void:
 	if command is SpawnEnemyCommand:
 		var enemy: PackedScene = EnemyDatabase.enemies[command.enemy]
@@ -100,30 +106,37 @@ func _setup_player() -> void:
 		GameManager.start_game_over()
 	)
 	
+	game_ui.max_health = player.health_component.max_health
 	player.health_component.max_health_changed.connect(func(value: int) -> void:
 		game_ui.max_health = value
 	)
 	
+	game_ui.health = player.health_component.health
 	player.health_component.health_changed.connect(func(value: int) -> void:
 		game_ui.health = value
 	)
 	
+	game_ui.max_stamina = player.stamina_component.max_stamina
 	player.stamina_component.max_stamina_changed.connect(func(value: float) -> void:
 		game_ui.max_stamina = value
 	)
 	
+	game_ui.stamina = player.stamina_component.stamina
 	player.stamina_component.stamina_changed.connect(func(value: float) -> void:
 		game_ui.stamina = value
 	)
 	
+	game_ui.experience_required = player.experience_component.experience_required
 	player.experience_component.experience_required_changed.connect(func(value: int) -> void:
 		game_ui.experience_required = value
 	)
 	
+	game_ui.experience = player.experience_component.experience
 	player.experience_component.experience_changed.connect(func(value: int) -> void:
 		game_ui.experience = value
 	)
 	
+	game_ui.level = player.experience_component.level
 	player.experience_component.level_changed.connect(func(value: int) -> void:
 		game_ui.level = value
 	)

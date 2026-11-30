@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b3ofv7jwtcm2n"]
+
+[ext_resource type="Script" uid="uid://baoupifojsw8k" path="res://ui/credits_screen.gd" id="1_de18o"]
+
+[node name="CreditsScreen" type="Control" unique_id=444258219]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_de18o")
+
+[node name="CreditsBackground" type="TextureRect" parent="." unique_id=608292088]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=542689271]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -448.0
+offset_top = -240.0
+offset_right = 448.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1797486773]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=688023937]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1187878947]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=339272591]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=743378770]
+layout_mode = 2
+text = "Graphic Assets:
+ - Tiny RPG Character Asset Pack 01 V2.0 by Zerie (https://zerie.itch.io/tiny-rpg-character-asset-pack)
+ - Kenney Particle Pack (https://kenney.nl/assets/particle-pack)
+ - Icons from https://game-icons.net
+ - Further assets obtained from https://opengameart.org
+
+Music and sound assets obtained from https://opengameart.org"
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=77037775]
+layout_mode = 2
+theme_override_constants/margin_left = 256
+theme_override_constants/margin_right = 256
+
+[node name="BackButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=1342496724]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
