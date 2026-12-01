@@ -1,7 +1,7 @@
 class_name BlockComponent extends Node2D
 
 @export var sprite_position: Node2D = null
-@export var block_particles: GPUParticles2D = null
+@export var block_particles: CPUParticles2D = null
 @export var block_sound_effect: AudioStream = null: set = _set_block_sound
 
 var audio_player := AudioStreamPlayer2D.new()

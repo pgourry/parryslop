@@ -79,27 +79,6 @@ font_size = 24
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="Curve" id="Curve_mp7fp"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.049999997, 0.99999994), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.758762, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_iakjd"]
-curve = SubResource("Curve_mp7fp")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lu04y"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(100, 1, 1)
-direction = Vector3(0, -1, 0)
-spread = 20.0
-initial_velocity_min = 700.0
-initial_velocity_max = 700.0
-gravity = Vector3(0, 98, 0)
-scale_min = 0.08
-scale_max = 0.08
-color = Color(0.12962028, 0.9105221, 0.83262104, 1)
-emission_curve = SubResource("CurveTexture_iakjd")
-
 [node name="MainGameUI" type="CanvasLayer" unique_id=165798045]
 process_mode = 3
 script = ExtResource("1_b563o")
@@ -297,21 +276,43 @@ label_settings = SubResource("LabelSettings_e6cb0")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LevelUpParticles" type="GPUParticles2D" parent="Control" unique_id=1022191687]
+[node name="LevelUpParticles" type="CPUParticles2D" parent="Control" unique_id=1325413486]
 unique_name_in_owner = true
 position = Vector2(192, 656)
 emitting = false
 amount = 30
 texture = ExtResource("3_ijon4")
-process_material = SubResource("ParticleProcessMaterial_lu04y")
+fixed_fps = 30
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(100, 1)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, 98)
+initial_velocity_min = 700.0
+initial_velocity_max = 700.0
+scale_amount_min = 0.08
+scale_amount_max = 0.08
+color = Color(0.12962028, 0.9105221, 0.83262104, 1)
 
-[node name="LevelUpParticles2" type="GPUParticles2D" parent="Control" unique_id=767408816]
+[node name="LevelUpParticles2" type="CPUParticles2D" parent="Control" unique_id=466117095]
 unique_name_in_owner = true
 position = Vector2(960, 656)
 emitting = false
 amount = 30
 texture = ExtResource("3_ijon4")
-process_material = SubResource("ParticleProcessMaterial_lu04y")
+fixed_fps = 30
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(100, 1)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, 98)
+initial_velocity_min = 700.0
+initial_velocity_max = 700.0
+scale_amount_min = 0.08
+scale_amount_max = 0.08
+color = Color(0.12962028, 0.9105221, 0.83262104, 1)
 
 [node name="TutorialWindow" parent="Control" unique_id=1437786117 instance=ExtResource("7_0y3cq")]
 unique_name_in_owner = true
@@ -362,7 +363,5 @@ offset_bottom = 156.5
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-offset_left = -320.0
 offset_top = -136.5
-offset_right = 320.0
 offset_bottom = 136.5

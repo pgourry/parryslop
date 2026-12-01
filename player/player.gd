@@ -13,7 +13,7 @@ class_name Player extends CharacterBody2D
 @onready var collision_shape_2d: CollisionShape2D = %CollisionShape2D
 @onready var pickup_range: Area2D = %PickupRange
 @onready var hitbox: Area2D = %Hitbox
-@onready var block_particles: GPUParticles2D = %BlockParticles
+@onready var block_particles: CPUParticles2D = %BlockParticles
 @onready var attack_audio_player: AudioStreamPlayer2D = %AttackAudioPlayer
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var stamina_bar: ProgressBar = %StaminaBar

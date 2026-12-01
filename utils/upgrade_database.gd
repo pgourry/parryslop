@@ -7,11 +7,11 @@ enum UPGRADE_TYPE {
 	LEFTOVER
 }
 
-const SKILL_AURA = preload("uid://c7dgmro8h6o1")
-const SKILL_RAGE_OF_THE_DEITIES = preload("uid://d1h3lm46j62vw")
-const STAT_ATTACK = preload("uid://b3hsih611s2lu")
-const STAT_HEALTH = preload("uid://tgug7m8ed2ts")
-const LEFTOVER_MONEY = preload("uid://bsyvomom366vh")
+var SKILL_AURA: Upgrade = load("uid://c7dgmro8h6o1")
+var SKILL_RAGE_OF_THE_DEITIES: Upgrade = load("uid://d1h3lm46j62vw")
+var STAT_ATTACK: Upgrade = load("uid://b3hsih611s2lu")
+var STAT_HEALTH: Upgrade = load("uid://tgug7m8ed2ts")
+var LEFTOVER_MONEY: Upgrade = load("uid://bsyvomom366vh")
 
 var upgrade_type_probabilities: Dictionary[UPGRADE_TYPE, float] = {
 	UPGRADE_TYPE.SKILL: 0.45,

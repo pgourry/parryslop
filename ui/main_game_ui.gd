@@ -25,8 +25,8 @@ class_name MainGameUI extends CanvasLayer
 @onready var _tutorial_window: Control = %TutorialWindow
 @onready var _skills_container: UpgradesContainer = %SkillsContainer
 @onready var _items_container: UpgradesContainer = %ItemsContainer
-@onready var _level_up_particles: GPUParticles2D = %LevelUpParticles
-@onready var _level_up_particles_2: GPUParticles2D = %LevelUpParticles2
+@onready var _level_up_particles: CPUParticles2D = %LevelUpParticles
+@onready var _level_up_particles_2: CPUParticles2D = %LevelUpParticles2
 
 var _experience_tween: Tween = null
 var _health_tween: Tween = null

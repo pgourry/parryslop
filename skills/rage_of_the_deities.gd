@@ -6,7 +6,7 @@ class_name RageOfTheDeities extends Area2D
 @export_range(0.0, 1.0, 0.05) var base_activation_chance := 0.25
 
 @onready var _collision_shape_2d: CollisionShape2D = %CollisionShape2D
-@onready var _shockwave_particles: GPUParticles2D = %ShockwaveParticles
+@onready var _shockwave_particles: CPUParticles2D = %ShockwaveParticles
 @onready var _activation_audio: AudioStreamPlayer2D = %ActivationAudio
 
 @onready var level_component: LevelComponent = %LevelComponent
@@ -37,10 +37,9 @@ func _set_radius_multiplier(value: float) -> void:
 
 func _setup_shockwave_particles() -> void:
 	_shockwave_particles.lifetime = push_time
-	var process_material: ParticleProcessMaterial = _shockwave_particles.process_material
 	var emission_velocity = _calculate_radius() / push_time
-	process_material.initial_velocity_min = emission_velocity
-	process_material.initial_velocity_max = emission_velocity
+	_shockwave_particles.initial_velocity_min = emission_velocity
+	_shockwave_particles.initial_velocity_max = emission_velocity
 
 
 func _set_level_parameters() -> void:

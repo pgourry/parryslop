@@ -1,7 +1,7 @@
 class_name ParryComponent extends Node2D
 
 @export var sprite_position: Node2D = null
-@export var block_particles: GPUParticles2D = null
+@export var block_particles: CPUParticles2D = null
 @export var parry_sound_effect: AudioStream = null
 
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D

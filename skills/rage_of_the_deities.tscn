@@ -7,34 +7,13 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_af5oi"]
 
-[sub_resource type="Gradient" id="Gradient_wvwed"]
-offsets = PackedFloat32Array(0, 0.3464567, 0.6889764, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.78431374, 1, 1, 1, 0.78431374, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_gtd0q"]
-gradient = SubResource("Gradient_wvwed")
-
 [sub_resource type="Curve" id="Curve_kqept"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25357142, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.035345074, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_nvk5e"]
-curve = SubResource("Curve_kqept")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_af0bi"]
-particle_flag_align_y = true
-particle_flag_disable_z = true
-direction = Vector3(0, 0, 0)
-spread = 180.0
-initial_velocity_min = 300.0
-initial_velocity_max = 300.0
-gravity = Vector3(0, 0, 0)
-radial_accel_min = 99.99999
-radial_accel_max = 99.99999
-scale_min = 0.19999999
-scale_max = 0.19999999
-scale_curve = SubResource("CurveTexture_nvk5e")
-color_ramp = SubResource("GradientTexture1D_gtd0q")
+[sub_resource type="Gradient" id="Gradient_wvwed"]
+offsets = PackedFloat32Array(0, 0.3464567, 0.6889764, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.78431374, 1, 1, 1, 0.78431374, 1, 1, 1, 0)
 
 [node name="RageOfTheDeities" type="Area2D" unique_id=1826974508]
 collision_layer = 0
@@ -51,7 +30,7 @@ debug_color = Color(0.5972138, 0.5369001, 0.2702519, 0.41960785)
 [node name="LevelComponent" parent="Components" unique_id=425895628 instance=ExtResource("1_i7xbx")]
 unique_name_in_owner = true
 
-[node name="ShockwaveParticles" type="GPUParticles2D" parent="." unique_id=1699427670]
+[node name="ShockwaveParticles" type="CPUParticles2D" parent="." unique_id=1320084884]
 unique_name_in_owner = true
 emitting = false
 amount = 30
@@ -59,7 +38,20 @@ texture = ExtResource("3_gtd0q")
 lifetime = 0.5
 one_shot = true
 explosiveness = 1.0
-process_material = SubResource("ParticleProcessMaterial_af0bi")
+fixed_fps = 30
+draw_order = 1
+particle_flag_align_y = true
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+radial_accel_min = 99.99999
+radial_accel_max = 99.99999
+scale_amount_min = 0.19999999
+scale_amount_max = 0.19999999
+scale_amount_curve = SubResource("Curve_kqept")
+color_ramp = SubResource("Gradient_wvwed")
 
 [node name="ActivationAudio" type="AudioStreamPlayer2D" parent="." unique_id=1709076254]
 unique_name_in_owner = true
