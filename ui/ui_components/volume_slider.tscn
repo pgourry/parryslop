@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://vkyysaif111v"]
+
+[ext_resource type="Script" uid="uid://bnfqruvmf1qjj" path="res://ui/ui_components/volume_slider.gd" id="1_xwvck"]
+
+[node name="VolumeSlider" type="HSlider" unique_id=146576907]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 1.0
+step = 0.01
+script = ExtResource("1_xwvck")

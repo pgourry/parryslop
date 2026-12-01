@@ -21,7 +21,7 @@ func _on_play_button_pressed() -> void:
 
 
 func _on_settings_button_pressed() -> void:
-	pass
+	GameManager.change_scene(GameManager.SETTINGS_SCENE)
 
 
 func _on_credits_button_pressed() -> void:

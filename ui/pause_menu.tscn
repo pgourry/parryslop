@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://70ft0ocpf58j"]
 
 [ext_resource type="Script" uid="uid://caubeg05pxo6f" path="res://ui/pause_menu.gd" id="1_50142"]
+[ext_resource type="PackedScene" uid="uid://dyrsdckrg31lh" path="res://ui/settings_screen.tscn" id="2_ejwgg"]
 
 [sub_resource type="Theme" id="Theme_qbmea"]
 
@@ -9,32 +10,40 @@ font_size = 32
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
-[node name="PauseMenu" type="PanelContainer" unique_id=774782105]
+[node name="PauseMenu" type="Control" unique_id=479091202]
 custom_minimum_size = Vector2(640, 0)
+layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -87.0
+offset_left = -320.0
 offset_top = -125.5
-offset_right = 87.0
-offset_bottom = 125.5
+offset_right = 320.0
+offset_bottom = 205.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme = SubResource("Theme_qbmea")
 script = ExtResource("1_50142")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1390008362]
+[node name="PausePanel" type="PanelContainer" parent="." unique_id=602836517]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 331.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PausePanel" unique_id=1390008362]
 layout_mode = 2
 theme_override_constants/margin_top = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=282160496]
+[node name="VBoxContainer" type="VBoxContainer" parent="PausePanel/MarginContainer" unique_id=282160496]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=793197349]
+[node name="Label" type="Label" parent="PausePanel/MarginContainer/VBoxContainer" unique_id=793197349]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_vertical = 0
@@ -43,7 +52,7 @@ label_settings = SubResource("LabelSettings_qbmea")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=841865560]
+[node name="MarginContainer" type="MarginContainer" parent="PausePanel/MarginContainer/VBoxContainer" unique_id=841865560]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 128
@@ -51,19 +60,35 @@ theme_override_constants/margin_top = 48
 theme_override_constants/margin_right = 128
 theme_override_constants/margin_bottom = 64
 
-[node name="ButtonsContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=189497596]
+[node name="ButtonsContainer" type="VBoxContainer" parent="PausePanel/MarginContainer/VBoxContainer/MarginContainer" unique_id=189497596]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="ContinueButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/ButtonsContainer" unique_id=161063474]
+[node name="ContinueButton" type="Button" parent="PausePanel/MarginContainer/VBoxContainer/MarginContainer/ButtonsContainer" unique_id=161063474]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Continue"
 
-[node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/ButtonsContainer" unique_id=1750621030]
+[node name="SettingsButton" type="Button" parent="PausePanel/MarginContainer/VBoxContainer/MarginContainer/ButtonsContainer" unique_id=1005125692]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="PausePanel/MarginContainer/VBoxContainer/MarginContainer/ButtonsContainer" unique_id=1750621030]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Quit"
+
+[node name="SettingsScreen" parent="." unique_id=444258219 instance=ExtResource("2_ejwgg")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 640.0
+offset_bottom = 331.0

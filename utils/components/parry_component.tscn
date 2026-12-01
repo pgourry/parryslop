@@ -6,3 +6,4 @@
 script = ExtResource("1_20a82")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1333496812]
+bus = &"SFX"

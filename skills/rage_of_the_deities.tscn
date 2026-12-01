@@ -65,3 +65,4 @@ process_material = SubResource("ParticleProcessMaterial_af0bi")
 unique_name_in_owner = true
 process_mode = 3
 stream = ExtResource("4_kqept")
+bus = &"SFX"

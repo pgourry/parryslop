@@ -7,6 +7,7 @@ const PICKUPS_PHYSICS_LAYER := 4
 
 var TEST_LEVEL_SCENE: PackedScene = load("uid://cvox3smxgk4yn")
 var MAIN_MENU_SCENE: PackedScene = load("uid://dyi30ei6ga12w")
+var SETTINGS_SCENE: PackedScene = load("uid://dyrsdckrg31lh")
 var CREDITS_SCENE: PackedScene = load("uid://b3ofv7jwtcm2n")
 
 var _available_upgrades_by_type: Dictionary[UpgradeDatabase.UPGRADE_TYPE, Array] = {}
@@ -200,9 +201,13 @@ func end_pause_menu() -> void:
 
 func show_tutorial() -> void:
 	active_level.game_ui.show_tutorial_window()
-	get_tree().create_timer(5.0).timeout.connect(func() -> void:
-		active_level.game_ui.hide_tutorial_window()
-	)
+	if active_level != null:
+		var tutorial_timer := Timer.new()
+		tutorial_timer.wait_time = 5.0
+		tutorial_timer.one_shot = true
+		tutorial_timer.timeout.connect(active_level.game_ui.hide_tutorial_window)
+		active_level.add_child(tutorial_timer)
+		tutorial_timer.start()
 
 
 func change_scene(new_scene: PackedScene) -> void:

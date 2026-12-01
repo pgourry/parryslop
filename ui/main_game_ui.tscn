@@ -313,6 +313,15 @@ amount = 30
 texture = ExtResource("3_ijon4")
 process_material = SubResource("ParticleProcessMaterial_lu04y")
 
+[node name="TutorialWindow" parent="Control" unique_id=1437786117 instance=ExtResource("7_0y3cq")]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+offset_top = -132.0
+offset_bottom = -132.0
+scale = Vector2(2, 2)
+
 [node name="LevelUpMenu" parent="Control" unique_id=774782105 instance=ExtResource("4_0owpc")]
 unique_name_in_owner = true
 visible = false
@@ -357,12 +366,3 @@ offset_left = -320.0
 offset_top = -136.5
 offset_right = 320.0
 offset_bottom = 136.5
-
-[node name="TutorialWindow" parent="Control" unique_id=1437786117 instance=ExtResource("7_0y3cq")]
-unique_name_in_owner = true
-visible = false
-modulate = Color(1, 1, 1, 0)
-layout_mode = 1
-offset_top = -132.0
-offset_bottom = -132.0
-scale = Vector2(2, 2)
